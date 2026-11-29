@@ -3,7 +3,4646 @@ import '@servicenow/sdk/global'
 declare global {
     namespace Now {
         namespace Internal {
-            interface Keys extends KeysRegistry {}
+            interface Keys extends KeysRegistry {
+                explicit: {
+                    bom_json: {
+                        table: 'sys_module'
+                        id: 'a1220dfa2da742b39af0d31662d02e76'
+                    }
+                    criteria_repeat_repairs: {
+                        table: 'x_2312002_irmp_prio_criteria'
+                        id: '97525dc1b8fc4d2f904783d546af3d11'
+                    }
+                    criteria_reports: {
+                        table: 'x_2312002_irmp_prio_criteria'
+                        id: 'cf7c2ecb23904deaafae2cd09a195c9f'
+                    }
+                    criteria_road_type: {
+                        table: 'x_2312002_irmp_prio_criteria'
+                        id: 'bee811480c4847d1b5c3236e2ec007b9'
+                    }
+                    criteria_school_hospital: {
+                        table: 'x_2312002_irmp_prio_criteria'
+                        id: '858d9513b07e4b8082d5bfa424a5d06e'
+                    }
+                    criteria_severity: {
+                        table: 'x_2312002_irmp_prio_criteria'
+                        id: '293c87542e92489cb617b2d9c6ce87c6'
+                    }
+                    package_json: {
+                        table: 'sys_module'
+                        id: 'd53be39cf3f34bb7983f7f0864ea3922'
+                    }
+                }
+                composite: [
+                    {
+                        table: 'sys_ui_element'
+                        id: '033af93bd7784b11bea89af91f7516f7'
+                        key: {
+                            sys_ui_section: {
+                                id: '0a2f911cab1040ef9a96f30a9fe68ac9'
+                                key: {
+                                    name: 'x_2312002_irmp_road_issue'
+                                    caption: 'Validation'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: '.begin_split'
+                            position: '0'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '03fc26259c044105a9fc0cb8f2acfda1'
+                        key: {
+                            sys_ui_section: {
+                                id: 'bf3ade32a02449cf8daff057fe8f3db6'
+                                key: {
+                                    name: 'x_2312002_irmp_road_report'
+                                    caption: 'Report'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: '.split'
+                            position: '5'
+                        }
+                    },
+                    {
+                        table: 'sys_user_role'
+                        id: '0681577f20b04b19a70e99542effd6b9'
+                        key: {
+                            name: 'x_2312002_irmp.crew'
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: '06953d850d414961b43988102499b7ed'
+                        key: {
+                            name: 'x_2312002_irmp_road_issue'
+                            element: 'road_name'
+                            language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
+                        id: '06edbd7b662343028a72ce9acd789607'
+                        key: {
+                            name: 'x_2312002_irmp_road_issue'
+                            element: 'road_type'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_section'
+                        id: '08ddfe66dd41466cbeefca5a7628c823'
+                        key: {
+                            name: 'x_2312002_irmp_road_issue'
+                            caption: 'Linked reports'
+                            view: {
+                                id: 'Default view'
+                                key: {
+                                    name: 'NULL'
+                                }
+                            }
+                            sys_domain: 'global'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_section'
+                        id: '0a2f911cab1040ef9a96f30a9fe68ac9'
+                        key: {
+                            name: 'x_2312002_irmp_road_issue'
+                            caption: 'Validation'
+                            view: {
+                                id: 'Default view'
+                                key: {
+                                    name: 'NULL'
+                                }
+                            }
+                            sys_domain: 'global'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '0a6735f4f7ae44bbb4416c8d7ebf6894'
+                        key: {
+                            sys_ui_section: {
+                                id: '0a2f911cab1040ef9a96f30a9fe68ac9'
+                                key: {
+                                    name: 'x_2312002_irmp_road_issue'
+                                    caption: 'Validation'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'rejection_reason'
+                            position: '6'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_section'
+                        id: '0cf5e6e219b4468584ce302d34f49430'
+                        key: {
+                            name: 'x_2312002_irmp_road_report'
+                            caption: 'Location'
+                            view: {
+                                id: 'Default view'
+                                key: {
+                                    name: 'NULL'
+                                }
+                            }
+                            sys_domain: 'global'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '0d60a19f0d444fd495c141052ed4441a'
+                        key: {
+                            sys_ui_section: {
+                                id: 'c2a5d240102b482c93d759104acfdedc'
+                                key: {
+                                    name: 'x_2312002_irmp_road_issue'
+                                    caption: 'Details'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'number'
+                            position: '1'
+                        }
+                    },
+                    {
+                        table: 'ua_table_licensing_config'
+                        id: '0dc6d1d1ca2c49249d5a1cbde299e012'
+                        key: {
+                            name: 'x_2312002_irmp_road_issue'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
+                        id: '11defc063c734ae6aac592e77e725b72'
+                        key: {
+                            name: 'x_2312002_irmp_road_report'
+                            element: 'duplicate_status'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
+                        id: '11e1d95ada184d478899bf6d7c17bec9'
+                        key: {
+                            name: 'x_2312002_irmp_road_issue'
+                            element: 'recommended_priority'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '1221fbc55e984736b662f7f0344c1309'
+                        key: {
+                            sys_ui_section: {
+                                id: '0cf5e6e219b4468584ce302d34f49430'
+                                key: {
+                                    name: 'x_2312002_irmp_road_report'
+                                    caption: 'Location'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'address'
+                            position: '3'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
+                        id: '125e5893d66b4b34832edc592939f59d'
+                        key: {
+                            name: 'x_2312002_irmp_road_report'
+                            element: 'road_issue'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
+                        id: '13f621d8c7ca4afda27a85b7347e74f5'
+                        key: {
+                            name: 'x_2312002_irmp_road_report'
+                            element: 'notify_me'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '155e13efa4f5493aac421a2770664c28'
+                        key: {
+                            sys_ui_section: {
+                                id: 'c2a5d240102b482c93d759104acfdedc'
+                                key: {
+                                    name: 'x_2312002_irmp_road_issue'
+                                    caption: 'Details'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: '.split'
+                            position: '5'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_form_section'
+                        id: '15d7bbbf78444e239ccb48cacc2bb4d5'
+                        key: {
+                            sys_ui_form: {
+                                id: '848f266cb4aa4aa18ae3943444c07394'
+                                key: {
+                                    name: 'x_2312002_irmp_road_issue'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            sys_ui_section: {
+                                id: '8932acadee144bce97340d9be1c597b9'
+                                key: {
+                                    name: 'x_2312002_irmp_road_issue'
+                                    caption: 'Location'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: '160f22cadedd4cacbf8a5cc11f2ad25c'
+                        key: {
+                            name: 'x_2312002_irmp_road_report'
+                            element: 'notify_me'
+                            language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: '167fd98be8fa4356803a6cfd46f770fe'
+                        key: {
+                            name: 'x_2312002_irmp_road_report'
+                            element: 'category'
+                            language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '16e34046a9ad4b8583b2f7380ad23e84'
+                        key: {
+                            sys_ui_section: {
+                                id: '0a2f911cab1040ef9a96f30a9fe68ac9'
+                                key: {
+                                    name: 'x_2312002_irmp_road_issue'
+                                    caption: 'Validation'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: '.end_split'
+                            position: '5'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '1749ad767aa3432296bc5464b22b0752'
+                        key: {
+                            sys_ui_section: {
+                                id: '0a2f911cab1040ef9a96f30a9fe68ac9'
+                                key: {
+                                    name: 'x_2312002_irmp_road_issue'
+                                    caption: 'Validation'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: '.split'
+                            position: '3'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '18138ae0b1004e67b7f58db256c9b924'
+                        key: {
+                            sys_ui_section: {
+                                id: '486ea579717c4c2e823394ab88de728c'
+                                key: {
+                                    name: 'x_2312002_irmp_work_order'
+                                    caption: 'Completion'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: '.split'
+                            position: '2'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_form_section'
+                        id: '1913fab420af43938e5d5afb088195dd'
+                        key: {
+                            sys_ui_form: {
+                                id: '8e6f6b087cb94060b7bf994780b818e7'
+                                key: {
+                                    name: 'x_2312002_irmp_road_report'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            sys_ui_section: {
+                                id: 'd28943a73e6b43cf92782af0a60de0a7'
+                                key: {
+                                    name: 'x_2312002_irmp_road_report'
+                                    caption: 'Duplicate check'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: '19304ddc1d9444e2b7dd44f6629c9cb7'
+                        key: {
+                            name: 'x_2312002_irmp_road_issue'
+                            element: 'priority_score'
+                            language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_choice'
+                        id: '199b402049ae4024962527a5107b54b7'
+                        key: {
+                            name: 'x_2312002_irmp_road_issue'
+                            element: 'severity'
+                            value: 'high'
+                            language: 'en'
+                            dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: '19feeb3109914b25a7f48080e5eaa990'
+                        key: {
+                            name: 'x_2312002_irmp_work_order'
+                            element: 'instructions'
+                            language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '1b920d7781e6472391461d30ea002d7c'
+                        key: {
+                            sys_ui_section: {
+                                id: 'd28943a73e6b43cf92782af0a60de0a7'
+                                key: {
+                                    name: 'x_2312002_irmp_road_report'
+                                    caption: 'Duplicate check'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'similarity_score'
+                            position: '4'
+                        }
+                    },
+                    {
+                        table: 'sys_choice'
+                        id: '1bb84b9cedf74637b4d708ba2c64a046'
+                        key: {
+                            name: 'x_2312002_irmp_road_issue'
+                            element: 'category'
+                            value: 'flooding'
+                            language: 'en'
+                            dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
+                        id: '1c34bc38f97042baa7430ad673748601'
+                        key: {
+                            name: 'x_2312002_irmp_road_issue'
+                            element: 'category'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
+                        id: '1cfdc4d1d205433abc073a16026bebd8'
+                        key: {
+                            name: 'x_2312002_irmp_prio_criteria'
+                            element: 'scoring'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
+                        id: '1da9d1486a224729a7fbc8d2e1313b66'
+                        key: {
+                            name: 'x_2312002_irmp_road_report'
+                            element: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: '1fa41996df764da7ac977c8fe7197331'
+                        key: {
+                            name: 'x_2312002_irmp_road_report'
+                            element: 'road_type'
+                            language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
+                        id: '1fd126ea9e6c4d3ea5b17e9d12b9a158'
+                        key: {
+                            name: 'x_2312002_irmp_road_issue'
+                            element: 'road_name'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '1fe140ac3380445d8fbfe38587f6233d'
+                        key: {
+                            sys_ui_section: {
+                                id: 'c2a5d240102b482c93d759104acfdedc'
+                                key: {
+                                    name: 'x_2312002_irmp_road_issue'
+                                    caption: 'Details'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'overdue'
+                            position: '8'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_form_section'
+                        id: '200cee976ebc45d4a6caf184be75b633'
+                        key: {
+                            sys_ui_form: {
+                                id: '848f266cb4aa4aa18ae3943444c07394'
+                                key: {
+                                    name: 'x_2312002_irmp_road_issue'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            sys_ui_section: {
+                                id: '08ddfe66dd41466cbeefca5a7628c823'
+                                key: {
+                                    name: 'x_2312002_irmp_road_issue'
+                                    caption: 'Linked reports'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: '20f9669e470243d59145745a2a24c501'
+                        key: {
+                            name: 'x_2312002_irmp_work_order'
+                            element: 'type'
+                            language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '212c126817d94337b238b45932af109d'
+                        key: {
+                            sys_ui_section: {
+                                id: '0cf5e6e219b4468584ce302d34f49430'
+                                key: {
+                                    name: 'x_2312002_irmp_road_report'
+                                    caption: 'Location'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'longitude'
+                            position: '2'
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: '21c2b84e3ac9443e879cb4d820948cc7'
+                        key: {
+                            name: 'x_2312002_irmp_road_report'
+                            element: 'road_name'
+                            language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_choice'
+                        id: '2450409d150f48a49d807cb9b4d99e86'
+                        key: {
+                            name: 'x_2312002_irmp_road_report'
+                            element: 'category'
+                            value: 'flooding'
+                            language: 'en'
+                            dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '249fc30d6dc644fcaa7c74cbca3cf900'
+                        key: {
+                            sys_ui_section: {
+                                id: '8932acadee144bce97340d9be1c597b9'
+                                key: {
+                                    name: 'x_2312002_irmp_road_issue'
+                                    caption: 'Location'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'near_school_hospital'
+                            position: '3'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
+                        id: '25615c201bec4840b82ea49f48756b78'
+                        key: {
+                            name: 'x_2312002_irmp_road_report'
+                            element: 'severity'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '2604be1d48e04ad098abb2186ef160e2'
+                        key: {
+                            sys_ui_section: {
+                                id: '827c5c574ec9490caba0d438c38a64fd'
+                                key: {
+                                    name: 'x_2312002_irmp_work_order'
+                                    caption: 'Work order'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'assignment_group'
+                            position: '8'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary_override'
+                        id: '269c3fb955634eb8a436d36bdf19138c'
+                        key: {
+                            name: 'x_2312002_irmp_road_report'
+                            element: 'description'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '26f12ef38ab34356b080e8b8bd315c94'
+                        key: {
+                            sys_ui_section: {
+                                id: 'bf3ade32a02449cf8daff057fe8f3db6'
+                                key: {
+                                    name: 'x_2312002_irmp_road_report'
+                                    caption: 'Report'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'number'
+                            position: '1'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
+                        id: '26ffcbc419b44fb991a816a4aaa7abf0'
+                        key: {
+                            name: 'x_2312002_irmp_road_report'
+                            element: 'road_name'
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: '27ee40ee51b24278ae793516df63acc4'
+                        key: {
+                            name: 'x_2312002_irmp_work_order'
+                            element: 'cost'
+                            language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_choice_set'
+                        id: '29b9e33b7ff14e2da84eb4d5af93f9d0'
+                        key: {
+                            name: 'x_2312002_irmp_road_report'
+                            element: 'state'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '2a70c62ff20543c2a9c6f4a8f1a07905'
+                        key: {
+                            sys_ui_section: {
+                                id: '0cf5e6e219b4468584ce302d34f49430'
+                                key: {
+                                    name: 'x_2312002_irmp_road_report'
+                                    caption: 'Location'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: '.begin_split'
+                            position: '0'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
+                        id: '2abe38867e51478987a4914e44315d78'
+                        key: {
+                            name: 'x_2312002_irmp_prio_criteria'
+                            element: 'weight'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary_override'
+                        id: '2cbad859916649bfbd07225bc5535ffa'
+                        key: {
+                            name: 'x_2312002_irmp_work_order'
+                            element: 'assignment_group'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_section'
+                        id: '2d1e703b2a8840c7a851054876341be7'
+                        key: {
+                            name: 'x_2312002_irmp_road_issue'
+                            caption: 'Priority score'
+                            view: {
+                                id: 'Default view'
+                                key: {
+                                    name: 'NULL'
+                                }
+                            }
+                            sys_domain: 'global'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
+                        id: '2d46e17993be49e4b7f6fbc30981252a'
+                        key: {
+                            name: 'x_2312002_irmp_road_report'
+                            element: 'longitude'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '2e550f80a9fe4160b338e1f2d02158a3'
+                        key: {
+                            sys_ui_section: {
+                                id: '486ea579717c4c2e823394ab88de728c'
+                                key: {
+                                    name: 'x_2312002_irmp_work_order'
+                                    caption: 'Completion'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'work_done'
+                            position: '5'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '2e60151dfa834365bd061c0b8f3e188f'
+                        key: {
+                            sys_ui_section: {
+                                id: 'c2a5d240102b482c93d759104acfdedc'
+                                key: {
+                                    name: 'x_2312002_irmp_road_issue'
+                                    caption: 'Details'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'inspection_due'
+                            position: '9'
+                        }
+                    },
+                    {
+                        table: 'sys_choice_set'
+                        id: '2ed8f185c4b34eb0913e9c24009ad34e'
+                        key: {
+                            name: 'x_2312002_irmp_road_issue'
+                            element: 'state'
+                        }
+                    },
+                    {
+                        table: 'sys_choice'
+                        id: '2f2dc0a417564554bc862deadd2e7f9d'
+                        key: {
+                            name: 'x_2312002_irmp_road_report'
+                            element: 'severity'
+                            value: 'high'
+                            language: 'en'
+                            dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: '30ec8df374df4320aa3836419c45c414'
+                        key: {
+                            name: 'x_2312002_irmp_prio_criteria'
+                            element: 'name'
+                            language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '3429bf6cade94e8eaed805fa766cb334'
+                        key: {
+                            sys_ui_section: {
+                                id: '438e3d20e9dd4094a62949dfc486c958'
+                                key: {
+                                    name: 'x_2312002_irmp_prio_criteria'
+                                    caption: 'Rule'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: '.end_split'
+                            position: '5'
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: '3450a12a5df84730898b8797dc373d45'
+                        key: {
+                            name: 'x_2312002_irmp_road_issue'
+                            element: 'near_school_hospital'
+                            language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
+                        id: '35e16772212947c58fc90d2311d18523'
+                        key: {
+                            name: 'x_2312002_irmp_road_issue'
+                            element: 'score_breakdown'
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: '368babdd7fc74b2494d39d0c9b9876aa'
+                        key: {
+                            name: 'x_2312002_irmp_work_order'
+                            element: 'NULL'
+                            language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
+                        id: '36e2077574084797a57f8c279eb1ed6c'
+                        key: {
+                            name: 'x_2312002_irmp_road_issue'
+                            element: 'rejection_reason'
+                        }
+                    },
+                    {
+                        table: 'sys_choice_set'
+                        id: '376e0122c7784cba930a0bc711b4b4d8'
+                        key: {
+                            name: 'x_2312002_irmp_work_order'
+                            element: 'state'
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: '38c0a1f0d38b46d7bd29c21f86067dca'
+                        key: {
+                            name: 'x_2312002_irmp_road_report'
+                            element: 'longitude'
+                            language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '39d4c3269f594d0a903f49897153d90b'
+                        key: {
+                            sys_ui_section: {
+                                id: 'bf3ade32a02449cf8daff057fe8f3db6'
+                                key: {
+                                    name: 'x_2312002_irmp_road_report'
+                                    caption: 'Report'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'description'
+                            position: '11'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '3bad74654cf54496a4babf8b4c6797a8'
+                        key: {
+                            sys_ui_section: {
+                                id: '0cf5e6e219b4468584ce302d34f49430'
+                                key: {
+                                    name: 'x_2312002_irmp_road_report'
+                                    caption: 'Location'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: '.split'
+                            position: '4'
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: '3d9214f536b6471eb2d04a9290f6c942'
+                        key: {
+                            name: 'x_2312002_irmp_road_issue'
+                            element: 'report_count'
+                            language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '3e94f23d8a1244cbb45b10a039837a1d'
+                        key: {
+                            sys_ui_section: {
+                                id: '2d1e703b2a8840c7a851054876341be7'
+                                key: {
+                                    name: 'x_2312002_irmp_road_issue'
+                                    caption: 'Priority score'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'recommended_priority'
+                            position: '2'
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: '3f780a3227e347d8ba18653632cb30aa'
+                        key: {
+                            name: 'x_2312002_irmp_prio_criteria'
+                            element: 'NULL'
+                            language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
+                        id: '3fb107b26cc8447b94c0d0f1670a9311'
+                        key: {
+                            name: 'x_2312002_irmp_road_report'
+                            element: 'similarity_score'
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: '3ff98785c9f24b919c2b7da8749787d6'
+                        key: {
+                            name: 'x_2312002_irmp_road_issue'
+                            element: 'validated_priority'
+                            language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_choice'
+                        id: '401c1574b873472d91ddf327b61e1423'
+                        key: {
+                            name: 'x_2312002_irmp_road_issue'
+                            element: 'category'
+                            value: 'crack'
+                            language: 'en'
+                            dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_choice'
+                        id: '4052a175f0b6491a97119457eed13e50'
+                        key: {
+                            name: 'x_2312002_irmp_road_report'
+                            element: 'severity'
+                            value: 'critical'
+                            language: 'en'
+                            dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_choice'
+                        id: '40aa3b1f547442d5b68f6908427ad451'
+                        key: {
+                            name: 'x_2312002_irmp_road_report'
+                            element: 'category'
+                            value: 'pothole'
+                            language: 'en'
+                            dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_choice_set'
+                        id: '41dee072c62743fdb0a1050cd29ce0fe'
+                        key: {
+                            name: 'x_2312002_irmp_road_issue'
+                            element: 'category'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '41fd71409c5444da8771171fdab1b4ce'
+                        key: {
+                            sys_ui_section: {
+                                id: '438e3d20e9dd4094a62949dfc486c958'
+                                key: {
+                                    name: 'x_2312002_irmp_prio_criteria'
+                                    caption: 'Rule'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'active'
+                            position: '4'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '420a319bae12432bbdf88de361d4d1c5'
+                        key: {
+                            sys_ui_section: {
+                                id: '438e3d20e9dd4094a62949dfc486c958'
+                                key: {
+                                    name: 'x_2312002_irmp_prio_criteria'
+                                    caption: 'Rule'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'weight'
+                            position: '2'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '42e7cc7a661e4988b805d2cf930b3590'
+                        key: {
+                            sys_ui_section: {
+                                id: '08ddfe66dd41466cbeefca5a7628c823'
+                                key: {
+                                    name: 'x_2312002_irmp_road_issue'
+                                    caption: 'Linked reports'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: '12M.x_2312002_irmp_road_issue.x_2312002_irmp_road_report.road_issue'
+                            position: '0'
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: '432c3e667d984409b313b8eafc4a5c71'
+                        key: {
+                            name: 'x_2312002_irmp_road_issue'
+                            element: 'recommended_priority'
+                            language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_section'
+                        id: '438e3d20e9dd4094a62949dfc486c958'
+                        key: {
+                            name: 'x_2312002_irmp_prio_criteria'
+                            caption: 'Rule'
+                            view: {
+                                id: 'Default view'
+                                key: {
+                                    name: 'NULL'
+                                }
+                            }
+                            sys_domain: 'global'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
+                        id: '43c574d8a051420881e417e850ce3e0a'
+                        key: {
+                            name: 'x_2312002_irmp_work_order'
+                            element: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_choice'
+                        id: '4488d980a85a4511a8158f13cf9d5fee'
+                        key: {
+                            name: 'x_2312002_irmp_road_issue'
+                            element: 'rejection_reason'
+                            value: 'not_city_road'
+                            language: 'en'
+                            dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '455f62f34e484bf08bcbd99d1fe418dd'
+                        key: {
+                            sys_ui_section: {
+                                id: '2d1e703b2a8840c7a851054876341be7'
+                                key: {
+                                    name: 'x_2312002_irmp_road_issue'
+                                    caption: 'Priority score'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: '.begin_split'
+                            position: '0'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '45a6154072f84a2eafa58567a6f0dab5'
+                        key: {
+                            sys_ui_section: {
+                                id: '0cf5e6e219b4468584ce302d34f49430'
+                                key: {
+                                    name: 'x_2312002_irmp_road_report'
+                                    caption: 'Location'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'road_name'
+                            position: '5'
+                        }
+                    },
+                    {
+                        table: 'sys_choice'
+                        id: '48545a3bdf3d43ee9634291da0ef48ec'
+                        key: {
+                            name: 'x_2312002_irmp_road_issue'
+                            element: 'state'
+                            value: '2'
+                            language: 'en'
+                            dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '485af3e5223c4ad0adcfbfeb65e8a04e'
+                        key: {
+                            sys_ui_section: {
+                                id: 'c2a5d240102b482c93d759104acfdedc'
+                                key: {
+                                    name: 'x_2312002_irmp_road_issue'
+                                    caption: 'Details'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'severity'
+                            position: '3'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_section'
+                        id: '486ea579717c4c2e823394ab88de728c'
+                        key: {
+                            name: 'x_2312002_irmp_work_order'
+                            caption: 'Completion'
+                            view: {
+                                id: 'Default view'
+                                key: {
+                                    name: 'NULL'
+                                }
+                            }
+                            sys_domain: 'global'
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: '48f5d930257b4dddaf7e4650b6d8b886'
+                        key: {
+                            name: 'x_2312002_irmp_road_report'
+                            element: 'reporter_name'
+                            language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_form'
+                        id: '4934d9976cbd427b914530eb12bee388'
+                        key: {
+                            name: 'x_2312002_irmp_work_order'
+                            view: {
+                                id: 'Default view'
+                                key: {
+                                    name: 'NULL'
+                                }
+                            }
+                            sys_domain: 'global'
+                        }
+                    },
+                    {
+                        table: 'sys_choice'
+                        id: '49bd5f4bd07f4abaa896f1b8a766d499'
+                        key: {
+                            name: 'x_2312002_irmp_road_issue'
+                            element: 'state'
+                            value: '10'
+                            language: 'en'
+                            dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_choice'
+                        id: '4a8e711e95c548c0aa77c58b3c1e1802'
+                        key: {
+                            name: 'x_2312002_irmp_road_report'
+                            element: 'category'
+                            value: 'crack'
+                            language: 'en'
+                            dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '4ce13ab6969c4e38b62cf7fb86ae6787'
+                        key: {
+                            sys_ui_section: {
+                                id: '9c8617ca26b4402e8d1eeaa9781326c4'
+                                key: {
+                                    name: 'x_2312002_irmp_work_order'
+                                    caption: 'Location'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: '.begin_split'
+                            position: '0'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '4cfd4ec5b5044237bc24168022176104'
+                        key: {
+                            sys_ui_section: {
+                                id: '438e3d20e9dd4094a62949dfc486c958'
+                                key: {
+                                    name: 'x_2312002_irmp_prio_criteria'
+                                    caption: 'Rule'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: '.split'
+                            position: '3'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '4d62a7603ffc4cff9b05803833dca23c'
+                        key: {
+                            sys_ui_section: {
+                                id: '438e3d20e9dd4094a62949dfc486c958'
+                                key: {
+                                    name: 'x_2312002_irmp_prio_criteria'
+                                    caption: 'Rule'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'scoring'
+                            position: '6'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_form_section'
+                        id: '4e089fc955424964a21b35355ba4bc53'
+                        key: {
+                            sys_ui_form: {
+                                id: '848f266cb4aa4aa18ae3943444c07394'
+                                key: {
+                                    name: 'x_2312002_irmp_road_issue'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            sys_ui_section: {
+                                id: '2d1e703b2a8840c7a851054876341be7'
+                                key: {
+                                    name: 'x_2312002_irmp_road_issue'
+                                    caption: 'Priority score'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
+                        id: '4e5327724ec84acaa47e08a9038e0438'
+                        key: {
+                            name: 'x_2312002_irmp_road_report'
+                            element: 'category'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '4f600b563f2c4526b6f9efa605891785'
+                        key: {
+                            sys_ui_section: {
+                                id: '8932acadee144bce97340d9be1c597b9'
+                                key: {
+                                    name: 'x_2312002_irmp_road_issue'
+                                    caption: 'Location'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: '.begin_split'
+                            position: '0'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '500d1cf034b4416eb3d8edc365744561'
+                        key: {
+                            sys_ui_section: {
+                                id: '827c5c574ec9490caba0d438c38a64fd'
+                                key: {
+                                    name: 'x_2312002_irmp_work_order'
+                                    caption: 'Work order'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'instructions'
+                            position: '11'
+                        }
+                    },
+                    {
+                        table: 'sys_choice_set'
+                        id: '50b7fc88d1114991ad9c9fa86244e71b'
+                        key: {
+                            name: 'x_2312002_irmp_work_order'
+                            element: 'type'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_form_section'
+                        id: '518420ca477d4f659ac08dc87d166a82'
+                        key: {
+                            sys_ui_form: {
+                                id: '8e6f6b087cb94060b7bf994780b818e7'
+                                key: {
+                                    name: 'x_2312002_irmp_road_report'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            sys_ui_section: {
+                                id: '0cf5e6e219b4468584ce302d34f49430'
+                                key: {
+                                    name: 'x_2312002_irmp_road_report'
+                                    caption: 'Location'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '531e36a01edc4cca9895fdc65c5a83ff'
+                        key: {
+                            sys_ui_section: {
+                                id: 'bf3ade32a02449cf8daff057fe8f3db6'
+                                key: {
+                                    name: 'x_2312002_irmp_road_report'
+                                    caption: 'Report'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'reporter_email'
+                            position: '8'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
+                        id: '545da330c1814c0bb253aeadd396b395'
+                        key: {
+                            name: 'x_2312002_irmp_prio_criteria'
+                            element: 'active'
+                        }
+                    },
+                    {
+                        table: 'sys_choice'
+                        id: '5461cc3f0d9146a4a959651d17c52dc0'
+                        key: {
+                            name: 'x_2312002_irmp_road_report'
+                            element: 'state'
+                            value: '2'
+                            language: 'en'
+                            dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '546ffd1197b74bcdb19ecf86eeb7a4f3'
+                        key: {
+                            sys_ui_section: {
+                                id: 'd28943a73e6b43cf92782af0a60de0a7'
+                                key: {
+                                    name: 'x_2312002_irmp_road_report'
+                                    caption: 'Duplicate check'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: '.end_split'
+                            position: '5'
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: '54e045dd1abe4212a1cd9de705b6ff24'
+                        key: {
+                            name: 'x_2312002_irmp_work_order'
+                            element: 'latitude'
+                            language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
+                        id: '56a7d33d26254a808c39c1d63983b210'
+                        key: {
+                            name: 'x_2312002_irmp_road_issue'
+                            element: 'rejection_note'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
+                        id: '56e101a7ddba4d7ebcc1260ad29dd209'
+                        key: {
+                            name: 'x_2312002_irmp_road_issue'
+                            element: 'near_school_hospital'
+                        }
+                    },
+                    {
+                        table: 'sys_choice_set'
+                        id: '5740864bbf794cb982dfd51814111bd6'
+                        key: {
+                            name: 'x_2312002_irmp_road_report'
+                            element: 'duplicate_status'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_form_section'
+                        id: '57c2ea0784704bbaa58aabefaa2d8932'
+                        key: {
+                            sys_ui_form: {
+                                id: '4934d9976cbd427b914530eb12bee388'
+                                key: {
+                                    name: 'x_2312002_irmp_work_order'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            sys_ui_section: {
+                                id: '9c8617ca26b4402e8d1eeaa9781326c4'
+                                key: {
+                                    name: 'x_2312002_irmp_work_order'
+                                    caption: 'Location'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                        }
+                    },
+                    {
+                        table: 'sys_choice'
+                        id: '59487ce7c42d48f7ae992957d3f9ddc5'
+                        key: {
+                            name: 'x_2312002_irmp_road_issue'
+                            element: 'validated_priority'
+                            value: 'low'
+                            language: 'en'
+                            dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
+                        id: '59ba8f0b35e240cb8b713e110454bef2'
+                        key: {
+                            name: 'x_2312002_irmp_work_order'
+                            element: 'latitude'
+                        }
+                    },
+                    {
+                        table: 'sys_number'
+                        id: '5a891211baad42a081481b9e58ce54bf'
+                        key: {
+                            category: 'x_2312002_irmp_road_report'
+                            prefix: 'RPT'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '5a9063678b2141d18d95c7ed9559bca4'
+                        key: {
+                            sys_ui_section: {
+                                id: 'd28943a73e6b43cf92782af0a60de0a7'
+                                key: {
+                                    name: 'x_2312002_irmp_road_report'
+                                    caption: 'Duplicate check'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: '.begin_split'
+                            position: '0'
+                        }
+                    },
+                    {
+                        table: 'sys_choice'
+                        id: '5adf6affce32487ab0f17c0fc953affd'
+                        key: {
+                            name: 'x_2312002_irmp_road_issue'
+                            element: 'road_type'
+                            value: 'highway'
+                            language: 'en'
+                            dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: '5b0a4e369eca41a69d1d1844a3d49192'
+                        key: {
+                            name: 'x_2312002_irmp_prio_criteria'
+                            element: 'active'
+                            language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_choice'
+                        id: '5b6f42e3e49e441392a36e92e98bfcaf'
+                        key: {
+                            name: 'x_2312002_irmp_road_issue'
+                            element: 'state'
+                            value: '7'
+                            language: 'en'
+                            dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
+                        id: '616f611176494e8fb23b5a610d4f7fd2'
+                        key: {
+                            name: 'x_2312002_irmp_road_issue'
+                            element: 'priority_score'
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: '62b8e9ac7f8342b89542fd8376aba675'
+                        key: {
+                            name: 'x_2312002_irmp_road_report'
+                            element: 'latitude'
+                            language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: '633afe5345b94883b92842cf817dfdaf'
+                        key: {
+                            name: 'x_2312002_irmp_road_report'
+                            element: 'road_issue'
+                            language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_form_section'
+                        id: '64d0e02ba5c14f1f811125fd5f481726'
+                        key: {
+                            sys_ui_form: {
+                                id: '8e6f6b087cb94060b7bf994780b818e7'
+                                key: {
+                                    name: 'x_2312002_irmp_road_report'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            sys_ui_section: {
+                                id: 'bf3ade32a02449cf8daff057fe8f3db6'
+                                key: {
+                                    name: 'x_2312002_irmp_road_report'
+                                    caption: 'Report'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
+                        id: '65877b695bfa4989b00cb85f5a13353a'
+                        key: {
+                            name: 'x_2312002_irmp_work_order'
+                            element: 'completed_on'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_form_section'
+                        id: '65ab86f54ace48a8b1e3e2a0ead0316d'
+                        key: {
+                            sys_ui_form: {
+                                id: '848f266cb4aa4aa18ae3943444c07394'
+                                key: {
+                                    name: 'x_2312002_irmp_road_issue'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            sys_ui_section: {
+                                id: '0a2f911cab1040ef9a96f30a9fe68ac9'
+                                key: {
+                                    name: 'x_2312002_irmp_road_issue'
+                                    caption: 'Validation'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '66a27a2542d54fc7858ee53c61534bb8'
+                        key: {
+                            sys_ui_section: {
+                                id: '8932acadee144bce97340d9be1c597b9'
+                                key: {
+                                    name: 'x_2312002_irmp_road_issue'
+                                    caption: 'Location'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: '.end_split'
+                            position: '7'
+                        }
+                    },
+                    {
+                        table: 'sys_choice'
+                        id: '672df50c38f3486ebae879713495518c'
+                        key: {
+                            name: 'x_2312002_irmp_work_order'
+                            element: 'type'
+                            value: 'repair'
+                            language: 'en'
+                            dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_choice'
+                        id: '676bd290c47940a4a0c02aadb5869ec2'
+                        key: {
+                            name: 'x_2312002_irmp_road_report'
+                            element: 'road_type'
+                            value: 'highway'
+                            language: 'en'
+                            dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '67aeb6e7818944c591c4f67a715b535a'
+                        key: {
+                            sys_ui_section: {
+                                id: '486ea579717c4c2e823394ab88de728c'
+                                key: {
+                                    name: 'x_2312002_irmp_work_order'
+                                    caption: 'Completion'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: '.end_split'
+                            position: '4'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
+                        id: '67b7a468259749fcbf7e2d0c84ff5885'
+                        key: {
+                            name: 'x_2312002_irmp_road_report'
+                            element: 'address'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '68563a517b9c411185452ffd3b689cb2'
+                        key: {
+                            sys_ui_section: {
+                                id: '8932acadee144bce97340d9be1c597b9'
+                                key: {
+                                    name: 'x_2312002_irmp_road_issue'
+                                    caption: 'Location'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'road_name'
+                            position: '1'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '6924e51b3a5249159511f48ea254e9e2'
+                        key: {
+                            sys_ui_section: {
+                                id: '827c5c574ec9490caba0d438c38a64fd'
+                                key: {
+                                    name: 'x_2312002_irmp_work_order'
+                                    caption: 'Work order'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'number'
+                            position: '1'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '699b59e497ec42eabad014e2040947fd'
+                        key: {
+                            sys_ui_section: {
+                                id: 'bf3ade32a02449cf8daff057fe8f3db6'
+                                key: {
+                                    name: 'x_2312002_irmp_road_report'
+                                    caption: 'Report'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'reported_by'
+                            position: '6'
+                        }
+                    },
+                    {
+                        table: 'sys_choice_set'
+                        id: '6b1817318a6941908ec3d2a9baac484c'
+                        key: {
+                            name: 'x_2312002_irmp_road_issue'
+                            element: 'rejection_reason'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
+                        id: '6cb50603c1d743eba71e4ed80afcadcd'
+                        key: {
+                            name: 'x_2312002_irmp_work_order'
+                            element: 'road_issue'
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: '6db2cf1efc2b4f4daad7cffe0ec8f9ae'
+                        key: {
+                            name: 'x_2312002_irmp_road_report'
+                            element: 'duplicate_status'
+                            language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '6de589d9ac9040caaa9651ebf841f72c'
+                        key: {
+                            sys_ui_section: {
+                                id: '2d1e703b2a8840c7a851054876341be7'
+                                key: {
+                                    name: 'x_2312002_irmp_road_issue'
+                                    caption: 'Priority score'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: '.split'
+                            position: '3'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '6ea09b2d249847889ffc1e2ee7893df8'
+                        key: {
+                            sys_ui_section: {
+                                id: 'c2a5d240102b482c93d759104acfdedc'
+                                key: {
+                                    name: 'x_2312002_irmp_road_issue'
+                                    caption: 'Details'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'assigned_to'
+                            position: '7'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '6f68e56c453c4e5a9314800e6bf7a377'
+                        key: {
+                            sys_ui_section: {
+                                id: '0cf5e6e219b4468584ce302d34f49430'
+                                key: {
+                                    name: 'x_2312002_irmp_road_report'
+                                    caption: 'Location'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: '.end_split'
+                            position: '7'
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: '7018e6c9b4c442a3af3844d7b1b56683'
+                        key: {
+                            name: 'x_2312002_irmp_prio_criteria'
+                            element: 'weight'
+                            language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_choice'
+                        id: '7038d42648cf44ddb004d1202c67e52f'
+                        key: {
+                            name: 'x_2312002_irmp_road_issue'
+                            element: 'category'
+                            value: 'damaged_sign'
+                            language: 'en'
+                            dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '72dde39bcf074a81bee2255df97b0a8f'
+                        key: {
+                            sys_ui_section: {
+                                id: 'c2a5d240102b482c93d759104acfdedc'
+                                key: {
+                                    name: 'x_2312002_irmp_road_issue'
+                                    caption: 'Details'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'description'
+                            position: '12'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_form_section'
+                        id: '7339092b6d5940e591e3dcd2cd779766'
+                        key: {
+                            sys_ui_form: {
+                                id: '848f266cb4aa4aa18ae3943444c07394'
+                                key: {
+                                    name: 'x_2312002_irmp_road_issue'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            sys_ui_section: {
+                                id: 'c2a5d240102b482c93d759104acfdedc'
+                                key: {
+                                    name: 'x_2312002_irmp_road_issue'
+                                    caption: 'Details'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                        }
+                    },
+                    {
+                        table: 'sys_choice'
+                        id: '74f10c7d289d4ba9999104b806d51bfc'
+                        key: {
+                            name: 'x_2312002_irmp_road_report'
+                            element: 'severity'
+                            value: 'low'
+                            language: 'en'
+                            dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_choice'
+                        id: '751e029a682b42ea932ca161cd36e1c2'
+                        key: {
+                            name: 'x_2312002_irmp_road_report'
+                            element: 'road_type'
+                            value: 'main_road'
+                            language: 'en'
+                            dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_user_role'
+                        id: '76494ddbedbb478f908d3ea8b0451d8a'
+                        key: {
+                            name: 'x_2312002_irmp.engineer'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_section'
+                        id: '7ba8428814114e1a91f13cd6212f2494'
+                        key: {
+                            name: 'x_2312002_irmp_road_issue'
+                            caption: 'Work orders'
+                            view: {
+                                id: 'Default view'
+                                key: {
+                                    name: 'NULL'
+                                }
+                            }
+                            sys_domain: 'global'
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: '7cfb290ac9334b06b83024e6b78c2e8e'
+                        key: {
+                            name: 'x_2312002_irmp_road_report'
+                            element: 'reported_by'
+                            language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: '7d543f50653645c6b576e44798c76067'
+                        key: {
+                            name: 'x_2312002_irmp_work_order'
+                            element: 'work_done'
+                            language: 'en'
+                        }
+                    },
+                    {
+                        table: 'ua_table_licensing_config'
+                        id: '7d8f388845ea41e49e59dff685f1c564'
+                        key: {
+                            name: 'x_2312002_irmp_road_report'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '7e40ced103644a48a214281f3432e113'
+                        key: {
+                            sys_ui_section: {
+                                id: '827c5c574ec9490caba0d438c38a64fd'
+                                key: {
+                                    name: 'x_2312002_irmp_work_order'
+                                    caption: 'Work order'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: '.split'
+                            position: '5'
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: '7eadd0929cea476e84948418f8a4f578'
+                        key: {
+                            name: 'x_2312002_irmp_road_report'
+                            element: 'severity'
+                            language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '7f85ccc7007c4c9fa16b5f56939872bf'
+                        key: {
+                            sys_ui_section: {
+                                id: '486ea579717c4c2e823394ab88de728c'
+                                key: {
+                                    name: 'x_2312002_irmp_work_order'
+                                    caption: 'Completion'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: '.begin_split'
+                            position: '0'
+                        }
+                    },
+                    {
+                        table: 'sys_choice'
+                        id: '7fc9fdbacaf84c78b9bdfeac98fc7a1b'
+                        key: {
+                            name: 'x_2312002_irmp_road_issue'
+                            element: 'road_type'
+                            value: 'local_road'
+                            language: 'en'
+                            dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_choice_set'
+                        id: '80824dbe4210465ab9635c6e4019dd14'
+                        key: {
+                            name: 'x_2312002_irmp_road_report'
+                            element: 'road_type'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '80b9e142bc2e43be953c59a86a6de58b'
+                        key: {
+                            sys_ui_section: {
+                                id: 'c2a5d240102b482c93d759104acfdedc'
+                                key: {
+                                    name: 'x_2312002_irmp_road_issue'
+                                    caption: 'Details'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'report_count'
+                            position: '4'
+                        }
+                    },
+                    {
+                        table: 'sys_choice'
+                        id: '80e78a36ae53412799f0dfda44eefb40'
+                        key: {
+                            name: 'x_2312002_irmp_road_issue'
+                            element: 'road_type'
+                            value: 'main_road'
+                            language: 'en'
+                            dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_choice_set'
+                        id: '811e2cccea4c4972868c64991e70450d'
+                        key: {
+                            name: 'x_2312002_irmp_road_report'
+                            element: 'severity'
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: '8199e359a7534188926f598d411f1b37'
+                        key: {
+                            name: 'x_2312002_irmp_road_issue'
+                            element: 'ai_repair_summary'
+                            language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '819f01af5a0c4342b9885b2ee4df541e'
+                        key: {
+                            sys_ui_section: {
+                                id: '827c5c574ec9490caba0d438c38a64fd'
+                                key: {
+                                    name: 'x_2312002_irmp_work_order'
+                                    caption: 'Work order'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: '.begin_split'
+                            position: '0'
+                        }
+                    },
+                    {
+                        table: 'sys_choice'
+                        id: '81ac2d70487e4ef9b78d020c4ebeefbc'
+                        key: {
+                            name: 'x_2312002_irmp_road_report'
+                            element: 'category'
+                            value: 'other'
+                            language: 'en'
+                            dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_number'
+                        id: '8275072b2f2a417e9d78497933f710c2'
+                        key: {
+                            category: 'x_2312002_irmp_road_issue'
+                            prefix: 'ISS'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_section'
+                        id: '827c5c574ec9490caba0d438c38a64fd'
+                        key: {
+                            name: 'x_2312002_irmp_work_order'
+                            caption: 'Work order'
+                            view: {
+                                id: 'Default view'
+                                key: {
+                                    name: 'NULL'
+                                }
+                            }
+                            sys_domain: 'global'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '829e04746d9a4848843b6c4098b20d16'
+                        key: {
+                            sys_ui_section: {
+                                id: '0a2f911cab1040ef9a96f30a9fe68ac9'
+                                key: {
+                                    name: 'x_2312002_irmp_road_issue'
+                                    caption: 'Validation'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'override_reason'
+                            position: '2'
+                        }
+                    },
+                    {
+                        table: 'sys_choice'
+                        id: '84668ec5d224468a8f2c8450e937a16f'
+                        key: {
+                            name: 'x_2312002_irmp_road_report'
+                            element: 'category'
+                            value: 'damaged_sign'
+                            language: 'en'
+                            dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_form'
+                        id: '848f266cb4aa4aa18ae3943444c07394'
+                        key: {
+                            name: 'x_2312002_irmp_road_issue'
+                            view: {
+                                id: 'Default view'
+                                key: {
+                                    name: 'NULL'
+                                }
+                            }
+                            sys_domain: 'global'
+                        }
+                    },
+                    {
+                        table: 'sys_db_object'
+                        id: '857ab3cfa6a7431eb64ba25214d41969'
+                        key: {
+                            name: 'x_2312002_irmp_road_issue'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '85a35432fe924e609153de9bedf67fd9'
+                        key: {
+                            sys_ui_section: {
+                                id: 'bf3ade32a02449cf8daff057fe8f3db6'
+                                key: {
+                                    name: 'x_2312002_irmp_road_report'
+                                    caption: 'Report'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'notify_me'
+                            position: '9'
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: '86431323869748449f60d3c91832b650'
+                        key: {
+                            name: 'x_2312002_irmp_road_issue'
+                            element: 'longitude'
+                            language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
+                        id: '866891242b464da989e0e11cf44c40d9'
+                        key: {
+                            name: 'x_2312002_irmp_work_order'
+                            element: 'work_done'
+                        }
+                    },
+                    {
+                        table: 'sys_db_object'
+                        id: '87d4a8e589a448d4aa96f604554360f5'
+                        key: {
+                            name: 'x_2312002_irmp_road_report'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '880ca21773a24bc1951296fd1fa53088'
+                        key: {
+                            sys_ui_section: {
+                                id: 'd28943a73e6b43cf92782af0a60de0a7'
+                                key: {
+                                    name: 'x_2312002_irmp_road_report'
+                                    caption: 'Duplicate check'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'road_issue'
+                            position: '1'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_section'
+                        id: '8932acadee144bce97340d9be1c597b9'
+                        key: {
+                            name: 'x_2312002_irmp_road_issue'
+                            caption: 'Location'
+                            view: {
+                                id: 'Default view'
+                                key: {
+                                    name: 'NULL'
+                                }
+                            }
+                            sys_domain: 'global'
+                        }
+                    },
+                    {
+                        table: 'sys_choice'
+                        id: '8a844d1ffe5546df90dd2a8dcf500d4e'
+                        key: {
+                            name: 'x_2312002_irmp_road_report'
+                            element: 'severity'
+                            value: 'medium'
+                            language: 'en'
+                            dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_user_role'
+                        id: '8aa71c2c594b49c3be35133db343e8af'
+                        key: {
+                            name: 'x_2312002_irmp.admin'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '8b0548501f514c60b3c8f1e10e33166c'
+                        key: {
+                            sys_ui_section: {
+                                id: 'd28943a73e6b43cf92782af0a60de0a7'
+                                key: {
+                                    name: 'x_2312002_irmp_road_report'
+                                    caption: 'Duplicate check'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'duplicate_status'
+                            position: '2'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
+                        id: '8bce4c1473924f95ad686fbc64f09c88'
+                        key: {
+                            name: 'x_2312002_irmp_road_issue'
+                            element: 'report_count'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '8c00d27975dd4297bc1af21765802c04'
+                        key: {
+                            sys_ui_section: {
+                                id: 'bf3ade32a02449cf8daff057fe8f3db6'
+                                key: {
+                                    name: 'x_2312002_irmp_road_report'
+                                    caption: 'Report'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'severity'
+                            position: '3'
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: '8c05f16c86414436a54d6eaf24a54e07'
+                        key: {
+                            name: 'x_2312002_irmp_road_issue'
+                            element: 'road_type'
+                            language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
+                        id: '8c66f15fdb7049658cc5ccc012125a83'
+                        key: {
+                            name: 'x_2312002_irmp_work_order'
+                            element: 'longitude'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '8cfc1f323ec542408709029418ae7110'
+                        key: {
+                            sys_ui_section: {
+                                id: 'bf3ade32a02449cf8daff057fe8f3db6'
+                                key: {
+                                    name: 'x_2312002_irmp_road_report'
+                                    caption: 'Report'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'reporter_name'
+                            position: '7'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_form'
+                        id: '8e6f6b087cb94060b7bf994780b818e7'
+                        key: {
+                            name: 'x_2312002_irmp_road_report'
+                            view: {
+                                id: 'Default view'
+                                key: {
+                                    name: 'NULL'
+                                }
+                            }
+                            sys_domain: 'global'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '8ee8a36671624cfcb45f28907ccdc4f7'
+                        key: {
+                            sys_ui_section: {
+                                id: '438e3d20e9dd4094a62949dfc486c958'
+                                key: {
+                                    name: 'x_2312002_irmp_prio_criteria'
+                                    caption: 'Rule'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'name'
+                            position: '1'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '8ee902c9073c4cda9e8d3f1afc2b29ac'
+                        key: {
+                            sys_ui_section: {
+                                id: '0cf5e6e219b4468584ce302d34f49430'
+                                key: {
+                                    name: 'x_2312002_irmp_road_report'
+                                    caption: 'Location'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'road_type'
+                            position: '6'
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: '8f481d95675640e59c974d2b0eaee579'
+                        key: {
+                            name: 'x_2312002_irmp_road_report'
+                            element: 'address'
+                            language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '8f57d010bdba4d9eb7a2ca698e47a0da'
+                        key: {
+                            sys_ui_section: {
+                                id: '2d1e703b2a8840c7a851054876341be7'
+                                key: {
+                                    name: 'x_2312002_irmp_road_issue'
+                                    caption: 'Priority score'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'repeat_repairs'
+                            position: '4'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary_override'
+                        id: '8f799d8d8e2d4c66a6d58c1b9507be29'
+                        key: {
+                            name: 'x_2312002_irmp_work_order'
+                            element: 'approval'
+                        }
+                    },
+                    {
+                        table: 'sys_choice'
+                        id: '8f957880b45d4fa3a9be93181d705b7d'
+                        key: {
+                            name: 'x_2312002_irmp_road_report'
+                            element: 'duplicate_status'
+                            value: 'linked'
+                            language: 'en'
+                            dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: '9048c073f5f74881b500e55ca2b26822'
+                        key: {
+                            name: 'x_2312002_irmp_road_issue'
+                            element: 'validated_by'
+                            language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
+                        id: '9071ce4399994057bf9d58642e097e8a'
+                        key: {
+                            name: 'x_2312002_irmp_road_issue'
+                            element: 'repeat_repairs'
+                        }
+                    },
+                    {
+                        table: 'sys_choice'
+                        id: '90f07be4f9af4dfbae1a527f0c005b1a'
+                        key: {
+                            name: 'x_2312002_irmp_road_report'
+                            element: 'state'
+                            value: '3'
+                            language: 'en'
+                            dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
+                        id: '91bf315593b048a4afe0918918466736'
+                        key: {
+                            name: 'x_2312002_irmp_road_issue'
+                            element: 'validated_priority'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '921663e22f8a48ffb10dd13b57785e6f'
+                        key: {
+                            sys_ui_section: {
+                                id: '2d1e703b2a8840c7a851054876341be7'
+                                key: {
+                                    name: 'x_2312002_irmp_road_issue'
+                                    caption: 'Priority score'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'score_breakdown'
+                            position: '6'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_form_section'
+                        id: '92543ca0d97c4535ac82c1d4f6b354e8'
+                        key: {
+                            sys_ui_form: {
+                                id: '848f266cb4aa4aa18ae3943444c07394'
+                                key: {
+                                    name: 'x_2312002_irmp_road_issue'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            sys_ui_section: {
+                                id: '94b2d9bd32a84361804b48464b1a54b9'
+                                key: {
+                                    name: 'x_2312002_irmp_road_issue'
+                                    caption: 'Repair history'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                        }
+                    },
+                    {
+                        table: 'sys_choice'
+                        id: '93e9837fbeee4a2aac0de9397ad23d58'
+                        key: {
+                            name: 'x_2312002_irmp_road_issue'
+                            element: 'category'
+                            value: 'other'
+                            language: 'en'
+                            dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_section'
+                        id: '94b2d9bd32a84361804b48464b1a54b9'
+                        key: {
+                            name: 'x_2312002_irmp_road_issue'
+                            caption: 'Repair history'
+                            view: {
+                                id: 'Default view'
+                                key: {
+                                    name: 'NULL'
+                                }
+                            }
+                            sys_domain: 'global'
+                        }
+                    },
+                    {
+                        table: 'sys_choice'
+                        id: '963c0c20bcc14fd99fc225f6db2b7a65'
+                        key: {
+                            name: 'x_2312002_irmp_road_issue'
+                            element: 'severity'
+                            value: 'medium'
+                            language: 'en'
+                            dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_choice'
+                        id: '9660710e7d57483cbae201d19c8a2d34'
+                        key: {
+                            name: 'x_2312002_irmp_work_order'
+                            element: 'state'
+                            value: '1'
+                            language: 'en'
+                            dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '966d095d63f245d7b34a5a109f3e140a'
+                        key: {
+                            sys_ui_section: {
+                                id: '8932acadee144bce97340d9be1c597b9'
+                                key: {
+                                    name: 'x_2312002_irmp_road_issue'
+                                    caption: 'Location'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'road_type'
+                            position: '2'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_form_section'
+                        id: '96cc25caa0594f2e91e6d2dde6cce656'
+                        key: {
+                            sys_ui_form: {
+                                id: '4934d9976cbd427b914530eb12bee388'
+                                key: {
+                                    name: 'x_2312002_irmp_work_order'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            sys_ui_section: {
+                                id: '827c5c574ec9490caba0d438c38a64fd'
+                                key: {
+                                    name: 'x_2312002_irmp_work_order'
+                                    caption: 'Work order'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                        }
+                    },
+                    {
+                        table: 'sys_choice'
+                        id: '9731189f7ca34d0daf0316b54f312775'
+                        key: {
+                            name: 'x_2312002_irmp_road_report'
+                            element: 'duplicate_status'
+                            value: 'new'
+                            language: 'en'
+                            dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: '988770f3f1f8461c8784fd73426ea1c1'
+                        key: {
+                            name: 'x_2312002_irmp_road_issue'
+                            element: 'rejection_note'
+                            language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_choice'
+                        id: '98f3e7849c524d7f9edf2fac589771f6'
+                        key: {
+                            name: 'x_2312002_irmp_road_issue'
+                            element: 'validated_priority'
+                            value: 'medium'
+                            language: 'en'
+                            dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '990f60eed7f3412f95de7574a4a79681'
+                        key: {
+                            sys_ui_section: {
+                                id: '8932acadee144bce97340d9be1c597b9'
+                                key: {
+                                    name: 'x_2312002_irmp_road_issue'
+                                    caption: 'Location'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'latitude'
+                            position: '5'
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: '9a6956726f0d4ed8b0adfc81094efa89'
+                        key: {
+                            name: 'x_2312002_irmp_work_order'
+                            element: 'planned_date'
+                            language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_section'
+                        id: '9c8617ca26b4402e8d1eeaa9781326c4'
+                        key: {
+                            name: 'x_2312002_irmp_work_order'
+                            caption: 'Location'
+                            view: {
+                                id: 'Default view'
+                                key: {
+                                    name: 'NULL'
+                                }
+                            }
+                            sys_domain: 'global'
+                        }
+                    },
+                    {
+                        table: 'sys_choice'
+                        id: '9f20a4054d564869a43525aa6d93b7d5'
+                        key: {
+                            name: 'x_2312002_irmp_road_issue'
+                            element: 'severity'
+                            value: 'critical'
+                            language: 'en'
+                            dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_choice'
+                        id: 'a046d1ae193140e2b68bec88021ed041'
+                        key: {
+                            name: 'x_2312002_irmp_work_order'
+                            element: 'state'
+                            value: '4'
+                            language: 'en'
+                            dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: 'a069221d17e44006932f2687bed8fb19'
+                        key: {
+                            name: 'x_2312002_irmp_road_issue'
+                            element: 'latitude'
+                            language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
+                        id: 'a082b5dcdaf441e29be9bd039c15d9c8'
+                        key: {
+                            name: 'x_2312002_irmp_work_order'
+                            element: 'instructions'
+                        }
+                    },
+                    {
+                        table: 'sys_number'
+                        id: 'a18435cfe579482e8b23d36e9a0fdc46'
+                        key: {
+                            category: 'x_2312002_irmp_work_order'
+                            prefix: 'WO'
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: 'a18d6c4331ff45418e492e5aa7d4d799'
+                        key: {
+                            name: 'x_2312002_irmp_work_order'
+                            element: 'road_name'
+                            language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: 'a1c2bbf8a60946478a4ed8a25af974fd'
+                        key: {
+                            sys_ui_section: {
+                                id: '9c8617ca26b4402e8d1eeaa9781326c4'
+                                key: {
+                                    name: 'x_2312002_irmp_work_order'
+                                    caption: 'Location'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: '.end_split'
+                            position: '5'
+                        }
+                    },
+                    {
+                        table: 'sys_choice'
+                        id: 'a28204a047e8410a9992fc03f8de288d'
+                        key: {
+                            name: 'x_2312002_irmp_road_issue'
+                            element: 'severity'
+                            value: 'low'
+                            language: 'en'
+                            dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: 'a345337ca2954293b9b6f6fe32a310ca'
+                        key: {
+                            name: 'x_2312002_irmp_work_order'
+                            element: 'completed_on'
+                            language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: 'a4f174d97e874edaabbc8c1a23c5381a'
+                        key: {
+                            name: 'x_2312002_irmp_road_issue'
+                            element: 'NULL'
+                            language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: 'a6b580ae58c64cb5bbc2ebd3d16c52f7'
+                        key: {
+                            sys_ui_section: {
+                                id: '2d1e703b2a8840c7a851054876341be7'
+                                key: {
+                                    name: 'x_2312002_irmp_road_issue'
+                                    caption: 'Priority score'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'priority_score'
+                            position: '1'
+                        }
+                    },
+                    {
+                        table: 'sys_choice'
+                        id: 'aa3b750b1b4c42ada530f3dee9bbc0d7'
+                        key: {
+                            name: 'x_2312002_irmp_road_issue'
+                            element: 'recommended_priority'
+                            value: 'medium'
+                            language: 'en'
+                            dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: 'aab567e341934c91ae14353bf9f5dc97'
+                        key: {
+                            sys_ui_section: {
+                                id: '827c5c574ec9490caba0d438c38a64fd'
+                                key: {
+                                    name: 'x_2312002_irmp_work_order'
+                                    caption: 'Work order'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'road_issue'
+                            position: '2'
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: 'acef56337bc24a1bbed38c72b81cdaea'
+                        key: {
+                            name: 'x_2312002_irmp_road_issue'
+                            element: 'override_reason'
+                            language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: 'adcb88f06a4641fda97583bb47c9006f'
+                        key: {
+                            sys_ui_section: {
+                                id: '9c8617ca26b4402e8d1eeaa9781326c4'
+                                key: {
+                                    name: 'x_2312002_irmp_work_order'
+                                    caption: 'Location'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: '.split'
+                            position: '2'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: 'ae0e1b19929b44bdbe8863e137fa300d'
+                        key: {
+                            sys_ui_section: {
+                                id: '827c5c574ec9490caba0d438c38a64fd'
+                                key: {
+                                    name: 'x_2312002_irmp_work_order'
+                                    caption: 'Work order'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'approval'
+                            position: '7'
+                        }
+                    },
+                    {
+                        table: 'sys_choice'
+                        id: 'ae51da0f13394520969092f3f30fd59c'
+                        key: {
+                            name: 'x_2312002_irmp_road_issue'
+                            element: 'state'
+                            value: '11'
+                            language: 'en'
+                            dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: 'af976aa089a74a3fa283384ae5b199f6'
+                        key: {
+                            name: 'x_2312002_irmp_work_order'
+                            element: 'longitude'
+                            language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_choice'
+                        id: 'aff44c47b52546ac96741e598c7f73e5'
+                        key: {
+                            name: 'x_2312002_irmp_work_order'
+                            element: 'state'
+                            value: '10'
+                            language: 'en'
+                            dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: 'b04b971eec8247c5a58108fd3587783b'
+                        key: {
+                            sys_ui_section: {
+                                id: 'bf3ade32a02449cf8daff057fe8f3db6'
+                                key: {
+                                    name: 'x_2312002_irmp_road_report'
+                                    caption: 'Report'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'state'
+                            position: '4'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: 'b216855c32d643f2b1a1d7e51aaf5bc6'
+                        key: {
+                            sys_ui_section: {
+                                id: 'bf3ade32a02449cf8daff057fe8f3db6'
+                                key: {
+                                    name: 'x_2312002_irmp_road_report'
+                                    caption: 'Report'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'category'
+                            position: '2'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
+                        id: 'b2a1cc07ef664211860ad40b273daac0'
+                        key: {
+                            name: 'x_2312002_irmp_work_order'
+                            element: 'cost'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
+                        id: 'b2e48cf84d5a44898ca520f441b7c3bf'
+                        key: {
+                            name: 'x_2312002_irmp_road_issue'
+                            element: 'override_reason'
+                        }
+                    },
+                    {
+                        table: 'sys_choice'
+                        id: 'b3cc7cfdb37b414db2ce0871eba9befb'
+                        key: {
+                            name: 'x_2312002_irmp_work_order'
+                            element: 'state'
+                            value: '3'
+                            language: 'en'
+                            dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: 'b4a0eca9d27e47519bdcf49a73193136'
+                        key: {
+                            sys_ui_section: {
+                                id: 'c2a5d240102b482c93d759104acfdedc'
+                                key: {
+                                    name: 'x_2312002_irmp_road_issue'
+                                    caption: 'Details'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: '.begin_split'
+                            position: '0'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: 'b4e4b4da652845e9be7a1d0b966d1294'
+                        key: {
+                            sys_ui_section: {
+                                id: '0a2f911cab1040ef9a96f30a9fe68ac9'
+                                key: {
+                                    name: 'x_2312002_irmp_road_issue'
+                                    caption: 'Validation'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'validated_by'
+                            position: '4'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: 'b5ef0faba65a4b6ca09e0e4ee78c9613'
+                        key: {
+                            sys_ui_section: {
+                                id: '827c5c574ec9490caba0d438c38a64fd'
+                                key: {
+                                    name: 'x_2312002_irmp_work_order'
+                                    caption: 'Work order'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'planned_date'
+                            position: '4'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: 'b6f1c8fdd4954fcb847b274f43b8cd42'
+                        key: {
+                            sys_ui_section: {
+                                id: '438e3d20e9dd4094a62949dfc486c958'
+                                key: {
+                                    name: 'x_2312002_irmp_prio_criteria'
+                                    caption: 'Rule'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: '.begin_split'
+                            position: '0'
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: 'b6fa084bc56a4483a3428d3bb527f0cc'
+                        key: {
+                            name: 'x_2312002_irmp_prio_criteria'
+                            element: 'scoring'
+                            language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_choice_set'
+                        id: 'b8662f6be8fb4033a20fecad248bbd4e'
+                        key: {
+                            name: 'x_2312002_irmp_road_issue'
+                            element: 'road_type'
+                        }
+                    },
+                    {
+                        table: 'sys_choice'
+                        id: 'b8a68120e42a4d16b45959cbb64410af'
+                        key: {
+                            name: 'x_2312002_irmp_road_report'
+                            element: 'duplicate_status'
+                            value: 'not_duplicate'
+                            language: 'en'
+                            dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_choice'
+                        id: 'b9d497f8fde94fd49c8187fd650b2131'
+                        key: {
+                            name: 'x_2312002_irmp_road_issue'
+                            element: 'rejection_reason'
+                            value: 'nothing_found'
+                            language: 'en'
+                            dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_choice'
+                        id: 'bb53714f66464275b535197ca482005f'
+                        key: {
+                            name: 'x_2312002_irmp_road_report'
+                            element: 'category'
+                            value: 'road_marking'
+                            language: 'en'
+                            dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: 'bcb21b9bec564a2aadf2f80dfe4e3dd5'
+                        key: {
+                            sys_ui_section: {
+                                id: 'c2a5d240102b482c93d759104acfdedc'
+                                key: {
+                                    name: 'x_2312002_irmp_road_issue'
+                                    caption: 'Details'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'short_description'
+                            position: '11'
+                        }
+                    },
+                    {
+                        table: 'sys_choice'
+                        id: 'bcd23845f46743b192dba54920c64b2e'
+                        key: {
+                            name: 'x_2312002_irmp_road_issue'
+                            element: 'category'
+                            value: 'pothole'
+                            language: 'en'
+                            dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
+                        id: 'bf24dabdcaeb44da9fef20788ca73f2c'
+                        key: {
+                            name: 'x_2312002_irmp_road_report'
+                            element: 'reporter_email'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_section'
+                        id: 'bf3ade32a02449cf8daff057fe8f3db6'
+                        key: {
+                            name: 'x_2312002_irmp_road_report'
+                            caption: 'Report'
+                            view: {
+                                id: 'Default view'
+                                key: {
+                                    name: 'NULL'
+                                }
+                            }
+                            sys_domain: 'global'
+                        }
+                    },
+                    {
+                        table: 'sys_db_object'
+                        id: 'c089f10d0afb462488e01e9b1abb402d'
+                        key: {
+                            name: 'x_2312002_irmp_prio_criteria'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
+                        id: 'c1a5260fd32343cea18f4b103b50de63'
+                        key: {
+                            name: 'x_2312002_irmp_road_issue'
+                            element: 'longitude'
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: 'c238c79e2b824b5c8a03803d4b7eab44'
+                        key: {
+                            name: 'x_2312002_irmp_road_issue'
+                            element: 'inspection_due'
+                            language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_section'
+                        id: 'c2a5d240102b482c93d759104acfdedc'
+                        key: {
+                            name: 'x_2312002_irmp_road_issue'
+                            caption: 'Details'
+                            view: {
+                                id: 'Default view'
+                                key: {
+                                    name: 'NULL'
+                                }
+                            }
+                            sys_domain: 'global'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: 'c357a35b69724ccc9b1a413ee89e8cb2'
+                        key: {
+                            sys_ui_section: {
+                                id: '8932acadee144bce97340d9be1c597b9'
+                                key: {
+                                    name: 'x_2312002_irmp_road_issue'
+                                    caption: 'Location'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: '.split'
+                            position: '4'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: 'c3a3165a567c47caa0b429a5e3e334da'
+                        key: {
+                            sys_ui_section: {
+                                id: '0cf5e6e219b4468584ce302d34f49430'
+                                key: {
+                                    name: 'x_2312002_irmp_road_report'
+                                    caption: 'Location'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'latitude'
+                            position: '1'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
+                        id: 'c4547b0a867249f697f0840b8202de09'
+                        key: {
+                            name: 'x_2312002_irmp_road_report'
+                            element: 'road_type'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: 'c57035068855456c96ef5230255dd8b1'
+                        key: {
+                            sys_ui_section: {
+                                id: '9c8617ca26b4402e8d1eeaa9781326c4'
+                                key: {
+                                    name: 'x_2312002_irmp_work_order'
+                                    caption: 'Location'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'latitude'
+                            position: '3'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: 'c57fb837415241348912982c52e50858'
+                        key: {
+                            sys_ui_section: {
+                                id: '9c8617ca26b4402e8d1eeaa9781326c4'
+                                key: {
+                                    name: 'x_2312002_irmp_work_order'
+                                    caption: 'Location'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'longitude'
+                            position: '4'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
+                        id: 'c60bc17634a64fa99b109768aa835288'
+                        key: {
+                            name: 'x_2312002_irmp_work_order'
+                            element: 'type'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: 'c673ba715bfa482f88d4b7c5e2760a6d'
+                        key: {
+                            sys_ui_section: {
+                                id: 'c2a5d240102b482c93d759104acfdedc'
+                                key: {
+                                    name: 'x_2312002_irmp_road_issue'
+                                    caption: 'Details'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'category'
+                            position: '2'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
+                        id: 'c68b675394304f9ab2a9f04bfed7440b'
+                        key: {
+                            name: 'x_2312002_irmp_road_issue'
+                            element: 'ai_repair_summary'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
+                        id: 'c6964a105ad14c56bd227f01228037b8'
+                        key: {
+                            name: 'x_2312002_irmp_road_issue'
+                            element: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_choice'
+                        id: 'c7283b133553478d86e38f5508b8c87c'
+                        key: {
+                            name: 'x_2312002_irmp_road_issue'
+                            element: 'validated_priority'
+                            value: 'high'
+                            language: 'en'
+                            dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_choice'
+                        id: 'c8c2ac654ec045e68affe400de6ae54c'
+                        key: {
+                            name: 'x_2312002_irmp_road_report'
+                            element: 'state'
+                            value: '1'
+                            language: 'en'
+                            dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
+                        id: 'c93848e699b44d0d84d70e69168c5a96'
+                        key: {
+                            name: 'x_2312002_irmp_road_issue'
+                            element: 'latitude'
+                        }
+                    },
+                    {
+                        table: 'sys_choice'
+                        id: 'c949ef259d4042a59c43d8ab9339745d'
+                        key: {
+                            name: 'x_2312002_irmp_road_report'
+                            element: 'duplicate_status'
+                            value: 'suggested'
+                            language: 'en'
+                            dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: 'c9882b8170a34ea2b87a7058c3b9bf6c'
+                        key: {
+                            sys_ui_section: {
+                                id: 'c2a5d240102b482c93d759104acfdedc'
+                                key: {
+                                    name: 'x_2312002_irmp_road_issue'
+                                    caption: 'Details'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: '.end_split'
+                            position: '10'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: 'c9b8c00e55c94152a30a63b1b22f07a3'
+                        key: {
+                            sys_ui_section: {
+                                id: '8932acadee144bce97340d9be1c597b9'
+                                key: {
+                                    name: 'x_2312002_irmp_road_issue'
+                                    caption: 'Location'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'longitude'
+                            position: '6'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: 'cbaa439b2fc54c779f68b84a4e249e34'
+                        key: {
+                            sys_ui_section: {
+                                id: 'c2a5d240102b482c93d759104acfdedc'
+                                key: {
+                                    name: 'x_2312002_irmp_road_issue'
+                                    caption: 'Details'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'state'
+                            position: '6'
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: 'cc4e3faaddde44968ab65157f8511a24'
+                        key: {
+                            name: 'x_2312002_irmp_road_issue'
+                            element: 'score_breakdown'
+                            language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: 'ccb73aff922948f9b9acc1582205bc3d'
+                        key: {
+                            name: 'x_2312002_irmp_road_issue'
+                            element: 'overdue'
+                            language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: 'cec045304eec42d4be788bad84c7e16f'
+                        key: {
+                            sys_ui_section: {
+                                id: 'bf3ade32a02449cf8daff057fe8f3db6'
+                                key: {
+                                    name: 'x_2312002_irmp_road_report'
+                                    caption: 'Report'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: '.begin_split'
+                            position: '0'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
+                        id: 'cec251397b724b85958a7b001728cd35'
+                        key: {
+                            name: 'x_2312002_irmp_road_issue'
+                            element: 'overdue'
+                        }
+                    },
+                    {
+                        table: 'sys_choice_set'
+                        id: 'd167b639ffbb4ef5ae8b04565898c082'
+                        key: {
+                            name: 'x_2312002_irmp_road_issue'
+                            element: 'severity'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: 'd1e56bd8bfa94de38a168204fc3e3475'
+                        key: {
+                            sys_ui_section: {
+                                id: 'd28943a73e6b43cf92782af0a60de0a7'
+                                key: {
+                                    name: 'x_2312002_irmp_road_report'
+                                    caption: 'Duplicate check'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: '.split'
+                            position: '3'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: 'd24d9666536741669a222f31855a7f06'
+                        key: {
+                            sys_ui_section: {
+                                id: '94b2d9bd32a84361804b48464b1a54b9'
+                                key: {
+                                    name: 'x_2312002_irmp_road_issue'
+                                    caption: 'Repair history'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'ai_repair_summary'
+                            position: '0'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_section'
+                        id: 'd28943a73e6b43cf92782af0a60de0a7'
+                        key: {
+                            name: 'x_2312002_irmp_road_report'
+                            caption: 'Duplicate check'
+                            view: {
+                                id: 'Default view'
+                                key: {
+                                    name: 'NULL'
+                                }
+                            }
+                            sys_domain: 'global'
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: 'd2952ec35cc644db9efcb5308630088d'
+                        key: {
+                            name: 'x_2312002_irmp_road_report'
+                            element: 'similarity_score'
+                            language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_user_role_contains'
+                        id: 'd3bfdb74b2024472b40f6869ea099936'
+                        key: {
+                            role: {
+                                id: '8aa71c2c594b49c3be35133db343e8af'
+                                key: {
+                                    name: 'x_2312002_irmp.admin'
+                                }
+                            }
+                            contains: {
+                                id: '76494ddbedbb478f908d3ea8b0451d8a'
+                                key: {
+                                    name: 'x_2312002_irmp.engineer'
+                                }
+                            }
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: 'd40b4234d1c64a678572faa9c1c6679d'
+                        key: {
+                            name: 'x_2312002_irmp_work_order'
+                            element: 'road_issue'
+                            language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
+                        id: 'd5123b61ae344834a916f10b420ef3c7'
+                        key: {
+                            name: 'x_2312002_irmp_road_issue'
+                            element: 'severity'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
+                        id: 'd5f2b81b279c47319b648c44f69fe6fa'
+                        key: {
+                            name: 'x_2312002_irmp_road_report'
+                            element: 'reported_by'
+                        }
+                    },
+                    {
+                        table: 'ua_table_licensing_config'
+                        id: 'd63db51d4c434e5696343371467d6ba9'
+                        key: {
+                            name: 'x_2312002_irmp_work_order'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_form_section'
+                        id: 'd7660feff5cb4bd6a5f214b2da261d49'
+                        key: {
+                            sys_ui_form: {
+                                id: '848f266cb4aa4aa18ae3943444c07394'
+                                key: {
+                                    name: 'x_2312002_irmp_road_issue'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            sys_ui_section: {
+                                id: '7ba8428814114e1a91f13cd6212f2494'
+                                key: {
+                                    name: 'x_2312002_irmp_road_issue'
+                                    caption: 'Work orders'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                        }
+                    },
+                    {
+                        table: 'sys_choice'
+                        id: 'd95fc8ccef014d3cb3284e3c04fc5ec9'
+                        key: {
+                            name: 'x_2312002_irmp_road_issue'
+                            element: 'state'
+                            value: '3'
+                            language: 'en'
+                            dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: 'd9624939f9704fb99b9eae650d547715'
+                        key: {
+                            sys_ui_section: {
+                                id: '827c5c574ec9490caba0d438c38a64fd'
+                                key: {
+                                    name: 'x_2312002_irmp_work_order'
+                                    caption: 'Work order'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'state'
+                            position: '6'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_form_section'
+                        id: 'd97f05978b9241e2ba21539f2a802f2a'
+                        key: {
+                            sys_ui_form: {
+                                id: '4934d9976cbd427b914530eb12bee388'
+                                key: {
+                                    name: 'x_2312002_irmp_work_order'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            sys_ui_section: {
+                                id: '486ea579717c4c2e823394ab88de728c'
+                                key: {
+                                    name: 'x_2312002_irmp_work_order'
+                                    caption: 'Completion'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                        }
+                    },
+                    {
+                        table: 'sys_ui_form_section'
+                        id: 'da7a9b47623543e59ea5eb804f29b2f6'
+                        key: {
+                            sys_ui_form: {
+                                id: 'e07eeb4fb71d42c28a1bfb7d2a886f31'
+                                key: {
+                                    name: 'x_2312002_irmp_prio_criteria'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            sys_ui_section: {
+                                id: '438e3d20e9dd4094a62949dfc486c958'
+                                key: {
+                                    name: 'x_2312002_irmp_prio_criteria'
+                                    caption: 'Rule'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
+                        id: 'dbd4bb6bd4cf4606b8cbdb0a6226c23b'
+                        key: {
+                            name: 'x_2312002_irmp_work_order'
+                            element: 'planned_date'
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: 'de436123797d425094dc5e36a835ef39'
+                        key: {
+                            name: 'x_2312002_irmp_road_issue'
+                            element: 'repeat_repairs'
+                            language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_choice'
+                        id: 'ded65ba5bfe04153a698be46ea9fc68f'
+                        key: {
+                            name: 'x_2312002_irmp_work_order'
+                            element: 'type'
+                            value: 'inspection'
+                            language: 'en'
+                            dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_choice'
+                        id: 'df97775d92ec4e80b6ed81a7417b28d2'
+                        key: {
+                            name: 'x_2312002_irmp_road_issue'
+                            element: 'category'
+                            value: 'road_marking'
+                            language: 'en'
+                            dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_form'
+                        id: 'e07eeb4fb71d42c28a1bfb7d2a886f31'
+                        key: {
+                            name: 'x_2312002_irmp_prio_criteria'
+                            view: {
+                                id: 'Default view'
+                                key: {
+                                    name: 'NULL'
+                                }
+                            }
+                            sys_domain: 'global'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: 'e24e32c6eb4f46e7a33371ba21f33841'
+                        key: {
+                            sys_ui_section: {
+                                id: '2d1e703b2a8840c7a851054876341be7'
+                                key: {
+                                    name: 'x_2312002_irmp_road_issue'
+                                    caption: 'Priority score'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: '.end_split'
+                            position: '5'
+                        }
+                    },
+                    {
+                        table: 'sys_choice'
+                        id: 'e3a12d22880145d6ab64479c7dbce3a3'
+                        key: {
+                            name: 'x_2312002_irmp_work_order'
+                            element: 'state'
+                            value: '2'
+                            language: 'en'
+                            dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: 'e4b1d9685c10458ab56ad946ae3b2ffd'
+                        key: {
+                            name: 'x_2312002_irmp_road_report'
+                            element: 'NULL'
+                            language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: 'e5ae9898ff3b46dd986a5866e3cb0c83'
+                        key: {
+                            sys_ui_section: {
+                                id: '486ea579717c4c2e823394ab88de728c'
+                                key: {
+                                    name: 'x_2312002_irmp_work_order'
+                                    caption: 'Completion'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'completed_on'
+                            position: '1'
+                        }
+                    },
+                    {
+                        table: 'sys_choice'
+                        id: 'e809008b64804ca6b5ccde6e2912d9de'
+                        key: {
+                            name: 'x_2312002_irmp_road_report'
+                            element: 'state'
+                            value: '7'
+                            language: 'en'
+                            dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
+                        id: 'e8519381d1f74ecebba413499f5428e9'
+                        key: {
+                            name: 'x_2312002_irmp_road_issue'
+                            element: 'inspection_due'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: 'e9d4dad7b68e484dbf406a80f900389d'
+                        key: {
+                            sys_ui_section: {
+                                id: '486ea579717c4c2e823394ab88de728c'
+                                key: {
+                                    name: 'x_2312002_irmp_work_order'
+                                    caption: 'Completion'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'cost'
+                            position: '3'
+                        }
+                    },
+                    {
+                        table: 'sys_choice'
+                        id: 'e9fa536f5a5b4914be784d70f15f516b'
+                        key: {
+                            name: 'x_2312002_irmp_road_issue'
+                            element: 'rejection_reason'
+                            value: 'other'
+                            language: 'en'
+                            dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'ua_table_licensing_config'
+                        id: 'ea902a4f3e6140ab9011bf48eaf6cbf3'
+                        key: {
+                            name: 'x_2312002_irmp_prio_criteria'
+                        }
+                    },
+                    {
+                        table: 'sys_choice_set'
+                        id: 'ec595c2a8b44492c9288a8369492afe3'
+                        key: {
+                            name: 'x_2312002_irmp_road_issue'
+                            element: 'validated_priority'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
+                        id: 'eccfa1f86a994cf99a246ed821beb4dc'
+                        key: {
+                            name: 'x_2312002_irmp_work_order'
+                            element: 'road_name'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
+                        id: 'ecde063d2a584096bef382332eef1eca'
+                        key: {
+                            name: 'x_2312002_irmp_road_report'
+                            element: 'reporter_name'
+                        }
+                    },
+                    {
+                        table: 'sys_db_object'
+                        id: 'ed28eeff91e246d6a50b6c999329ea6c'
+                        key: {
+                            name: 'x_2312002_irmp_work_order'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
+                        id: 'edc108be21364782bc5977b46ce1600f'
+                        key: {
+                            name: 'x_2312002_irmp_road_issue'
+                            element: 'validated_by'
+                        }
+                    },
+                    {
+                        table: 'sys_choice'
+                        id: 'eea6401bc75447049c736da2a9c8a7fd'
+                        key: {
+                            name: 'x_2312002_irmp_road_report'
+                            element: 'road_type'
+                            value: 'local_road'
+                            language: 'en'
+                            dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_choice'
+                        id: 'efb72922e6034e93aeaafac88868e5fe'
+                        key: {
+                            name: 'x_2312002_irmp_road_issue'
+                            element: 'state'
+                            value: '1'
+                            language: 'en'
+                            dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: 'f0648e4ad5b1461d8b865670a02f8ed1'
+                        key: {
+                            name: 'x_2312002_irmp_road_report'
+                            element: 'reporter_email'
+                            language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: 'f181b3dfd2394aae907057733eb202c5'
+                        key: {
+                            sys_ui_section: {
+                                id: '827c5c574ec9490caba0d438c38a64fd'
+                                key: {
+                                    name: 'x_2312002_irmp_work_order'
+                                    caption: 'Work order'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: '.end_split'
+                            position: '10'
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: 'f1bb844b5153454ca8158e448d0fccde'
+                        key: {
+                            name: 'x_2312002_irmp_road_issue'
+                            element: 'category'
+                            language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: 'f1d33050bef648b3ae650439513cff3c'
+                        key: {
+                            sys_ui_section: {
+                                id: 'bf3ade32a02449cf8daff057fe8f3db6'
+                                key: {
+                                    name: 'x_2312002_irmp_road_report'
+                                    caption: 'Report'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: '.end_split'
+                            position: '10'
+                        }
+                    },
+                    {
+                        table: 'sys_choice_set'
+                        id: 'f1d96475a17443dda31bbc6d50766664'
+                        key: {
+                            name: 'x_2312002_irmp_road_issue'
+                            element: 'recommended_priority'
+                        }
+                    },
+                    {
+                        table: 'sys_choice'
+                        id: 'f27ce8a7e85e4632b963fb2f6b859767'
+                        key: {
+                            name: 'x_2312002_irmp_road_issue'
+                            element: 'recommended_priority'
+                            value: 'low'
+                            language: 'en'
+                            dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: 'f286ad238bdb41cb83759b88fdc787d7'
+                        key: {
+                            sys_ui_section: {
+                                id: '0a2f911cab1040ef9a96f30a9fe68ac9'
+                                key: {
+                                    name: 'x_2312002_irmp_road_issue'
+                                    caption: 'Validation'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'rejection_note'
+                            position: '7'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
+                        id: 'f2aa342dd1a14b80944ee79fb7562ecc'
+                        key: {
+                            name: 'x_2312002_irmp_prio_criteria'
+                            element: 'name'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
+                        id: 'f2aaac052e64438b818cfc6fbfde8c71'
+                        key: {
+                            name: 'x_2312002_irmp_prio_criteria'
+                            element: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_choice_set'
+                        id: 'f3c12a73e0784983b6adb1f99df3a79b'
+                        key: {
+                            name: 'x_2312002_irmp_road_report'
+                            element: 'category'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: 'f8bb7245dd3046eb8546885387332c9c'
+                        key: {
+                            sys_ui_section: {
+                                id: '9c8617ca26b4402e8d1eeaa9781326c4'
+                                key: {
+                                    name: 'x_2312002_irmp_work_order'
+                                    caption: 'Location'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'road_name'
+                            position: '1'
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: 'fa1800b45d744a1ab1b63d4b7c68fa6d'
+                        key: {
+                            name: 'x_2312002_irmp_road_issue'
+                            element: 'severity'
+                            language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: 'fa6b348c8ba14b9a8703649d6b189668'
+                        key: {
+                            name: 'x_2312002_irmp_road_issue'
+                            element: 'rejection_reason'
+                            language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: 'fc3ffe00bc74441ab858225f64452c5e'
+                        key: {
+                            sys_ui_section: {
+                                id: '0a2f911cab1040ef9a96f30a9fe68ac9'
+                                key: {
+                                    name: 'x_2312002_irmp_road_issue'
+                                    caption: 'Validation'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'validated_priority'
+                            position: '1'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
+                        id: 'fd67aca6776d4c6591337cfc48cbb62c'
+                        key: {
+                            name: 'x_2312002_irmp_road_report'
+                            element: 'latitude'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: 'fe08ebcecfdf48f4a23360269d36a56a'
+                        key: {
+                            sys_ui_section: {
+                                id: '827c5c574ec9490caba0d438c38a64fd'
+                                key: {
+                                    name: 'x_2312002_irmp_work_order'
+                                    caption: 'Work order'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'type'
+                            position: '3'
+                        }
+                    },
+                    {
+                        table: 'sys_choice'
+                        id: 'fe2be652925d4840a5f0b1007e885419'
+                        key: {
+                            name: 'x_2312002_irmp_road_issue'
+                            element: 'recommended_priority'
+                            value: 'high'
+                            language: 'en'
+                            dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: 'fede676eb6b04d67abf6dd71b86cb0da'
+                        key: {
+                            sys_ui_section: {
+                                id: '827c5c574ec9490caba0d438c38a64fd'
+                                key: {
+                                    name: 'x_2312002_irmp_work_order'
+                                    caption: 'Work order'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'assigned_to'
+                            position: '9'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: 'ffbc120b6c614e788c9ea886681caf4d'
+                        key: {
+                            sys_ui_section: {
+                                id: '7ba8428814114e1a91f13cd6212f2494'
+                                key: {
+                                    name: 'x_2312002_irmp_road_issue'
+                                    caption: 'Work orders'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: '12M.x_2312002_irmp_road_issue.x_2312002_irmp_work_order.road_issue'
+                            position: '0'
+                        }
+                    },
+                    {
+                        table: 'sys_choice'
+                        id: 'ffc0d6cead734fca9397dba9744f199f'
+                        key: {
+                            name: 'x_2312002_irmp_road_issue'
+                            element: 'rejection_reason'
+                            value: 'already_repaired'
+                            language: 'en'
+                            dependent_value: 'NULL'
+                        }
+                    },
+                ]
+            }
         }
     }
 }
