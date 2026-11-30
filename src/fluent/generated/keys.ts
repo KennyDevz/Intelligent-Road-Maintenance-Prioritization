@@ -276,6 +276,14 @@ declare global {
                         }
                     },
                     {
+                        table: 'sn_glider_source_artifact_m2m'
+                        id: '15781075bec349a9855d9a87b826209c'
+                        key: {
+                            application_file: '64e5f4968c254ede83409b7f6ff7ccc3'
+                            source_artifact: 'e07731233103476aae49e644dd5f11b5'
+                        }
+                    },
+                    {
                         table: 'sys_ui_form_section'
                         id: '15d7bbbf78444e239ccb48cacc2bb4d5'
                         key: {
@@ -772,6 +780,14 @@ declare global {
                         }
                     },
                     {
+                        table: 'sn_glider_source_artifact_m2m'
+                        id: '2b1d9b82bc1d44dcbe8377722b149b1c'
+                        key: {
+                            application_file: '3ee698a9fdf74d908303b675a780a5e4'
+                            source_artifact: 'e07731233103476aae49e644dd5f11b5'
+                        }
+                    },
+                    {
                         table: 'sys_dictionary_override'
                         id: '2cbad859916649bfbd07225bc5535ffa'
                         key: {
@@ -931,6 +947,14 @@ declare global {
                         }
                     },
                     {
+                        table: 'sn_glider_source_artifact_m2m'
+                        id: '373c50fff46a438f895cf6ece76f7881'
+                        key: {
+                            application_file: 'fc9acc4bdac745838833d53a434de737'
+                            source_artifact: 'e07731233103476aae49e644dd5f11b5'
+                        }
+                    },
+                    {
                         table: 'sys_choice_set'
                         id: '376e0122c7784cba930a0bc711b4b4d8'
                         key: {
@@ -1020,6 +1044,13 @@ declare global {
                             }
                             element: 'recommended_priority'
                             position: '2'
+                        }
+                    },
+                    {
+                        table: 'sys_ux_lib_asset'
+                        id: '3ee698a9fdf74d908303b675a780a5e4'
+                        key: {
+                            name: 'x_2312002_irmp/vendor-react-dom--55da69dc'
                         }
                     },
                     {
@@ -1495,6 +1526,13 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ux_lib_asset'
+                        id: '516fddf8942c4e11abe4535e7179a097'
+                        key: {
+                            name: 'x_2312002_irmp/main.js.map'
+                        }
+                    },
+                    {
                         table: 'sys_ui_form_section'
                         id: '518420ca477d4f659ac08dc87d166a82'
                         key: {
@@ -1793,6 +1831,13 @@ declare global {
                                     sys_domain: 'global'
                                 }
                             }
+                        }
+                    },
+                    {
+                        table: 'sys_ui_page'
+                        id: '64e5f4968c254ede83409b7f6ff7ccc3'
+                        key: {
+                            endpoint: 'x_2312002_irmp_portal.do'
                         }
                     },
                     {
@@ -3026,6 +3071,14 @@ declare global {
                         }
                     },
                     {
+                        table: 'sn_glider_source_artifact_m2m'
+                        id: '9f4a91c070134665aa3b762fc852c791'
+                        key: {
+                            application_file: 'a8f0185abfc143eda5ca9943519476de'
+                            source_artifact: 'e07731233103476aae49e644dd5f11b5'
+                        }
+                    },
+                    {
                         table: 'sys_choice'
                         id: 'a046d1ae193140e2b68bec88021ed041'
                         key: {
@@ -3141,6 +3194,13 @@ declare global {
                             }
                             element: 'priority_score'
                             position: '1'
+                        }
+                    },
+                    {
+                        table: 'sys_ux_lib_asset'
+                        id: 'a8f0185abfc143eda5ca9943519476de'
+                        key: {
+                            name: 'x_2312002_irmp/vendor-react-dom--55da69dc.js.map'
                         }
                     },
                     {
@@ -3500,6 +3560,14 @@ declare global {
                             value: 'pothole'
                             language: 'en'
                             dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sn_glider_source_artifact_m2m'
+                        id: 'beecf8d8135947a5981cb2135b9249a0'
+                        key: {
+                            application_file: '516fddf8942c4e11abe4535e7179a097'
+                            source_artifact: 'e07731233103476aae49e644dd5f11b5'
                         }
                     },
                     {
@@ -4159,6 +4227,13 @@ declare global {
                         }
                     },
                     {
+                        table: 'sn_glider_source_artifact'
+                        id: 'e07731233103476aae49e644dd5f11b5'
+                        key: {
+                            name: 'x_2312002_irmp_portal.do - BYOUI Files'
+                        }
+                    },
+                    {
                         table: 'sys_ui_form'
                         id: 'e07eeb4fb71d42c28a1bfb7d2a886f31'
                         key: {
@@ -4543,6 +4618,13 @@ declare global {
                             }
                             element: 'validated_priority'
                             position: '1'
+                        }
+                    },
+                    {
+                        table: 'sys_ux_lib_asset'
+                        id: 'fc9acc4bdac745838833d53a434de737'
+                        key: {
+                            name: 'x_2312002_irmp/main'
                         }
                     },
                     {
