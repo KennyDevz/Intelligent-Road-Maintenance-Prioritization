@@ -33,6 +33,10 @@ declare global {
                         table: 'sys_module'
                         id: 'd53be39cf3f34bb7983f7f0864ea3922'
                     }
+                    src_server_PriorityCalculator_js: {
+                        table: 'sys_module'
+                        id: '25eca32d18324cb9b8da5193aa37115f'
+                    }
                 }
                 composite: [
                     {
