@@ -33,6 +33,10 @@ declare global {
                         table: 'sys_script'
                         id: 'e4b3b831b4f24056ad2599119e806987'
                     }
+                    'br-report-issue-rollup': {
+                        table: 'sys_script'
+                        id: 'dc5074f9219342e18b8913dda0eb8480'
+                    }
                     criteria_repeat_repairs: {
                         table: 'x_2312002_irmp_prio_criteria'
                         id: '97525dc1b8fc4d2f904783d546af3d11'
@@ -53,6 +57,14 @@ declare global {
                         table: 'x_2312002_irmp_prio_criteria'
                         id: '293c87542e92489cb617b2d9c6ce87c6'
                     }
+                    'duplicate-finder': {
+                        table: 'sys_script_include'
+                        id: '08e3918f88444917b31ed3ad70ffc334'
+                    }
+                    'geo-helper': {
+                        table: 'sys_script_include'
+                        id: '233531b3c3ca43e689191affb18205d8'
+                    }
                     package_json: {
                         table: 'sys_module'
                         id: 'd53be39cf3f34bb7983f7f0864ea3922'
@@ -61,6 +73,14 @@ declare global {
                         table: 'sys_script_include'
                         id: 'fcaa48c4468a413d99ef62f99ea5684d'
                     }
+                    src_server_DuplicateFinder_js: {
+                        table: 'sys_module'
+                        id: 'd2b7bad57b2a47e69dea603fcc1f59e9'
+                    }
+                    src_server_GeoHelper_js: {
+                        table: 'sys_module'
+                        id: '92e0bdad13c54af98b2ec20fe0cb08fc'
+                    }
                     src_server_PriorityCalculator_js: {
                         table: 'sys_module'
                         id: '25eca32d18324cb9b8da5193aa37115f'
@@ -68,6 +88,10 @@ declare global {
                     src_server_rules_criteriaWeightsCheck_js: {
                         table: 'sys_module'
                         id: '4a00d2351c424225bf43a39aea695fcf'
+                    }
+                    src_server_rules_reportIssueRollup_js: {
+                        table: 'sys_module'
+                        id: 'f741d4c6a4d2412bb9a7a2eb220ab9fd'
                     }
                 }
                 composite: [
