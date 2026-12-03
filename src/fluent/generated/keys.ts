@@ -33,6 +33,14 @@ declare global {
                         table: 'sys_script'
                         id: 'e4b3b831b4f24056ad2599119e806987'
                     }
+                    'br-issue-score': {
+                        table: 'sys_script'
+                        id: 'b911c006259d4bba952af07223101068'
+                    }
+                    'br-report-intake': {
+                        table: 'sys_script'
+                        id: '91229558b580438b8dda275b7e238d87'
+                    }
                     'br-report-issue-rollup': {
                         table: 'sys_script'
                         id: 'dc5074f9219342e18b8913dda0eb8480'
@@ -88,6 +96,14 @@ declare global {
                     src_server_rules_criteriaWeightsCheck_js: {
                         table: 'sys_module'
                         id: '4a00d2351c424225bf43a39aea695fcf'
+                    }
+                    src_server_rules_issueScore_js: {
+                        table: 'sys_module'
+                        id: 'aa3dbbb38b3c4eeb8b63d72a3b06a05d'
+                    }
+                    src_server_rules_reportIntake_js: {
+                        table: 'sys_module'
+                        id: 'f266706499b44ba4be090daa4a62f41f'
                     }
                     src_server_rules_reportIssueRollup_js: {
                         table: 'sys_module'
