@@ -5,9 +5,33 @@ declare global {
         namespace Internal {
             interface Keys extends KeysRegistry {
                 explicit: {
+                    '0095617fc370d710222ab1f1b40131dd': {
+                        table: 'sys_scope_privilege'
+                        id: '0095617fc370d710222ab1f1b40131dd'
+                    }
+                    '0c95617fc370d710222ab1f1b40131c8': {
+                        table: 'sys_scope_privilege'
+                        id: '0c95617fc370d710222ab1f1b40131c8'
+                    }
+                    '1fed2426c3b01710222ab1f1b4013191': {
+                        table: 'sys_kmf_module_key_policy'
+                        id: '1fed2426c3b01710222ab1f1b4013191'
+                    }
+                    '1fede026c3b01710222ab1f1b4013123': {
+                        table: 'sys_kmf_module_key_policy'
+                        id: '1fede026c3b01710222ab1f1b4013123'
+                    }
+                    '7b85217fc3fc9710222ab1f1b40131f3': {
+                        table: 'sys_scope_privilege'
+                        id: '7b85217fc3fc9710222ab1f1b40131f3'
+                    }
                     bom_json: {
                         table: 'sys_module'
                         id: 'a1220dfa2da742b39af0d31662d02e76'
+                    }
+                    'br-criteria-weights-total': {
+                        table: 'sys_script'
+                        id: 'e4b3b831b4f24056ad2599119e806987'
                     }
                     criteria_repeat_repairs: {
                         table: 'x_2312002_irmp_prio_criteria'
@@ -40,6 +64,10 @@ declare global {
                     src_server_PriorityCalculator_js: {
                         table: 'sys_module'
                         id: '25eca32d18324cb9b8da5193aa37115f'
+                    }
+                    src_server_rules_criteriaWeightsCheck_js: {
+                        table: 'sys_module'
+                        id: '4a00d2351c424225bf43a39aea695fcf'
                     }
                 }
                 composite: [
