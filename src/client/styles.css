@@ -272,3 +272,61 @@ button:disabled {
   margin: 0;
   white-space: pre-wrap;
 }
+
+/* Engineer screens */
+.segmented {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.segmented button {
+  padding: 0.35rem 0.8rem;
+  font-size: 0.88rem;
+}
+
+.pre {
+  white-space: pre-wrap;
+  font-family: inherit;
+  margin: 0;
+}
+
+.score-table tfoot td {
+  font-weight: 700;
+}
+
+.bar {
+  display: inline-block;
+  width: 80px;
+  height: 8px;
+  margin-right: 0.4rem;
+  background: #e5e7eb;
+  border-radius: 4px;
+  overflow: hidden;
+  vertical-align: middle;
+}
+
+.bar span {
+  display: block;
+  height: 100%;
+  background: #1e3a5f;
+}
+
+.legend {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.dot {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-left: 0.6rem;
+  border-radius: 50%;
+}
+
+.legend .dot:first-child {
+  margin-left: 0;
+}
