@@ -61,6 +61,90 @@ declare global {
                         table: 'sys_scope_privilege'
                         id: 'ab9f3573c374d710222ab1f1b4013107'
                     }
+                    'acl-criteria-create': {
+                        table: 'sys_security_acl'
+                        id: '92f43ee5707f455ab64acd51b5a3cf0a'
+                    }
+                    'acl-criteria-delete': {
+                        table: 'sys_security_acl'
+                        id: '2d171262b93f4b68adbec373f85fdfe7'
+                    }
+                    'acl-criteria-read': {
+                        table: 'sys_security_acl'
+                        id: 'e1d99faa7d9c454982a84e9c331dfe18'
+                    }
+                    'acl-criteria-write': {
+                        table: 'sys_security_acl'
+                        id: 'a507af82240c4334a53c38458207e4bd'
+                    }
+                    'acl-irmp-api': {
+                        table: 'sys_security_acl'
+                        id: '0b20fe08439548d9a863e8993fc5efe1'
+                    }
+                    'acl-issue-create': {
+                        table: 'sys_security_acl'
+                        id: '3381c48ede2c4cdeade4109fabd5cc38'
+                    }
+                    'acl-issue-delete': {
+                        table: 'sys_security_acl'
+                        id: '92556c6aad7c426b8318c2ec88a1dd8b'
+                    }
+                    'acl-issue-read': {
+                        table: 'sys_security_acl'
+                        id: '5d786faa1fc148729bf07d6ad03c32dc'
+                    }
+                    'acl-issue-write': {
+                        table: 'sys_security_acl'
+                        id: 'c9c04655b18b4724aa6b4522ec123511'
+                    }
+                    'acl-report-create': {
+                        table: 'sys_security_acl'
+                        id: 'c9f12f60d5844ae8a388691105445a5b'
+                    }
+                    'acl-report-delete': {
+                        table: 'sys_security_acl'
+                        id: 'f34402860703429dbfc0b3440dbb4e82'
+                    }
+                    'acl-report-read-engineer': {
+                        table: 'sys_security_acl'
+                        id: 'a23ca38607de4eb3b2eb4134167ee724'
+                    }
+                    'acl-report-read-own': {
+                        table: 'sys_security_acl'
+                        id: '37f33c61a6714a43affd7f21706793f8'
+                    }
+                    'acl-report-write': {
+                        table: 'sys_security_acl'
+                        id: '95a88d25e5bd4d6b976db35397dc82df'
+                    }
+                    'acl-wo-approval-write': {
+                        table: 'sys_security_acl'
+                        id: 'c9ca097116cc425cba5e2d3a20045f79'
+                    }
+                    'acl-wo-create': {
+                        table: 'sys_security_acl'
+                        id: '6239faecbdb840899282602b63050dba'
+                    }
+                    'acl-wo-delete': {
+                        table: 'sys_security_acl'
+                        id: '0fab54b33e9941feb3ca1af682dbee4b'
+                    }
+                    'acl-wo-read-crew': {
+                        table: 'sys_security_acl'
+                        id: '16a352395d7d46d9838a402a03fe1d56'
+                    }
+                    'acl-wo-read-engineer': {
+                        table: 'sys_security_acl'
+                        id: '0f35ff0d47f94c7d8b00ca8b94bc5194'
+                    }
+                    'acl-wo-write-crew': {
+                        table: 'sys_security_acl'
+                        id: 'cad1b0f033e541ba86eee17fbd89f8e9'
+                    }
+                    'acl-wo-write-engineer': {
+                        table: 'sys_security_acl'
+                        id: '6790e6fce1f94c74a8a876a92e68788e'
+                    }
                     'api-irmp': {
                         table: 'sys_ws_definition'
                         id: '4b0fa544c07e40ef9361c1f6b1306227'
@@ -1293,6 +1377,19 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_security_acl_role'
+                        id: '2c3881639b164a1691d23abd8a69a08f'
+                        key: {
+                            sys_security_acl: '6239faecbdb840899282602b63050dba'
+                            sys_user_role: {
+                                id: '76494ddbedbb478f908d3ea8b0451d8a'
+                                key: {
+                                    name: 'x_2312002_irmp.engineer'
+                                }
+                            }
+                        }
+                    },
+                    {
                         table: 'sys_dictionary_override'
                         id: '2cbad859916649bfbd07225bc5535ffa'
                         key: {
@@ -1321,6 +1418,20 @@ declare global {
                         key: {
                             name: 'x_2312002_irmp_road_report'
                             element: 'longitude'
+                        }
+                    },
+                    {
+                        table: 'sys_security_acl_role'
+                        id: '2e1ab6f67f0a419abc02836d09262d2c'
+                        deleted: true
+                        key: {
+                            sys_security_acl: 'c9f12f60d5844ae8a388691105445a5b'
+                            sys_user_role: {
+                                id: 'b3910bf962394cb1a1df0dc07db46d0a'
+                                key: {
+                                    name: 'snc_internal'
+                                }
+                            }
                         }
                     },
                     {
@@ -1432,6 +1543,19 @@ declare global {
                             name: 'x_2312002_irmp_road_issue'
                             element: 'near_school_hospital'
                             language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_security_acl_role'
+                        id: '34f3b1c3a3c64243ab0b0eb3cb18a90b'
+                        key: {
+                            sys_security_acl: '6790e6fce1f94c74a8a876a92e68788e'
+                            sys_user_role: {
+                                id: '76494ddbedbb478f908d3ea8b0451d8a'
+                                key: {
+                                    name: 'x_2312002_irmp.engineer'
+                                }
+                            }
                         }
                     },
                     {
@@ -2558,6 +2682,19 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_security_acl_role'
+                        id: '68add09dbefe46e3aaa0c5f4d511ee6f'
+                        key: {
+                            sys_security_acl: 'a507af82240c4334a53c38458207e4bd'
+                            sys_user_role: {
+                                id: '8aa71c2c594b49c3be35133db343e8af'
+                                key: {
+                                    name: 'x_2312002_irmp.admin'
+                                }
+                            }
+                        }
+                    },
+                    {
                         table: 'sys_ui_element'
                         id: '6924e51b3a5249159511f48ea254e9e2'
                         key: {
@@ -2671,6 +2808,19 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_security_acl_role'
+                        id: '6f135f2b2d024262a48946becd468b31'
+                        key: {
+                            sys_security_acl: '3381c48ede2c4cdeade4109fabd5cc38'
+                            sys_user_role: {
+                                id: '76494ddbedbb478f908d3ea8b0451d8a'
+                                key: {
+                                    name: 'x_2312002_irmp.engineer'
+                                }
+                            }
+                        }
+                    },
+                    {
                         table: 'sys_ui_element'
                         id: '6f68e56c453c4e5a9314800e6bf7a377'
                         key: {
@@ -2693,6 +2843,19 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_security_acl_role'
+                        id: '6fec5b6cd6e84096a04268815316e753'
+                        key: {
+                            sys_security_acl: 'c9c04655b18b4724aa6b4522ec123511'
+                            sys_user_role: {
+                                id: '76494ddbedbb478f908d3ea8b0451d8a'
+                                key: {
+                                    name: 'x_2312002_irmp.engineer'
+                                }
+                            }
+                        }
+                    },
+                    {
                         table: 'sys_documentation'
                         id: '7018e6c9b4c442a3af3844d7b1b56683'
                         key: {
@@ -2710,6 +2873,19 @@ declare global {
                             value: 'damaged_sign'
                             language: 'en'
                             dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_security_acl_role'
+                        id: '70d791ab0c07463393ea6f9d24e472c0'
+                        key: {
+                            sys_security_acl: 'a23ca38607de4eb3b2eb4134167ee724'
+                            sys_user_role: {
+                                id: '76494ddbedbb478f908d3ea8b0451d8a'
+                                key: {
+                                    name: 'x_2312002_irmp.engineer'
+                                }
+                            }
                         }
                     },
                     {
@@ -2763,6 +2939,19 @@ declare global {
                                         }
                                     }
                                     sys_domain: 'global'
+                                }
+                            }
+                        }
+                    },
+                    {
+                        table: 'sys_security_acl_role'
+                        id: '7357903fe8184f58819edaa61a31312e'
+                        key: {
+                            sys_security_acl: 'c9ca097116cc425cba5e2d3a20045f79'
+                            sys_user_role: {
+                                id: '76494ddbedbb478f908d3ea8b0451d8a'
+                                key: {
+                                    name: 'x_2312002_irmp.engineer'
                                 }
                             }
                         }
@@ -3053,6 +3242,19 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_security_acl_role'
+                        id: '83d6aad67da94e18971ca4199594306c'
+                        key: {
+                            sys_security_acl: '2d171262b93f4b68adbec373f85fdfe7'
+                            sys_user_role: {
+                                id: '8aa71c2c594b49c3be35133db343e8af'
+                                key: {
+                                    name: 'x_2312002_irmp.admin'
+                                }
+                            }
+                        }
+                    },
+                    {
                         table: 'sys_choice'
                         id: '84668ec5d224468a8f2c8450e937a16f'
                         key: {
@@ -3082,6 +3284,20 @@ declare global {
                         id: '857ab3cfa6a7431eb64ba25214d41969'
                         key: {
                             name: 'x_2312002_irmp_road_issue'
+                        }
+                    },
+                    {
+                        table: 'sys_security_acl_role'
+                        id: '857f7b18ae8a4a68a127f99631c88507'
+                        deleted: true
+                        key: {
+                            sys_security_acl: '0b20fe08439548d9a863e8993fc5efe1'
+                            sys_user_role: {
+                                id: 'b3910bf962394cb1a1df0dc07db46d0a'
+                                key: {
+                                    name: 'snc_internal'
+                                }
+                            }
                         }
                     },
                     {
@@ -3173,6 +3389,19 @@ declare global {
                                 }
                             }
                             sys_domain: 'global'
+                        }
+                    },
+                    {
+                        table: 'sys_security_acl_role'
+                        id: '89d08938eb0d47ff8dfa837c728c007f'
+                        key: {
+                            sys_security_acl: 'f34402860703429dbfc0b3440dbb4e82'
+                            sys_user_role: {
+                                id: '8aa71c2c594b49c3be35133db343e8af'
+                                key: {
+                                    name: 'x_2312002_irmp.admin'
+                                }
+                            }
                         }
                     },
                     {
@@ -3487,6 +3716,19 @@ declare global {
                                         }
                                     }
                                     sys_domain: 'global'
+                                }
+                            }
+                        }
+                    },
+                    {
+                        table: 'sys_security_acl_role'
+                        id: '93b5a206135c4b0daf0393f193b08280'
+                        key: {
+                            sys_security_acl: '92556c6aad7c426b8318c2ec88a1dd8b'
+                            sys_user_role: {
+                                id: '8aa71c2c594b49c3be35133db343e8af'
+                                key: {
+                                    name: 'x_2312002_irmp.admin'
                                 }
                             }
                         }
@@ -4290,6 +4532,19 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_security_acl_role'
+                        id: 'bf62ec96fc9f4e7a9f5f5adc7a9e6dd9'
+                        key: {
+                            sys_security_acl: '0f35ff0d47f94c7d8b00ca8b94bc5194'
+                            sys_user_role: {
+                                id: '76494ddbedbb478f908d3ea8b0451d8a'
+                                key: {
+                                    name: 'x_2312002_irmp.engineer'
+                                }
+                            }
+                        }
+                    },
+                    {
                         table: 'sys_db_object'
                         id: 'c089f10d0afb462488e01e9b1abb402d'
                         key: {
@@ -4582,6 +4837,19 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_security_acl_role'
+                        id: 'cb188275a1e543138d02476825769bcd'
+                        key: {
+                            sys_security_acl: '0fab54b33e9941feb3ca1af682dbee4b'
+                            sys_user_role: {
+                                id: '8aa71c2c594b49c3be35133db343e8af'
+                                key: {
+                                    name: 'x_2312002_irmp.admin'
+                                }
+                            }
+                        }
+                    },
+                    {
                         table: 'sys_ui_element'
                         id: 'cbaa439b2fc54c779f68b84a4e249e34'
                         key: {
@@ -4665,6 +4933,19 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_security_acl_role'
+                        id: 'cf103b917b284fc7aaac119e504ec100'
+                        key: {
+                            sys_security_acl: '16a352395d7d46d9838a402a03fe1d56'
+                            sys_user_role: {
+                                id: '0681577f20b04b19a70e99542effd6b9'
+                                key: {
+                                    name: 'x_2312002_irmp.crew'
+                                }
+                            }
+                        }
+                    },
+                    {
                         table: 'sys_choice_set'
                         id: 'd167b639ffbb4ef5ae8b04565898c082'
                         key: {
@@ -4738,6 +5019,19 @@ declare global {
                             name: 'x_2312002_irmp_road_report'
                             element: 'similarity_score'
                             language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_security_acl_role'
+                        id: 'd2e5ef29856742b78d99e206f5bebfb7'
+                        key: {
+                            sys_security_acl: 'e1d99faa7d9c454982a84e9c331dfe18'
+                            sys_user_role: {
+                                id: '76494ddbedbb478f908d3ea8b0451d8a'
+                                key: {
+                                    name: 'x_2312002_irmp.engineer'
+                                }
+                            }
                         }
                     },
                     {
@@ -4819,6 +5113,19 @@ declare global {
                                         }
                                     }
                                     sys_domain: 'global'
+                                }
+                            }
+                        }
+                    },
+                    {
+                        table: 'sys_security_acl_role'
+                        id: 'd9036443a76740c6921365b18ca46174'
+                        key: {
+                            sys_security_acl: '92f43ee5707f455ab64acd51b5a3cf0a'
+                            sys_user_role: {
+                                id: '8aa71c2c594b49c3be35133db343e8af'
+                                key: {
+                                    name: 'x_2312002_irmp.admin'
                                 }
                             }
                         }
@@ -4965,6 +5272,19 @@ declare global {
                             value: 'inspection'
                             language: 'en'
                             dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_security_acl_role'
+                        id: 'df3ef6479ae546cb8d57516c7f9f4cc9'
+                        key: {
+                            sys_security_acl: 'cad1b0f033e541ba86eee17fbd89f8e9'
+                            sys_user_role: {
+                                id: '0681577f20b04b19a70e99542effd6b9'
+                                key: {
+                                    name: 'x_2312002_irmp.crew'
+                                }
+                            }
                         }
                     },
                     {
@@ -5369,11 +5689,38 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_security_acl_role'
+                        id: 'f35edf75d7b24b87aef2c18277031155'
+                        key: {
+                            sys_security_acl: '5d786faa1fc148729bf07d6ad03c32dc'
+                            sys_user_role: {
+                                id: '0681577f20b04b19a70e99542effd6b9'
+                                key: {
+                                    name: 'x_2312002_irmp.crew'
+                                }
+                            }
+                        }
+                    },
+                    {
                         table: 'sys_choice_set'
                         id: 'f3c12a73e0784983b6adb1f99df3a79b'
                         key: {
                             name: 'x_2312002_irmp_road_report'
                             element: 'category'
+                        }
+                    },
+                    {
+                        table: 'sys_security_acl_role'
+                        id: 'f448dac457094e2aa655f54654c994b6'
+                        deleted: true
+                        key: {
+                            sys_security_acl: '37f33c61a6714a43affd7f21706793f8'
+                            sys_user_role: {
+                                id: 'b3910bf962394cb1a1df0dc07db46d0a'
+                                key: {
+                                    name: 'snc_internal'
+                                }
+                            }
                         }
                     },
                     {
@@ -5462,6 +5809,19 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_security_acl_role'
+                        id: 'fce329696dfc404bbea1dbc1cd99db74'
+                        key: {
+                            sys_security_acl: '95a88d25e5bd4d6b976db35397dc82df'
+                            sys_user_role: {
+                                id: '76494ddbedbb478f908d3ea8b0451d8a'
+                                key: {
+                                    name: 'x_2312002_irmp.engineer'
+                                }
+                            }
+                        }
+                    },
+                    {
                         table: 'sys_dictionary'
                         id: 'fd67aca6776d4c6591337cfc48cbb62c'
                         key: {
@@ -5535,6 +5895,19 @@ declare global {
                             }
                             element: 'assigned_to'
                             position: '9'
+                        }
+                    },
+                    {
+                        table: 'sys_security_acl_role'
+                        id: 'ffaca749409a49d88401391957cc599a'
+                        key: {
+                            sys_security_acl: '5d786faa1fc148729bf07d6ad03c32dc'
+                            sys_user_role: {
+                                id: '76494ddbedbb478f908d3ea8b0451d8a'
+                                key: {
+                                    name: 'x_2312002_irmp.engineer'
+                                }
+                            }
                         }
                     },
                     {

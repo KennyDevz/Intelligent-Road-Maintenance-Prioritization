@@ -1,4 +1,5 @@
 import { RestApi } from '@servicenow/sdk/core'
+import { irmpApiAcl } from '../security/acls.now'
 
 // Lab 8: the IRMP REST API for the React app. Base path: /api/x_2312002_irmp/irmp
 // Every route calls one IssueActions method and sends back its status and body.
@@ -10,6 +11,7 @@ RestApi({
     shortDescription: 'Actions for the IRMP React app',
     consumes: 'application/json',
     produces: 'application/json',
+    enforceAcl: [irmpApiAcl],
     routes: [
         {
             $id: Now.ID['api-irmp-me'],
