@@ -85,6 +85,18 @@ declare global {
                         table: 'sys_ws_operation'
                         id: 'c47b357d059f416eb16134ff9d9ba326'
                     }
+                    'api-irmp-wo-complete': {
+                        table: 'sys_ws_operation'
+                        id: '0b7b1d4d0f814a668fbb023eac7a775d'
+                    }
+                    'api-irmp-wo-decision': {
+                        table: 'sys_ws_operation'
+                        id: '8fb4ca2d68024117ba743a2fd7dd3f72'
+                    }
+                    'api-irmp-wo-start': {
+                        table: 'sys_ws_operation'
+                        id: '3d84122b66c54586a737ef46fdec1790'
+                    }
                     'api-irmp-work-order': {
                         table: 'sys_ws_operation'
                         id: '29088d34ed05438b82badfc3ece6d488'
@@ -168,6 +180,26 @@ declare global {
                     'br-report-issue-rollup': {
                         table: 'sys_script'
                         id: 'dc5074f9219342e18b8913dda0eb8480'
+                    }
+                    'br-wo-approval': {
+                        table: 'sys_script'
+                        id: 'f30897315c30480d8cc4655221c42f1f'
+                    }
+                    'br-wo-close-issue': {
+                        table: 'sys_script'
+                        id: '967ed1d463754f99b39705fc9841f792'
+                    }
+                    'br-wo-complete-check': {
+                        table: 'sys_script'
+                        id: 'a3f4e924c179487395eba695a458a2d9'
+                    }
+                    'br-wo-issue-progress': {
+                        table: 'sys_script'
+                        id: '3db1580e92344cf880013caa16a2d2ce'
+                    }
+                    'br-wo-start-check': {
+                        table: 'sys_script'
+                        id: 'a21b47921a6d4c3c98cb3120a6b357fa'
                     }
                     criteria_repeat_repairs: {
                         table: 'x_2312002_irmp_prio_criteria'
@@ -277,6 +309,18 @@ declare global {
                         table: 'sys_module'
                         id: '6d242cfb8a8843979c983463db635654'
                     }
+                    src_server_actions_workOrderApproveAction_js: {
+                        table: 'sys_module'
+                        id: '7e830fcb5056491d976208cb4b4c51df'
+                    }
+                    src_server_actions_workOrderRejectAction_js: {
+                        table: 'sys_module'
+                        id: '35fad24a3a75447e995732e0f4b0297a'
+                    }
+                    src_server_actions_workOrderStartAction_js: {
+                        table: 'sys_module'
+                        id: 'cab216843c98499b8000c1e3da6cc94c'
+                    }
                     src_server_DuplicateFinder_js: {
                         table: 'sys_module'
                         id: 'd2b7bad57b2a47e69dea603fcc1f59e9'
@@ -324,6 +368,26 @@ declare global {
                     src_server_rules_reportIssueRollup_js: {
                         table: 'sys_module'
                         id: 'f741d4c6a4d2412bb9a7a2eb220ab9fd'
+                    }
+                    src_server_rules_workOrderApproval_js: {
+                        table: 'sys_module'
+                        id: 'bb3c075d91024a4599640dfd38d4f6e8'
+                    }
+                    src_server_rules_workOrderCloseIssue_js: {
+                        table: 'sys_module'
+                        id: '5b43cc17f074476c87ee84f41c9f54c4'
+                    }
+                    src_server_rules_workOrderCompleteCheck_js: {
+                        table: 'sys_module'
+                        id: '7ac12ada8d164da4998a1529f4bbf9fa'
+                    }
+                    src_server_rules_workOrderIssueProgress_js: {
+                        table: 'sys_module'
+                        id: '8bdfb0e7c2754869a89fa330ea93c6d7'
+                    }
+                    src_server_rules_workOrderStartCheck_js: {
+                        table: 'sys_module'
+                        id: 'ce635ec8f63e483990d05bba49e978cd'
                     }
                     'ua-issue-create-wo': {
                         table: 'sys_ui_action'

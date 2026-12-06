@@ -80,5 +80,40 @@ RestApi({
     actions.send(response, actions.notDuplicate(request.pathParams.id));
 })(request, response);`,
         },
+        {
+            $id: Now.ID['api-irmp-wo-decision'],
+            name: 'decide work order',
+            method: 'POST',
+            path: '/work_orders/{id}/decision',
+            shortDescription: 'Approve or reject a Draft work order: { decision }',
+            requestExample: '{ "decision": "approved" }',
+            script: `(function process(request, response) {
+    var actions = new IssueActions();
+    actions.send(response, actions.decideWorkOrder(request.pathParams.id, actions.readBody(request)));
+})(request, response);`,
+        },
+        {
+            $id: Now.ID['api-irmp-wo-start'],
+            name: 'start work order',
+            method: 'POST',
+            path: '/work_orders/{id}/start',
+            shortDescription: 'Start an approved work order (crew)',
+            script: `(function process(request, response) {
+    var actions = new IssueActions();
+    actions.send(response, actions.startWork(request.pathParams.id));
+})(request, response);`,
+        },
+        {
+            $id: Now.ID['api-irmp-wo-complete'],
+            name: 'complete work order',
+            method: 'POST',
+            path: '/work_orders/{id}/complete',
+            shortDescription: 'Complete a work order: { work_done, completed_on?, cost? } (crew)',
+            requestExample: '{ "work_done": "Filled and compacted the pothole", "cost": 4500 }',
+            script: `(function process(request, response) {
+    var actions = new IssueActions();
+    actions.send(response, actions.completeWork(request.pathParams.id, actions.readBody(request)));
+})(request, response);`,
+        },
     ],
 })

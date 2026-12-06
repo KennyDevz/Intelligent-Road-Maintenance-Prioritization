@@ -117,6 +117,57 @@ IssueActions.prototype = {
         response.setBody(result.body);
     },
 
+    /** Approve or reject a Draft work order. data: { decision: 'approved' | 'rejected' }. Engineers only. */
+    decideWorkOrder: function(woId, data) {
+        var wo = this._getForEngineer(this.WO_TABLE, woId);
+        if (wo.error) return wo.error;
+        var gr = wo.record;
+        if (gr.getValue('state') != '1' || gr.getValue('approval') != 'requested')
+            return this._fail(409, 'Only a Draft work order waiting for approval can be approved or rejected.');
+        if (data.decision != 'approved' && data.decision != 'rejected')
+            return this._fail(400, 'decision must be approved or rejected.');
+        gr.setValue('approval', data.decision);   // the approval rule moves the state
+        return this._save(gr);
+    },
+
+    /** Start an approved work order. Crew of the assigned group only. */
+    startWork: function(woId) {
+        var wo = this._getForCrew(woId);
+        if (wo.error) return wo.error;
+        var gr = wo.record;
+        if (gr.getValue('state') != '10')
+            return this._fail(409, 'Only an Approved work order can be started.');
+        gr.setValue('state', 2);    // In progress; the start rule checks the approval
+        return this._save(gr);
+    },
+
+    /** Complete a work order in progress. data: { work_done, completed_on? (YYYY-MM-DD), cost? }. Crew only. */
+    completeWork: function(woId, data) {
+        var wo = this._getForCrew(woId);
+        if (wo.error) return wo.error;
+        var gr = wo.record;
+        if (gr.getValue('state') != '2')
+            return this._fail(409, 'Only an In progress work order can be completed.');
+
+        if (data.work_done) gr.setValue('work_done', data.work_done);
+        if (data.cost) gr.setValue('cost', data.cost);
+        gr.setValue('completed_on', data.completed_on || new GlideDate().getValue());
+        gr.setValue('state', 3);    // Completed; the rules check the fields and close the issue after a repair
+        return this._save(gr);
+    },
+
+    _getForCrew: function(woId) {
+        if (!gs.hasRole(this.CREW))
+            return { error: this._fail(403, 'Only crew members can do this.') };
+        var gr = new GlideRecord(this.WO_TABLE);
+        if (!gr.get(woId))
+            return { error: this._fail(404, 'Record not found: ' + woId) };
+        if (!gs.getUser().isMemberOf(gr.getValue('assignment_group')))
+            return { error: this._fail(403, 'This work order belongs to another crew.') };
+        return { record: gr };
+    },
+   
+
     // ---- helpers ----
 
     _getForEngineer: function(table, id) {
@@ -161,7 +212,7 @@ IssueActions.prototype = {
 
     _summary: function(gr) {
         var out = { sys_id: gr.getUniqueValue(), number: gr.getValue('number'), state: gr.getValue('state') };
-        var fields = ['validated_priority', 'validated_by', 'inspection_due', 'road_issue', 'duplicate_status'];
+        var fields = ['validated_priority', 'validated_by', 'inspection_due', 'road_issue', 'duplicate_status', 'approval'];
         for (var i = 0; i < fields.length; i++)
             if (gr.isValidField(fields[i]))
                 out[fields[i]] = gr.getValue(fields[i]);
