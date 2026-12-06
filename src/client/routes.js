@@ -1,0 +1,24 @@
+// Every screen of the IRMP app. `tab` puts it in the navbar; `role` hides it from users
+// without that IRMP role (admin contains engineer, so /me lists both for an admin).
+// `page` is filled in as each screen is built; until then the app shows a placeholder.
+
+export const ROUTES = [
+  { path: '/report', tab: 'Report a problem', title: 'Report a road problem' },
+  { path: '/my-reports', tab: 'My reports', title: 'My reports' },
+  { path: '/my-reports/:id', title: 'Report status' },
+  { path: '/issues', tab: 'Issues', title: 'Issue queue', role: 'engineer' },
+  { path: '/issues/:id', title: 'Issue', role: 'engineer' },
+  { path: '/map', tab: 'Map', title: 'Issue map', role: 'engineer' },
+  { path: '/work-orders', tab: 'Work orders', title: 'Work orders', role: 'engineer' },
+  { path: '/crew', tab: 'My work orders', title: 'My work orders', role: 'crew' },
+  { path: '/crew/:id', title: 'Work order', role: 'crew' },
+  { path: '/criteria', tab: 'Priority criteria', title: 'Priority criteria', role: 'admin' },
+  { path: '/dashboard', tab: 'Dashboard', title: 'Dashboard', role: 'admin' },
+];
+
+// Where a user lands: their main role screen, else the report form
+export function homePath(roles) {
+  if (roles.includes('engineer')) return '/issues';
+  if (roles.includes('crew')) return '/crew';
+  return '/report';
+}
