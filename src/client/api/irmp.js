@@ -1,7 +1,7 @@
 // Named calls the screens use. Reads go through the Table API (ACLs decide what comes back);
 // every state change goes through an IRMP route so IssueActions and the business rules decide.
 import { API_BASE, TABLES } from '../constants/irmp.js';
-import { request, table, upload } from './snClient.js';
+import { request, stats, table, upload } from './snClient.js';
 
 export const getMe = () => request('GET', `${API_BASE}/me`);
 
@@ -75,3 +75,22 @@ export const getWorkOrder = (id) => table.get(TABLES.workOrder, id, { fields: WO
 export const startWork = (id) => request('POST', `${API_BASE}/work_orders/${id}/start`, {});
 export const completeWork = (id, body) => request('POST', `${API_BASE}/work_orders/${id}/complete`, body);
 export const attachWorkOrderPhoto = (id, file) => upload(TABLES.workOrder, id, file);
+
+// ---- Admin ----
+
+export const listCriteria = () =>
+  table.list(TABLES.criteria, { orderBy: 'ORDERBYDESCweight', fields: 'sys_id,name,weight,scoring,active' });
+
+export const updateCriterion = (id, data) => table.update(TABLES.criteria, id, data);
+
+export const OPEN_ISSUES = 'stateIN10,11,2';
+
+export const countIssues = (query, groupBy) => stats(TABLES.issue, { query, groupBy });
+
+// Completed repairs with when their issue was opened, for average days to repair
+export const listCompletedRepairs = () =>
+  table.list(TABLES.workOrder, {
+    query: 'type=repair^state=3',
+    fields: 'sys_id,completed_on,road_issue.opened_at',
+    limit: 500,
+  });
