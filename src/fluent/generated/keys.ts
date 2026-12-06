@@ -61,6 +61,34 @@ declare global {
                         table: 'sys_scope_privilege'
                         id: 'ab9f3573c374d710222ab1f1b4013107'
                     }
+                    'api-irmp': {
+                        table: 'sys_ws_definition'
+                        id: '4b0fa544c07e40ef9361c1f6b1306227'
+                    }
+                    'api-irmp-confirm-duplicate': {
+                        table: 'sys_ws_operation'
+                        id: 'a186ee5549c14506abfc99b6cb1138e1'
+                    }
+                    'api-irmp-me': {
+                        table: 'sys_ws_operation'
+                        id: '774fff8bc04245fa956d3061138894cf'
+                    }
+                    'api-irmp-not-duplicate': {
+                        table: 'sys_ws_operation'
+                        id: '41d0d07a0f794fe3a6218e03dbde0b22'
+                    }
+                    'api-irmp-reject': {
+                        table: 'sys_ws_operation'
+                        id: '29e0da07bfb34d088f2349dc44473ec6'
+                    }
+                    'api-irmp-validate': {
+                        table: 'sys_ws_operation'
+                        id: 'c47b357d059f416eb16134ff9d9ba326'
+                    }
+                    'api-irmp-work-order': {
+                        table: 'sys_ws_operation'
+                        id: '29088d34ed05438b82badfc3ece6d488'
+                    }
                     'atf-issue-override': {
                         table: 'sys_atf_test'
                         id: 'eff53f8f4a6f4511aad9a41b688f4c21'
@@ -177,6 +205,10 @@ declare global {
                         table: 'sys_script_include'
                         id: '233531b3c3ca43e689191affb18205d8'
                     }
+                    'issue-actions': {
+                        table: 'sys_script_include'
+                        id: 'a3a34cb865004fbea8b754956eb5f4a9'
+                    }
                     'menu-irmp': {
                         table: 'sys_app_application'
                         id: '7eac743db73547ec86d6bdca903054c0'
@@ -252,6 +284,10 @@ declare global {
                     src_server_GeoHelper_js: {
                         table: 'sys_module'
                         id: '92e0bdad13c54af98b2ec20fe0cb08fc'
+                    }
+                    src_server_IssueActions_js: {
+                        table: 'sys_module'
+                        id: '8610bf317cdf4b12acdf1a4aa2550ddc'
                     }
                     src_server_PriorityCalculator_js: {
                         table: 'sys_module'

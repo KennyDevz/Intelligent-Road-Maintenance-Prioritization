@@ -1,0 +1,84 @@
+import { RestApi } from '@servicenow/sdk/core'
+
+// Lab 8: the IRMP REST API for the React app. Base path: /api/x_2312002_irmp/irmp
+// Every route calls one IssueActions method and sends back its status and body.
+// Signed-in users only; IssueActions checks the engineer role itself.
+RestApi({
+    $id: Now.ID['api-irmp'],
+    name: 'IRMP',
+    serviceId: 'irmp',
+    shortDescription: 'Actions for the IRMP React app',
+    consumes: 'application/json',
+    produces: 'application/json',
+    routes: [
+        {
+            $id: Now.ID['api-irmp-me'],
+            name: 'me',
+            method: 'GET',
+            path: '/me',
+            shortDescription: 'The signed-in user and their IRMP roles',
+            script: `(function process(request, response) {
+    var actions = new IssueActions();
+    actions.send(response, actions.me());
+})(request, response);`,
+        },
+        {
+            $id: Now.ID['api-irmp-validate'],
+            name: 'validate issue',
+            method: 'POST',
+            path: '/issues/{id}/validate',
+            shortDescription: 'Validate an issue: { validated_priority?, override_reason? }',
+            requestExample: '{ "validated_priority": "high", "override_reason": "Busy junction" }',
+            script: `(function process(request, response) {
+    var actions = new IssueActions();
+    actions.send(response, actions.validate(request.pathParams.id, actions.readBody(request)));
+})(request, response);`,
+        },
+        {
+            $id: Now.ID['api-irmp-reject'],
+            name: 'reject issue',
+            method: 'POST',
+            path: '/issues/{id}/reject',
+            shortDescription: 'Reject an issue: { rejection_reason, rejection_note }',
+            requestExample: '{ "rejection_reason": "nothing_found", "rejection_note": "Inspected, no damage found." }',
+            script: `(function process(request, response) {
+    var actions = new IssueActions();
+    actions.send(response, actions.reject(request.pathParams.id, actions.readBody(request)));
+})(request, response);`,
+        },
+        {
+            $id: Now.ID['api-irmp-work-order'],
+            name: 'create work order',
+            method: 'POST',
+            path: '/issues/{id}/work_orders',
+            shortDescription: 'Create a work order: { assignment_group, planned_date, type?, instructions? }',
+            requestExample: '{ "assignment_group": "<Road Crew A sys_id>", "planned_date": "2026-12-08" }',
+            script: `(function process(request, response) {
+    var actions = new IssueActions();
+    actions.send(response, actions.createWorkOrder(request.pathParams.id, actions.readBody(request)));
+})(request, response);`,
+        },
+        {
+            $id: Now.ID['api-irmp-confirm-duplicate'],
+            name: 'confirm duplicate',
+            method: 'POST',
+            path: '/reports/{id}/confirm_duplicate',
+            shortDescription: 'Keep a suggested duplicate on its issue',
+            script: `(function process(request, response) {
+    var actions = new IssueActions();
+    actions.send(response, actions.confirmDuplicate(request.pathParams.id));
+})(request, response);`,
+        },
+        {
+            $id: Now.ID['api-irmp-not-duplicate'],
+            name: 'not a duplicate',
+            method: 'POST',
+            path: '/reports/{id}/not_duplicate',
+            shortDescription: 'Move a suggested duplicate to a new issue of its own',
+            script: `(function process(request, response) {
+    var actions = new IssueActions();
+    actions.send(response, actions.notDuplicate(request.pathParams.id));
+})(request, response);`,
+        },
+    ],
+})
