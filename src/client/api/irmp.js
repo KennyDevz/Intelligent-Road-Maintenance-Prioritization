@@ -67,3 +67,11 @@ export const decideWorkOrder = (id, decision) => request('POST', `${API_BASE}/wo
 // Crews are the active groups with "Crew" in their name (Road Crew A)
 export const listCrewGroups = () =>
   table.list('sys_user_group', { query: 'active=true^nameLIKECrew', orderBy: 'ORDERBYname', fields: 'sys_id,name' });
+
+// ---- Crew ----
+
+export const listMyWorkOrders = (query) => listWorkOrders(`assignment_group=javascript:getMyGroups()^${query}`);
+export const getWorkOrder = (id) => table.get(TABLES.workOrder, id, { fields: WO_FIELDS });
+export const startWork = (id) => request('POST', `${API_BASE}/work_orders/${id}/start`, {});
+export const completeWork = (id, body) => request('POST', `${API_BASE}/work_orders/${id}/complete`, body);
+export const attachWorkOrderPhoto = (id, file) => upload(TABLES.workOrder, id, file);
