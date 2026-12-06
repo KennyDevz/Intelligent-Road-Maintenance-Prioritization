@@ -111,7 +111,8 @@ Record({
     $id: Now.ID['module-portal'],
     table: 'sys_app_module',
     data: {
-        title: 'Reporter portal',
+        title: 'IRMP app',
+        hint: 'Reports, issues, work orders and admin screens in one page',
         application: menu,
         link_type: 'DIRECT',
         query: 'x_2312002_irmp_portal.do',
