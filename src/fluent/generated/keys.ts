@@ -401,6 +401,14 @@ declare global {
                         table: 'sys_atf_step'
                         id: '43a37993463a4bfe975d340adee1e578'
                     }
+                    'atf-tc16': {
+                        table: 'sys_atf_test'
+                        id: '301fb1d582a7435fb2c453edba971c44'
+                    }
+                    'atf-tc16-script': {
+                        table: 'sys_atf_step'
+                        id: 'a795adc5456948fdaf6c6682c75697ab'
+                    }
                     bom_json: {
                         table: 'sys_module'
                         id: 'a1220dfa2da742b39af0d31662d02e76'
@@ -585,6 +593,10 @@ declare global {
                         table: 'sys_script_include'
                         id: 'fcaa48c4468a413d99ef62f99ea5684d'
                     }
+                    'repair-history': {
+                        table: 'sys_script_include'
+                        id: '650a96cfe71d4078b5a998b04e190f2e'
+                    }
                     src_server_actions_createWorkOrderAction_js: {
                         table: 'sys_module'
                         id: '2404006eb8e346498365e9e3949f7dfc'
@@ -632,6 +644,10 @@ declare global {
                     src_server_PriorityCalculator_js: {
                         table: 'sys_module'
                         id: '25eca32d18324cb9b8da5193aa37115f'
+                    }
+                    src_server_RepairHistory_js: {
+                        table: 'sys_module'
+                        id: '78bff0a8c5b74cc2bec7b17f358cdfc1'
                     }
                     src_server_rules_criteriaWeightsCheck_js: {
                         table: 'sys_module'
@@ -837,6 +853,14 @@ declare global {
                         key: {
                             name: 'x_2312002_irmp_road_issue'
                             element: 'road_type'
+                        }
+                    },
+                    {
+                        table: 'sys_atf_test_suite_test'
+                        id: '082979f2e23e46d2b80b325b02391c0d'
+                        key: {
+                            test_suite: '83d6f10a98464dd7a5162b8b74f1750e'
+                            test: '301fb1d582a7435fb2c453edba971c44'
                         }
                     },
                     {
@@ -1917,6 +1941,15 @@ declare global {
                         key: {
                             document_key: 'cda4697debc94ab9977d74d595383b90'
                             variable: 'cbddfa135320220002c6435723dc3415'
+                        }
+                    },
+                    {
+                        table: 'sys_element_mapping'
+                        id: '30701d880f5f44ed8a83971f00190099'
+                        key: {
+                            id: 'a795adc5456948fdaf6c6682c75697ab'
+                            table: 'var__m_atf_input_variable_41de4a935332120028bc29cac2dc349a'
+                            field: 'script'
                         }
                     },
                     {
@@ -3910,6 +3943,14 @@ declare global {
                             value: 'local_road'
                             language: 'en'
                             dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '801c3064678d4235aaadc99d63961b74'
+                        key: {
+                            document_key: 'a795adc5456948fdaf6c6682c75697ab'
+                            variable: '989d9e235324220002c6435723dc3484'
                         }
                     },
                     {
@@ -6613,6 +6654,14 @@ declare global {
                             value: 'other'
                             language: 'en'
                             dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: 'e9fc70b4d6d348c5aecc5eefc1cb523a'
+                        key: {
+                            document_key: 'a795adc5456948fdaf6c6682c75697ab'
+                            variable: '42f2564b73031300440211d8faf6a777'
                         }
                     },
                     {
