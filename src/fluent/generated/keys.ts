@@ -233,6 +233,26 @@ declare global {
                         table: 'sys_scope_privilege'
                         id: 'ef500eb3c374d710222ab1f1b40131e1'
                     }
+                    'email-issue-recheck': {
+                        table: 'sysevent_email_action'
+                        id: 'a485b5c994e446bf8449abd6f071d172'
+                    }
+                    'email-report-closed': {
+                        table: 'sysevent_email_action'
+                        id: '011c086450eb4b2799f25c292199d67c'
+                    }
+                    'email-report-linked': {
+                        table: 'sysevent_email_action'
+                        id: '8ad836f82a6f41fcb0a9db0f63bb9fbd'
+                    }
+                    'email-report-rejected': {
+                        table: 'sysevent_email_action'
+                        id: '4ec59376312344e9a0e229986a6aeb0f'
+                    }
+                    'email-wo-approved': {
+                        table: 'sysevent_email_action'
+                        id: '59240c4fe53e4f33960d976f3dcf653d'
+                    }
                     'geo-helper': {
                         table: 'sys_script_include'
                         id: '233531b3c3ca43e689191affb18205d8'
@@ -240,6 +260,10 @@ declare global {
                     'issue-actions': {
                         table: 'sys_script_include'
                         id: 'a3a34cb865004fbea8b754956eb5f4a9'
+                    }
+                    'job-mark-overdue': {
+                        table: 'sysauto_script'
+                        id: '05703cee38d94e2e9f9652022262de6b'
                     }
                     'menu-irmp': {
                         table: 'sys_app_application'
@@ -333,6 +357,10 @@ declare global {
                         table: 'sys_module'
                         id: '8610bf317cdf4b12acdf1a4aa2550ddc'
                     }
+                    src_server_jobs_markOverdueIssues_js: {
+                        table: 'sys_module'
+                        id: 'c9692887217d4a208c8c61a1c89c9171'
+                    }
                     src_server_PriorityCalculator_js: {
                         table: 'sys_module'
                         id: '25eca32d18324cb9b8da5193aa37115f'
@@ -408,6 +436,22 @@ declare global {
                     'ua-report-not-duplicate': {
                         table: 'sys_ui_action'
                         id: '9e74a1d2532a4521b41ab02a433c6d38'
+                    }
+                    'ua-wo-approve': {
+                        table: 'sys_ui_action'
+                        id: '137f0e4e88934b8fb6f86f05efcef0e5'
+                    }
+                    'ua-wo-complete': {
+                        table: 'sys_ui_action'
+                        id: '4c8010279f9946f1bec2471aca1c5c35'
+                    }
+                    'ua-wo-reject': {
+                        table: 'sys_ui_action'
+                        id: 'b5a74fd44a6740c5920fec48669fa513'
+                    }
+                    'ua-wo-start': {
+                        table: 'sys_ui_action'
+                        id: '88590e28362345fa88e44a6df2c8f31d'
                     }
                 }
                 composite: [
@@ -1842,6 +1886,19 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_action_role'
+                        id: '4a125fa4ec8a4a7db91ed8df88d2053e'
+                        key: {
+                            sys_ui_action: '88590e28362345fa88e44a6df2c8f31d'
+                            sys_user_role: {
+                                id: '0681577f20b04b19a70e99542effd6b9'
+                                key: {
+                                    name: 'x_2312002_irmp.crew'
+                                }
+                            }
+                        }
+                    },
+                    {
                         table: 'sys_choice'
                         id: '4a8e711e95c548c0aa77c58b3c1e1802'
                         key: {
@@ -2246,6 +2303,19 @@ declare global {
                             value: 'highway'
                             language: 'en'
                             dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_action_role'
+                        id: '5b042060ccb84a8a8211f080d4c0c2b5'
+                        key: {
+                            sys_ui_action: '4c8010279f9946f1bec2471aca1c5c35'
+                            sys_user_role: {
+                                id: '0681577f20b04b19a70e99542effd6b9'
+                                key: {
+                                    name: 'x_2312002_irmp.crew'
+                                }
+                            }
                         }
                     },
                     {
@@ -4552,6 +4622,19 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_action_role'
+                        id: 'ceb679fd004e487884d3d5ed5560f008'
+                        key: {
+                            sys_ui_action: 'b5a74fd44a6740c5920fec48669fa513'
+                            sys_user_role: {
+                                id: '76494ddbedbb478f908d3ea8b0451d8a'
+                                key: {
+                                    name: 'x_2312002_irmp.engineer'
+                                }
+                            }
+                        }
+                    },
+                    {
                         table: 'sys_ui_element'
                         id: 'cec045304eec42d4be788bad84c7e16f'
                         key: {
@@ -5384,6 +5467,19 @@ declare global {
                         key: {
                             name: 'x_2312002_irmp_road_report'
                             element: 'latitude'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_action_role'
+                        id: 'fdf16805752f49dc8de0797f07effdd4'
+                        key: {
+                            sys_ui_action: '137f0e4e88934b8fb6f86f05efcef0e5'
+                            sys_user_role: {
+                                id: '76494ddbedbb478f908d3ea8b0451d8a'
+                                key: {
+                                    name: 'x_2312002_irmp.engineer'
+                                }
+                            }
                         }
                     },
                     {
