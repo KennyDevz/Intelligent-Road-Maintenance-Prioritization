@@ -17,6 +17,9 @@ export function createMap(element, { center = DEFAULT_CENTER, zoom = DEFAULT_ZOO
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxZoom: 19,
     attribution: '&copy; OpenStreetMap contributors',
+    // ServiceNow serves the page with Referrer-Policy: same-origin, so tiles would go out with no
+    // Referer and OpenStreetMap blocks them. Send the instance's origin, as its tile policy requires.
+    referrerPolicy: 'strict-origin-when-cross-origin',
   })
     .on('tileerror', () => {
       if (!reported && onTileError) onTileError();
