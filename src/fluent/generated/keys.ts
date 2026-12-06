@@ -53,9 +53,17 @@ declare global {
                         table: 'sys_scope_privilege'
                         id: '7b85217fc3fc9710222ab1f1b40131f3'
                     }
+                    '870f4cb4c34d5f10222ab1f1b40131bd': {
+                        table: 'sys_scope_privilege'
+                        id: '870f4cb4c34d5f10222ab1f1b40131bd'
+                    }
                     '91efbd73c374d710222ab1f1b40131d4': {
                         table: 'sys_scope_privilege'
                         id: '91efbd73c374d710222ab1f1b40131d4'
+                    }
+                    '9b0fccb4c34d5f10222ab1f1b401310b': {
+                        table: 'sys_scope_privilege'
+                        id: '9b0fccb4c34d5f10222ab1f1b401310b'
                     }
                     ab8ff173c374d710222ab1f1b40131fd: {
                         table: 'sys_scope_privilege'
@@ -484,6 +492,10 @@ declare global {
                     criteria_severity: {
                         table: 'x_2312002_irmp_prio_criteria'
                         id: '293c87542e92489cb617b2d9c6ce87c6'
+                    }
+                    d70fccb4c34d5f10222ab1f1b4013107: {
+                        table: 'sys_scope_privilege'
+                        id: 'd70fccb4c34d5f10222ab1f1b4013107'
                     }
                     d84c27a0c3095f10222ab1f1b4013189: {
                         table: 'sys_scope_privilege'
