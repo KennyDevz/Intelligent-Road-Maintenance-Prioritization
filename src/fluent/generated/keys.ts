@@ -177,6 +177,54 @@ declare global {
                         table: 'sys_script_include'
                         id: '233531b3c3ca43e689191affb18205d8'
                     }
+                    'menu-irmp': {
+                        table: 'sys_app_application'
+                        id: '7eac743db73547ec86d6bdca903054c0'
+                    }
+                    'module-admin-separator': {
+                        table: 'sys_app_module'
+                        id: 'dab2be3640e24beb8676768f29737d05'
+                    }
+                    'module-all-issues': {
+                        table: 'sys_app_module'
+                        id: 'e800effcbda34fc4b2116574a64a01a1'
+                    }
+                    'module-all-reports': {
+                        table: 'sys_app_module'
+                        id: 'e42b5a61aca04c6385017fb83b942b98'
+                    }
+                    'module-awaiting-validation': {
+                        table: 'sys_app_module'
+                        id: '19de191135d24d5482e77f83919b3b76'
+                    }
+                    'module-crew-separator': {
+                        table: 'sys_app_module'
+                        id: '9e26dccdf0b240208a20d46bfab79da4'
+                    }
+                    'module-engineer-separator': {
+                        table: 'sys_app_module'
+                        id: '129916cbb1534770bdeb6215fc275365'
+                    }
+                    'module-my-work-orders': {
+                        table: 'sys_app_module'
+                        id: 'f2d32a1a948a4ac7b8ed22150bf8ad4e'
+                    }
+                    'module-needs-recheck': {
+                        table: 'sys_app_module'
+                        id: '44875558b9024eeca18c03f7ab62791f'
+                    }
+                    'module-portal': {
+                        table: 'sys_app_module'
+                        id: 'd24797afbe0d445b9eb7b5690c2a37d3'
+                    }
+                    'module-priority-criteria': {
+                        table: 'sys_app_module'
+                        id: 'c87715888ea8433d940f580fb3eaf113'
+                    }
+                    'module-work-orders': {
+                        table: 'sys_app_module'
+                        id: '7f7a2bee08e04d729d9213c4aa6b2b36'
+                    }
                     package_json: {
                         table: 'sys_module'
                         id: 'd53be39cf3f34bb7983f7f0864ea3922'
@@ -184,6 +232,18 @@ declare global {
                     'priority-calculator': {
                         table: 'sys_script_include'
                         id: 'fcaa48c4468a413d99ef62f99ea5684d'
+                    }
+                    src_server_actions_createWorkOrderAction_js: {
+                        table: 'sys_module'
+                        id: '2404006eb8e346498365e9e3949f7dfc'
+                    }
+                    src_server_actions_reportConfirmDuplicateAction_js: {
+                        table: 'sys_module'
+                        id: 'a356a61486a24056909bcc56f423d8aa'
+                    }
+                    src_server_actions_reportNotDuplicateAction_js: {
+                        table: 'sys_module'
+                        id: '6d242cfb8a8843979c983463db635654'
                     }
                     src_server_DuplicateFinder_js: {
                         table: 'sys_module'
@@ -228,6 +288,26 @@ declare global {
                     src_server_rules_reportIssueRollup_js: {
                         table: 'sys_module'
                         id: 'f741d4c6a4d2412bb9a7a2eb220ab9fd'
+                    }
+                    'ua-issue-create-wo': {
+                        table: 'sys_ui_action'
+                        id: '6cdecdef3ac942f0b5e5575d64b02aa1'
+                    }
+                    'ua-issue-reject': {
+                        table: 'sys_ui_action'
+                        id: '3e03f39cbb1f447cb20f54b09f48e13a'
+                    }
+                    'ua-issue-validate': {
+                        table: 'sys_ui_action'
+                        id: 'a845805bb5e140448a971e6746e7a69d'
+                    }
+                    'ua-report-confirm-duplicate': {
+                        table: 'sys_ui_action'
+                        id: 'fa33ec24e3c5433db47bb2c601fdb4df'
+                    }
+                    'ua-report-not-duplicate': {
+                        table: 'sys_ui_action'
+                        id: '9e74a1d2532a4521b41ab02a433c6d38'
                     }
                 }
                 composite: [
@@ -999,6 +1079,19 @@ declare global {
                             name: 'x_2312002_irmp_work_order'
                             element: 'cost'
                             language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_action_role'
+                        id: '2916bd617f1e476db1e11e146af80c0c'
+                        key: {
+                            sys_ui_action: '9e74a1d2532a4521b41ab02a433c6d38'
+                            sys_user_role: {
+                                id: '76494ddbedbb478f908d3ea8b0451d8a'
+                                key: {
+                                    name: 'x_2312002_irmp.engineer'
+                                }
+                            }
                         }
                     },
                     {
@@ -4042,6 +4135,19 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_action_role'
+                        id: 'c233c770d6264302ba3c7e928ca9ec29'
+                        key: {
+                            sys_ui_action: '6cdecdef3ac942f0b5e5575d64b02aa1'
+                            sys_user_role: {
+                                id: '76494ddbedbb478f908d3ea8b0451d8a'
+                                key: {
+                                    name: 'x_2312002_irmp.engineer'
+                                }
+                            }
+                        }
+                    },
+                    {
                         table: 'sys_documentation'
                         id: 'c238c79e2b824b5c8a03803d4b7eab44'
                         key: {
@@ -4290,6 +4396,19 @@ declare global {
                             }
                             element: 'longitude'
                             position: '6'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_action_role'
+                        id: 'c9ff5b8eb5eb4f099cdd2d381b5411f4'
+                        key: {
+                            sys_ui_action: 'fa33ec24e3c5433db47bb2c601fdb4df'
+                            sys_user_role: {
+                                id: '76494ddbedbb478f908d3ea8b0451d8a'
+                                key: {
+                                    name: 'x_2312002_irmp.engineer'
+                                }
+                            }
                         }
                     },
                     {
@@ -4722,6 +4841,19 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_action_role'
+                        id: 'e22892d213974590b6789e734205cab9'
+                        key: {
+                            sys_ui_action: '3e03f39cbb1f447cb20f54b09f48e13a'
+                            sys_user_role: {
+                                id: '76494ddbedbb478f908d3ea8b0451d8a'
+                                key: {
+                                    name: 'x_2312002_irmp.engineer'
+                                }
+                            }
+                        }
+                    },
+                    {
                         table: 'sys_ui_element'
                         id: 'e24e32c6eb4f46e7a33371ba21f33841'
                         key: {
@@ -4981,6 +5113,19 @@ declare global {
                         key: {
                             name: 'x_2312002_irmp_road_issue'
                             element: 'recommended_priority'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_action_role'
+                        id: 'f2691b7649004176932df3b968486baa'
+                        key: {
+                            sys_ui_action: 'a845805bb5e140448a971e6746e7a69d'
+                            sys_user_role: {
+                                id: '76494ddbedbb478f908d3ea8b0451d8a'
+                                key: {
+                                    name: 'x_2312002_irmp.engineer'
+                                }
+                            }
                         }
                     },
                     {
