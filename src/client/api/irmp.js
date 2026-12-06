@@ -20,3 +20,37 @@ export const getReport = (id) => table.get(TABLES.report, id, { fields: REPORT_F
 export const createReport = (data) => table.create(TABLES.report, data);
 
 export const attachPhoto = (reportId, file) => upload(TABLES.report, reportId, file);
+
+// ---- Road issues (engineer) ----
+
+const ISSUE_LIST_FIELDS = [
+  'sys_id', 'number', 'short_description', 'category', 'road_name', 'priority_score', 'recommended_priority',
+  'validated_priority', 'report_count', 'state', 'inspection_due', 'overdue', 'latitude', 'longitude',
+].join(',');
+
+const ISSUE_FIELDS = [
+  ISSUE_LIST_FIELDS, 'description', 'severity', 'road_type', 'near_school_hospital', 'repeat_repairs', 'score_breakdown',
+  'ai_repair_summary', 'validated_by', 'override_reason', 'rejection_reason', 'rejection_note', 'opened_at',
+].join(',');
+
+export const listIssues = (query) =>
+  table.list(TABLES.issue, { query, orderBy: 'ORDERBYDESCpriority_score', fields: ISSUE_LIST_FIELDS, limit: 200 });
+
+export const getIssue = (id) => table.get(TABLES.issue, id, { fields: ISSUE_FIELDS });
+
+export const listIssueReports = (issueId) =>
+  table.list(TABLES.report, {
+    query: `road_issue=${issueId}`,
+    orderBy: 'ORDERBYsys_created_on',
+    fields: 'sys_id,number,short_description,description,severity,state,duplicate_status,similarity_score,reported_by,sys_created_on',
+  });
+
+// ---- Work orders ----
+
+const WO_FIELDS = [
+  'sys_id', 'number', 'short_description', 'type', 'state', 'approval', 'assignment_group', 'planned_date',
+  'completed_on', 'instructions', 'work_done', 'cost', 'road_issue', 'road_name', 'latitude', 'longitude',
+].join(',');
+
+export const listWorkOrders = (query) =>
+  table.list(TABLES.workOrder, { query, orderBy: 'ORDERBYDESCsys_created_on', fields: WO_FIELDS, limit: 200 });
