@@ -7,6 +7,7 @@ import ReportDetail from './pages/reporter/ReportDetail.jsx';
 import IssueQueue from './pages/engineer/IssueQueue.jsx';
 import IssueDetail from './pages/engineer/IssueDetail.jsx';
 import IssueMap from './pages/engineer/IssueMap.jsx';
+import WorkOrders from './pages/engineer/WorkOrders.jsx';
 
 export const ROUTES = [
   { path: '/report', tab: 'Report a problem', title: 'Report a road problem', page: ReportForm },
@@ -15,7 +16,7 @@ export const ROUTES = [
   { path: '/issues', tab: 'Issues', title: 'Issue queue', role: 'engineer', page: IssueQueue },
   { path: '/issues/:id', title: 'Issue', role: 'engineer', page: IssueDetail },
   { path: '/map', tab: 'Map', title: 'Issue map', role: 'engineer', page: IssueMap },
-  { path: '/work-orders', tab: 'Work orders', title: 'Work orders', role: 'engineer' },
+  { path: '/work-orders', tab: 'Work orders', title: 'Work orders', role: 'engineer', page: WorkOrders },
   { path: '/crew', tab: 'My work orders', title: 'My work orders', role: 'crew' },
   { path: '/crew/:id', title: 'Work order', role: 'crew' },
   { path: '/criteria', tab: 'Priority criteria', title: 'Priority criteria', role: 'admin' },
