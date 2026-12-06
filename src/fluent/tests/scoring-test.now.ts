@@ -3,7 +3,7 @@ import { Test } from '@servicenow/sdk/core'
 // File 19 (first test): the SRS worked example must score 89, High (Lab 5)
 // Critical, Highway, 3 reports, near a school, 1 repeat repair in 12 months:
 // 35 + 25 + 9 + 15 + 5 = 89
-Test(
+export const scoring89 = Test(
     {
         $id: Now.ID['atf-scoring-89-high'],
         name: 'IRMP scoring: SRS example gives 89, High',

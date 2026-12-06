@@ -3,7 +3,7 @@ import { Test } from '@servicenow/sdk/core'
 // File 19 (issue rules): override reason and reject rules (Lab 6)
 
 // Test 1: an override needs a reason; validating sets validated by and inspection due
-Test(
+export const issueOverride = Test(
     {
         $id: Now.ID['atf-issue-override'],
         name: 'IRMP issue rules: override needs a reason',
@@ -58,7 +58,7 @@ Test(
 )
 
 // Test 2: a rejection needs a reason and a note, and rejects the linked reports
-Test(
+export const issueReject = Test(
     {
         $id: Now.ID['atf-issue-reject'],
         name: 'IRMP issue rules: reject needs reason and closes reports',
