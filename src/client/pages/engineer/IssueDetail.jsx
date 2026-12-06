@@ -1,12 +1,15 @@
-import React from 'react';
+import React, { useState } from 'react';
 import DataTable from '../../components/DataTable.jsx';
 import MapPicker from '../../components/MapPicker.jsx';
 import ScoreBreakdown from '../../components/ScoreBreakdown.jsx';
 import StatusBadge from '../../components/StatusBadge.jsx';
-import { getIssue, listIssueReports, listWorkOrders } from '../../api/irmp.js';
+import { confirmDuplicate, decideWorkOrder, getIssue, listIssueReports, listWorkOrders, notDuplicate } from '../../api/irmp.js';
 import { display, value } from '../../api/snClient.js';
-import { ISSUE_STATE } from '../../constants/irmp.js';
+import { ISSUE_STATE, WO_STATE } from '../../constants/irmp.js';
 import useLoad from '../../hooks/useLoad.js';
+import { RejectDialog, ValidateDialog, WorkOrderDialog } from './IssueDialogs.jsx';
+
+const DIALOGS = { validate: ValidateDialog, reject: RejectDialog, workOrder: WorkOrderDialog };
 
 function Field({ record, label, name, children }) {
   return (
@@ -23,11 +26,39 @@ export default function IssueDetail({ params }) {
   const issue = useLoad(() => getIssue(id), [id]);
   const reports = useLoad(() => listIssueReports(id), [id]);
   const workOrders = useLoad(() => listWorkOrders(`road_issue=${id}`), [id]);
+  const [dialog, setDialog] = useState(null);
+  const [message, setMessage] = useState(null);
+  const [rowBusy, setRowBusy] = useState('');
+
+  function refresh(text, kind = 'success') {
+    setDialog(null);
+    setMessage(text ? { text, kind } : null);
+    issue.reload();
+    reports.reload();
+    workOrders.reload();
+  }
+
+  // One-click row actions (duplicate decisions, work order approval)
+  async function rowAction(key, action, success) {
+    setRowBusy(key);
+    try {
+      await action();
+      refresh(success);
+    } catch (err) {
+      setMessage({ text: err.message, kind: 'error' });
+    } finally {
+      setRowBusy('');
+    }
+  }
 
   if (issue.loading && !issue.data) return <p className="muted">Loading…</p>;
   if (issue.error) return <p className="alert alert-error">{issue.error.message}</p>;
   const i = issue.data;
   const state = value(i, 'state');
+  const Dialog = dialog && DIALOGS[dialog];
+  const canValidate = state === ISSUE_STATE.AWAITING;
+  const canReject = state === ISSUE_STATE.AWAITING || state === ISSUE_STATE.VALIDATED;
+  const canOrder = state === ISSUE_STATE.VALIDATED || state === ISSUE_STATE.IN_PROGRESS;
 
   return (
     <>
@@ -37,6 +68,16 @@ export default function IssueDetail({ params }) {
         <StatusBadge kind="issue" value={state} label={display(i, 'state')} />
         {value(i, 'overdue') === 'true' && <> <span className="badge badge-red">Overdue</span></>}
       </h1>
+
+      {(canValidate || canReject || canOrder) && (
+        <p className="actions">
+          {canValidate && <button type="button" onClick={() => setDialog('validate')}>Validate</button>}
+          {canOrder && <button type="button" onClick={() => setDialog('workOrder')}>Create work order</button>}
+          {canReject && <button type="button" className="secondary" onClick={() => setDialog('reject')}>Reject</button>}
+        </p>
+      )}
+      {message && <p className={`alert alert-${message.kind}`}>{message.text}</p>}
+      {Dialog && <Dialog issue={i} onClose={() => setDialog(null)} onDone={refresh} />}
 
       <div className="two-columns">
         <section>
@@ -90,6 +131,7 @@ export default function IssueDetail({ params }) {
           { key: 'duplicate', label: 'Duplicate status' },
           { key: 'similarity', label: 'Similarity' },
           { key: 'state', label: 'State' },
+          { key: 'actions', label: '' },
         ]}
         rows={(reports.data || []).map((r) => ({
           id: value(r, 'sys_id'),
@@ -99,6 +141,18 @@ export default function IssueDetail({ params }) {
           duplicate: display(r, 'duplicate_status'),
           similarity: display(r, 'similarity_score'),
           state: <StatusBadge kind="report" value={value(r, 'state')} label={display(r, 'state')} />,
+          actions: value(r, 'duplicate_status') === 'suggested' && (
+            <span className="row-actions">
+              <button type="button" disabled={!!rowBusy}
+                onClick={() => rowAction(`c${value(r, 'sys_id')}`, () => confirmDuplicate(value(r, 'sys_id')), `${display(r, 'number')} confirmed as a duplicate.`)}>
+                Confirm duplicate
+              </button>
+              <button type="button" className="secondary" disabled={!!rowBusy}
+                onClick={() => rowAction(`n${value(r, 'sys_id')}`, () => notDuplicate(value(r, 'sys_id')), `${display(r, 'number')} now has its own issue.`)}>
+                Not a duplicate
+              </button>
+            </span>
+          ),
         }))}
         loading={reports.loading}
         error={reports.error}
@@ -114,6 +168,7 @@ export default function IssueDetail({ params }) {
           { key: 'planned', label: 'Planned' },
           { key: 'approval', label: 'Approval' },
           { key: 'state', label: 'State' },
+          { key: 'actions', label: '' },
         ]}
         rows={(workOrders.data || []).map((w) => ({
           id: value(w, 'sys_id'),
@@ -123,6 +178,18 @@ export default function IssueDetail({ params }) {
           planned: display(w, 'planned_date'),
           approval: display(w, 'approval'),
           state: <StatusBadge kind="workOrder" value={value(w, 'state')} label={display(w, 'state')} />,
+          actions: value(w, 'state') === WO_STATE.DRAFT && value(w, 'approval') === 'requested' && (
+            <span className="row-actions">
+              <button type="button" disabled={!!rowBusy}
+                onClick={() => rowAction(`a${value(w, 'sys_id')}`, () => decideWorkOrder(value(w, 'sys_id'), 'approved'), `${display(w, 'number')} approved.`)}>
+                Approve
+              </button>
+              <button type="button" className="secondary" disabled={!!rowBusy}
+                onClick={() => rowAction(`r${value(w, 'sys_id')}`, () => decideWorkOrder(value(w, 'sys_id'), 'rejected'), `${display(w, 'number')} rejected and cancelled.`)}>
+                Reject
+              </button>
+            </span>
+          ),
         }))}
         loading={workOrders.loading}
         error={workOrders.error}

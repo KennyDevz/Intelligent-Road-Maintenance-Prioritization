@@ -54,3 +54,16 @@ const WO_FIELDS = [
 
 export const listWorkOrders = (query) =>
   table.list(TABLES.workOrder, { query, orderBy: 'ORDERBYDESCsys_created_on', fields: WO_FIELDS, limit: 200 });
+
+// ---- Engineer actions (IRMP routes; IssueActions and the rules decide) ----
+
+export const validateIssue = (id, body) => request('POST', `${API_BASE}/issues/${id}/validate`, body);
+export const rejectIssue = (id, body) => request('POST', `${API_BASE}/issues/${id}/reject`, body);
+export const createWorkOrder = (issueId, body) => request('POST', `${API_BASE}/issues/${issueId}/work_orders`, body);
+export const confirmDuplicate = (reportId) => request('POST', `${API_BASE}/reports/${reportId}/confirm_duplicate`, {});
+export const notDuplicate = (reportId) => request('POST', `${API_BASE}/reports/${reportId}/not_duplicate`, {});
+export const decideWorkOrder = (id, decision) => request('POST', `${API_BASE}/work_orders/${id}/decision`, { decision });
+
+// Crews are the active groups with "Crew" in their name (Road Crew A)
+export const listCrewGroups = () =>
+  table.list('sys_user_group', { query: 'active=true^nameLIKECrew', orderBy: 'ORDERBYname', fields: 'sys_id,name' });
