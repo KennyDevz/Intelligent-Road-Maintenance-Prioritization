@@ -21,9 +21,73 @@ declare global {
                         table: 'sys_kmf_module_key_policy'
                         id: '1fede026c3b01710222ab1f1b4013123'
                     }
+                    '27500eb3c374d710222ab1f1b40131d1': {
+                        table: 'sys_scope_privilege'
+                        id: '27500eb3c374d710222ab1f1b40131d1'
+                    }
+                    '279f3573c374d710222ab1f1b4013195': {
+                        table: 'sys_scope_privilege'
+                        id: '279f3573c374d710222ab1f1b4013195'
+                    }
+                    '2f8ff173c374d710222ab1f1b40131f3': {
+                        table: 'sys_scope_privilege'
+                        id: '2f8ff173c374d710222ab1f1b40131f3'
+                    }
+                    '678ff173c374d710222ab1f1b40131e7': {
+                        table: 'sys_scope_privilege'
+                        id: '678ff173c374d710222ab1f1b40131e7'
+                    }
+                    '6b8f3573c374d710222ab1f1b4013102': {
+                        table: 'sys_scope_privilege'
+                        id: '6b8f3573c374d710222ab1f1b4013102'
+                    }
+                    '6f8ff173c374d710222ab1f1b40131ee': {
+                        table: 'sys_scope_privilege'
+                        id: '6f8ff173c374d710222ab1f1b40131ee'
+                    }
                     '7b85217fc3fc9710222ab1f1b40131f3': {
                         table: 'sys_scope_privilege'
                         id: '7b85217fc3fc9710222ab1f1b40131f3'
+                    }
+                    '91efbd73c374d710222ab1f1b40131d4': {
+                        table: 'sys_scope_privilege'
+                        id: '91efbd73c374d710222ab1f1b40131d4'
+                    }
+                    ab8ff173c374d710222ab1f1b40131fd: {
+                        table: 'sys_scope_privilege'
+                        id: 'ab8ff173c374d710222ab1f1b40131fd'
+                    }
+                    ab9f3573c374d710222ab1f1b4013107: {
+                        table: 'sys_scope_privilege'
+                        id: 'ab9f3573c374d710222ab1f1b4013107'
+                    }
+                    'atf-issue-override': {
+                        table: 'sys_atf_test'
+                        id: 'eff53f8f4a6f4511aad9a41b688f4c21'
+                    }
+                    'atf-issue-reject': {
+                        table: 'sys_atf_test'
+                        id: '2e5404779c1b4fb4a7d056a84e55df65'
+                    }
+                    'atf-override-insert': {
+                        table: 'sys_atf_step'
+                        id: '9d188c39bcf943a6b79b49c69e45e6b3'
+                    }
+                    'atf-override-no-reason': {
+                        table: 'sys_atf_step'
+                        id: '076c9f9052714a4db2b9a321de6e0e7a'
+                    }
+                    'atf-override-validate': {
+                        table: 'sys_atf_step'
+                        id: '438edf4c920d4b599f3eccf4fca68026'
+                    }
+                    'atf-override-with-reason': {
+                        table: 'sys_atf_step'
+                        id: '8ebe12311f52495295e3dca8f9531833'
+                    }
+                    'atf-reject-script': {
+                        table: 'sys_atf_step'
+                        id: '48788c27b10448bf8a1ed6efed6259cd'
                     }
                     'atf-scoring-89-high': {
                         table: 'sys_atf_test'
@@ -49,9 +113,25 @@ declare global {
                         table: 'sys_script'
                         id: 'e4b3b831b4f24056ad2599119e806987'
                     }
+                    'br-issue-recheck': {
+                        table: 'sys_script'
+                        id: 'b59bd84e477e463897103b48fe71dda1'
+                    }
+                    'br-issue-reject-check': {
+                        table: 'sys_script'
+                        id: '7f54541a73364d658dd170b7a60c9ab5'
+                    }
+                    'br-issue-reject-reports': {
+                        table: 'sys_script'
+                        id: '1448a7c4ac2c47978aef45c0cda8728d'
+                    }
                     'br-issue-score': {
                         table: 'sys_script'
                         id: 'b911c006259d4bba952af07223101068'
+                    }
+                    'br-issue-validate': {
+                        table: 'sys_script'
+                        id: '0faf8a87d2cc49a1be82b69e7502436e'
                     }
                     'br-report-intake': {
                         table: 'sys_script'
@@ -85,6 +165,14 @@ declare global {
                         table: 'sys_script_include'
                         id: '08e3918f88444917b31ed3ad70ffc334'
                     }
+                    eb8ff173c374d710222ab1f1b40131f8: {
+                        table: 'sys_scope_privilege'
+                        id: 'eb8ff173c374d710222ab1f1b40131f8'
+                    }
+                    ef500eb3c374d710222ab1f1b40131e1: {
+                        table: 'sys_scope_privilege'
+                        id: 'ef500eb3c374d710222ab1f1b40131e1'
+                    }
                     'geo-helper': {
                         table: 'sys_script_include'
                         id: '233531b3c3ca43e689191affb18205d8'
@@ -113,9 +201,25 @@ declare global {
                         table: 'sys_module'
                         id: '4a00d2351c424225bf43a39aea695fcf'
                     }
+                    src_server_rules_issueRecheck_js: {
+                        table: 'sys_module'
+                        id: '4196df6b10f2453aa2ecccc1db2f3bd7'
+                    }
+                    src_server_rules_issueRejectCheck_js: {
+                        table: 'sys_module'
+                        id: 'e29c94d4d4ec4b928aa7c9ba40791152'
+                    }
+                    src_server_rules_issueRejectReports_js: {
+                        table: 'sys_module'
+                        id: '1f737b75ae1a4a4d8844ce556003cca7'
+                    }
                     src_server_rules_issueScore_js: {
                         table: 'sys_module'
                         id: 'aa3dbbb38b3c4eeb8b63d72a3b06a05d'
+                    }
+                    src_server_rules_issueValidate_js: {
+                        table: 'sys_module'
+                        id: '55856830271b494b8a26577beff4fac9'
                     }
                     src_server_rules_reportIntake_js: {
                         table: 'sys_module'
@@ -245,6 +349,14 @@ declare global {
                             }
                             element: 'rejection_reason'
                             position: '6'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '0abb5194b85344a6abdc93f9eb9961c9'
+                        key: {
+                            document_key: '9d188c39bcf943a6b79b49c69e45e6b3'
+                            variable: 'e6e3c7535320220002c6435723dc3496'
                         }
                     },
                     {
@@ -509,6 +621,14 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_variable_value'
+                        id: '186dff756c574b3f8d527cd82651cd57'
+                        key: {
+                            document_key: '076c9f9052714a4db2b9a321de6e0e7a'
+                            variable: '53fb0f535320220002c6435723dc34ec'
+                        }
+                    },
+                    {
                         table: 'sys_ui_form_section'
                         id: '1913fab420af43938e5d5afb088195dd'
                         key: {
@@ -609,6 +729,14 @@ declare global {
                         key: {
                             name: 'x_2312002_irmp_road_issue'
                             element: 'category'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '1c5084fbec894308b6b3a6e0448c6ea8'
+                        key: {
+                            document_key: '438edf4c920d4b599f3eccf4fca68026'
+                            variable: 'ff6e125353a0220002c6435723dc3442'
                         }
                     },
                     {
@@ -745,6 +873,22 @@ declare global {
                             name: 'x_2312002_irmp_road_report'
                             element: 'road_name'
                             language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '227a32c56f3a4b72bdcc0d4e4684bdc6'
+                        key: {
+                            document_key: '438edf4c920d4b599f3eccf4fca68026'
+                            variable: '6aad5a575360220002c6435723dc34b0'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '233f2d5886714aefa3da241b4ebf0689'
+                        key: {
+                            document_key: '48788c27b10448bf8a1ed6efed6259cd'
+                            variable: '989d9e235324220002c6435723dc3484'
                         }
                     },
                     {
@@ -1406,6 +1550,15 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_element_mapping'
+                        id: '481e245a82a345feb636a5f71295feee'
+                        key: {
+                            id: '48788c27b10448bf8a1ed6efed6259cd'
+                            table: 'var__m_atf_input_variable_41de4a935332120028bc29cac2dc349a'
+                            field: 'script'
+                        }
+                    },
+                    {
                         table: 'sys_choice'
                         id: '48545a3bdf3d43ee9634291da0ef48ec'
                         key: {
@@ -1454,6 +1607,14 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_variable_value'
+                        id: '48a18e23a4d74b9a9616857ff49780eb'
+                        key: {
+                            document_key: '8ebe12311f52495295e3dca8f9531833'
+                            variable: 'bc4c43935320220002c6435723dc34a2'
+                        }
+                    },
+                    {
                         table: 'sys_documentation'
                         id: '48f5d930257b4dddaf7e4650b6d8b886'
                         key: {
@@ -1496,6 +1657,14 @@ declare global {
                             value: 'crack'
                             language: 'en'
                             dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '4adea0341c094527a6ba68f9b9e6ccdc'
+                        key: {
+                            document_key: '8ebe12311f52495295e3dca8f9531833'
+                            variable: '501c8f535320220002c6435723dc34da'
                         }
                     },
                     {
@@ -2336,6 +2505,14 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_variable_value'
+                        id: '73c33773191b40a587e5a56136c92a49'
+                        key: {
+                            document_key: '9d188c39bcf943a6b79b49c69e45e6b3'
+                            variable: '90144b535320220002c6435723dc3488'
+                        }
+                    },
+                    {
                         table: 'sys_choice'
                         id: '74f10c7d289d4ba9999104b806d51bfc'
                         key: {
@@ -2362,6 +2539,14 @@ declare global {
                         id: '76494ddbedbb478f908d3ea8b0451d8a'
                         key: {
                             name: 'x_2312002_irmp.engineer'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '76999a191d0048cb82fb84def5c707df'
+                        key: {
+                            document_key: '438edf4c920d4b599f3eccf4fca68026'
+                            variable: 'cbddfa135320220002c6435723dc3415'
                         }
                     },
                     {
@@ -2837,6 +3022,14 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_variable_value'
+                        id: '8dd521c80d2b492e941c5d20374a90b1'
+                        key: {
+                            document_key: '48788c27b10448bf8a1ed6efed6259cd'
+                            variable: '42f2564b73031300440211d8faf6a777'
+                        }
+                    },
+                    {
                         table: 'sys_ui_form'
                         id: '8e6f6b087cb94060b7bf994780b818e7'
                         key: {
@@ -3272,6 +3465,15 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_element_mapping'
+                        id: 'a098193c2dc7469e9cc3e2f000b1949c'
+                        key: {
+                            id: '076c9f9052714a4db2b9a321de6e0e7a'
+                            table: 'var__m_atf_input_variable_17a72288df60220062fe6c7a4df26397'
+                            field: 'record_id'
+                        }
+                    },
+                    {
                         table: 'sys_variable_value'
                         id: 'a09a907736c74a15918c74803fad219a'
                         key: {
@@ -3370,6 +3572,15 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_element_mapping'
+                        id: 'a8bcb41ff0614d118524e36b1f9806f7'
+                        key: {
+                            id: '438edf4c920d4b599f3eccf4fca68026'
+                            table: 'var__m_atf_input_variable_1f39a288df60220062fe6c7a4df2639d'
+                            field: 'record_id'
+                        }
+                    },
+                    {
                         table: 'sys_ux_lib_asset'
                         id: 'a8f0185abfc143eda5ca9943519476de'
                         key: {
@@ -3407,6 +3618,14 @@ declare global {
                             }
                             element: 'road_issue'
                             position: '2'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: 'ac910d4b2e5142a4a9cbacaa9eaefb41'
+                        key: {
+                            document_key: '8ebe12311f52495295e3dca8f9531833'
+                            variable: '334b7bb7675003007ba405225685ef72'
                         }
                     },
                     {
@@ -3516,6 +3735,14 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_variable_value'
+                        id: 'b1ed1fdb005f4feebf67130fbace9fc2'
+                        key: {
+                            document_key: '8ebe12311f52495295e3dca8f9531833'
+                            variable: '46dbcb535320220002c6435723dc3409'
+                        }
+                    },
+                    {
                         table: 'sys_ui_element'
                         id: 'b216855c32d643f2b1a1d7e51aaf5bc6'
                         key: {
@@ -3606,6 +3833,22 @@ declare global {
                             }
                             element: 'validated_by'
                             position: '4'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: 'b5985d67e97e4ebf9ee6d05c471748c0'
+                        key: {
+                            document_key: '8ebe12311f52495295e3dca8f9531833'
+                            variable: '53fb0f535320220002c6435723dc34ec'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: 'b5bef9c672bd4acd9e910de25419884e'
+                        key: {
+                            document_key: '076c9f9052714a4db2b9a321de6e0e7a'
+                            variable: '334b7bb7675003007ba405225685ef72'
                         }
                     },
                     {
@@ -3742,6 +3985,14 @@ declare global {
                             value: 'pothole'
                             language: 'en'
                             dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: 'be15c5cf980f4053a29ed656cd46b4a2'
+                        key: {
+                            document_key: '076c9f9052714a4db2b9a321de6e0e7a'
+                            variable: 'bc4c43935320220002c6435723dc34a2'
                         }
                     },
                     {
@@ -4337,6 +4588,14 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_variable_value'
+                        id: 'da4fe813052f44fba8a81f1d9686c32c'
+                        key: {
+                            document_key: '438edf4c920d4b599f3eccf4fca68026'
+                            variable: '67400008676003007ba405225685efa4'
+                        }
+                    },
+                    {
                         table: 'sys_ui_form_section'
                         id: 'da7a9b47623543e59ea5eb804f29b2f6'
                         key: {
@@ -4367,6 +4626,15 @@ declare global {
                                     sys_domain: 'global'
                                 }
                             }
+                        }
+                    },
+                    {
+                        table: 'sys_element_mapping'
+                        id: 'da8fa52c5e50476b9ea9f52d99765135'
+                        key: {
+                            id: '8ebe12311f52495295e3dca8f9531833'
+                            table: 'var__m_atf_input_variable_17a72288df60220062fe6c7a4df26397'
+                            field: 'record_id'
                         }
                     },
                     {
@@ -4435,6 +4703,22 @@ declare global {
                                 }
                             }
                             sys_domain: 'global'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: 'e1b2b41a3be043c0921efd483a5e6745'
+                        key: {
+                            document_key: '438edf4c920d4b599f3eccf4fca68026'
+                            variable: '52ed1e5b5360220002c6435723dc3421'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: 'e1c8d5a8fcd943849fde235b1ad7ee8b'
+                        key: {
+                            document_key: '076c9f9052714a4db2b9a321de6e0e7a'
+                            variable: '46dbcb535320220002c6435723dc3409'
                         }
                     },
                     {
@@ -4518,6 +4802,14 @@ declare global {
                         key: {
                             name: 'x_2312002_irmp_road_issue'
                             element: 'inspection_due'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: 'e96f418437bf42d488b937a59cebea36'
+                        key: {
+                            document_key: '9d188c39bcf943a6b79b49c69e45e6b3'
+                            variable: 'dd54cf535320220002c6435723dc34fd'
                         }
                     },
                     {
@@ -4741,6 +5033,14 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_variable_value'
+                        id: 'f328cb9b0caf4983a00b5a448ced3523'
+                        key: {
+                            document_key: '9d188c39bcf943a6b79b49c69e45e6b3'
+                            variable: '9024a37f671003007ba405225685efe5'
+                        }
+                    },
+                    {
                         table: 'sys_choice_set'
                         id: 'f3c12a73e0784983b6adb1f99df3a79b'
                         key: {
@@ -4768,6 +5068,14 @@ declare global {
                             }
                             element: 'road_name'
                             position: '1'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: 'f9c33d892ef042c5b746ebd2c82eb587'
+                        key: {
+                            document_key: '076c9f9052714a4db2b9a321de6e0e7a'
+                            variable: '501c8f535320220002c6435723dc34da'
                         }
                     },
                     {

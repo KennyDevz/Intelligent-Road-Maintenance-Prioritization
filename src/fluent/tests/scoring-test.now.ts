@@ -23,7 +23,7 @@ Test(
     past.setValue('short_description', 'ATF past issue');
     past.setValue('category', 'pothole');
     past.setValue('severity', 'low');
-    past.setValue('road_name', 'ATF Test Road');
+    past.setValue('road_name', 'ATF Test Road')
     past.setValue('latitude', 10.2979);
     past.setValue('longitude', 123.8975);
     var pastId = past.insert();
