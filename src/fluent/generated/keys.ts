@@ -537,6 +537,11 @@ declare global {
                         table: 'sysauto_script'
                         id: '05703cee38d94e2e9f9652022262de6b'
                     }
+                    'leaflet.css': {
+                        table: 'sys_ux_theme_asset'
+                        id: '055cbcf73a9a42e09502bec7f056b02d'
+                        deleted: true
+                    }
                     'menu-irmp': {
                         table: 'sys_app_application'
                         id: '7eac743db73547ec86d6bdca903054c0'
@@ -584,6 +589,11 @@ declare global {
                     'module-work-orders': {
                         table: 'sys_app_module'
                         id: '7f7a2bee08e04d729d9213c4aa6b2b36'
+                    }
+                    'node_modules/leaflet/dist/leaflet.css': {
+                        table: 'sys_ux_theme_asset'
+                        id: '2fac6d36bfa6408f833031cdd3e8ff4f'
+                        deleted: false
                     }
                     package_json: {
                         table: 'sys_module'
@@ -1809,6 +1819,7 @@ declare global {
                     {
                         table: 'sn_glider_source_artifact_m2m'
                         id: '2b1d9b82bc1d44dcbe8377722b149b1c'
+                        deleted: true
                         key: {
                             application_file: '3ee698a9fdf74d908303b675a780a5e4'
                             source_artifact: 'e07731233103476aae49e644dd5f11b5'
@@ -2223,6 +2234,7 @@ declare global {
                     {
                         table: 'sys_ux_lib_asset'
                         id: '3ee698a9fdf74d908303b675a780a5e4'
+                        deleted: true
                         key: {
                             name: 'x_2312002_irmp/vendor-react-dom--55da69dc'
                         }
@@ -3051,6 +3063,14 @@ declare global {
                         }
                     },
                     {
+                        table: 'sn_glider_source_artifact_m2m'
+                        id: '59c4596117bc444c8082908d9414f40a'
+                        key: {
+                            application_file: 'caeeedb1c97448bfa759980ad5a689bf'
+                            source_artifact: 'e07731233103476aae49e644dd5f11b5'
+                        }
+                    },
+                    {
                         table: 'sys_number'
                         id: '5a891211baad42a081481b9e58ce54bf'
                         key: {
@@ -3122,6 +3142,14 @@ declare global {
                             value: '7'
                             language: 'en'
                             dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sn_glider_source_artifact_m2m'
+                        id: '5c43cc449baa48bfba5b507c6bebf55c'
+                        key: {
+                            application_file: 'a1c38ebd1ba547deab992ade477d8491'
+                            source_artifact: 'e07731233103476aae49e644dd5f11b5'
                         }
                     },
                     {
@@ -4111,6 +4139,14 @@ declare global {
                         }
                     },
                     {
+                        table: 'sn_glider_source_artifact_m2m'
+                        id: '84468e07f0924e518ee2e8763d13c474'
+                        key: {
+                            application_file: 'ca1c8a46ce8e4722afa1cda0142d57a6'
+                            source_artifact: 'e07731233103476aae49e644dd5f11b5'
+                        }
+                    },
+                    {
                         table: 'sys_choice'
                         id: '84668ec5d224468a8f2c8450e937a16f'
                         key: {
@@ -4838,6 +4874,13 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ux_lib_asset'
+                        id: '9c67ee99215a4b5592823df0a943e499'
+                        key: {
+                            name: 'x_2312002_irmp/vendor-react-dom--45e722e6'
+                        }
+                    },
+                    {
                         table: 'sys_ui_section'
                         id: '9c8617ca26b4402e8d1eeaa9781326c4'
                         key: {
@@ -4875,6 +4918,7 @@ declare global {
                     {
                         table: 'sn_glider_source_artifact_m2m'
                         id: '9f4a91c070134665aa3b762fc852c791'
+                        deleted: true
                         key: {
                             application_file: 'a8f0185abfc143eda5ca9943519476de'
                             source_artifact: 'e07731233103476aae49e644dd5f11b5'
@@ -4982,6 +5026,13 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ux_lib_asset'
+                        id: 'a1c38ebd1ba547deab992ade477d8491'
+                        key: {
+                            name: 'x_2312002_irmp/vendor-leaflet--18cd3030.js.map'
+                        }
+                    },
+                    {
                         table: 'sys_choice'
                         id: 'a28204a047e8410a9992fc03f8de288d'
                         key: {
@@ -5044,6 +5095,7 @@ declare global {
                     {
                         table: 'sys_ux_lib_asset'
                         id: 'a8f0185abfc143eda5ca9943519476de'
+                        deleted: true
                         key: {
                             name: 'x_2312002_irmp/vendor-react-dom--55da69dc.js.map'
                         }
@@ -5590,6 +5642,14 @@ declare global {
                         }
                     },
                     {
+                        table: 'sn_glider_source_artifact_m2m'
+                        id: 'c106d9a9d3544766a9bdad045a8dbfc0'
+                        key: {
+                            application_file: '9c67ee99215a4b5592823df0a943e499'
+                            source_artifact: 'e07731233103476aae49e644dd5f11b5'
+                        }
+                    },
+                    {
                         table: 'sys_dictionary'
                         id: 'c1a5260fd32343cea18f4b103b50de63'
                         key: {
@@ -5904,6 +5964,20 @@ declare global {
                                     name: 'x_2312002_irmp.engineer'
                                 }
                             }
+                        }
+                    },
+                    {
+                        table: 'sys_ux_lib_asset'
+                        id: 'ca1c8a46ce8e4722afa1cda0142d57a6'
+                        key: {
+                            name: 'x_2312002_irmp/vendor-react-dom--45e722e6.js.map'
+                        }
+                    },
+                    {
+                        table: 'sys_ux_lib_asset'
+                        id: 'caeeedb1c97448bfa759980ad5a689bf'
+                        key: {
+                            name: 'x_2312002_irmp/vendor-leaflet--18cd3030'
                         }
                     },
                     {
