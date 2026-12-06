@@ -305,6 +305,10 @@ declare global {
                         table: 'x_2312002_irmp_prio_criteria'
                         id: '293c87542e92489cb617b2d9c6ce87c6'
                     }
+                    'demo-data': {
+                        table: 'sys_script_include'
+                        id: '85c761a738334c368c6542e501c6c108'
+                    }
                     'duplicate-finder': {
                         table: 'sys_script_include'
                         id: '08e3918f88444917b31ed3ad70ffc334'
@@ -428,6 +432,10 @@ declare global {
                     src_server_actions_workOrderStartAction_js: {
                         table: 'sys_module'
                         id: 'cab216843c98499b8000c1e3da6cc94c'
+                    }
+                    src_server_DemoData_js: {
+                        table: 'sys_module'
+                        id: 'dbd02338c0bc4320beaafe5a54ffddbf'
                     }
                     src_server_DuplicateFinder_js: {
                         table: 'sys_module'
