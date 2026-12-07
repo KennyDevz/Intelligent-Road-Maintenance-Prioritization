@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import DataTable from '../../components/DataTable.jsx';
 import MapPicker from '../../components/MapPicker.jsx';
+import PhotoThumbs, { usePhotos } from '../../components/Photos.jsx';
 import ScoreBreakdown from '../../components/ScoreBreakdown.jsx';
 import StatusBadge from '../../components/StatusBadge.jsx';
 import { confirmDuplicate, decideWorkOrder, getIssue, listIssueReports, listWorkOrders, notDuplicate } from '../../api/irmp.js';
@@ -31,6 +32,8 @@ export default function IssueDetail({ params }) {
   const issue = useLoad(() => getIssue(id), [id]);
   const reports = useLoad(() => listIssueReports(id), [id]);
   const workOrders = useLoad(() => listWorkOrders(`road_issue=${id}`), [id]);
+  // The reporters' photos and the crews' after-repair photos, in one call
+  const photos = usePhotos([...(reports.data || []), ...(workOrders.data || [])].map((r) => value(r, 'sys_id')));
   const [dialog, setDialog] = useState(null);
   const [message, setMessage] = useState(null);
   const [rowBusy, setRowBusy] = useState('');
@@ -147,6 +150,7 @@ export default function IssueDetail({ params }) {
           { key: 'number', label: 'Number' },
           { key: 'description', label: 'Description' },
           { key: 'severity', label: 'Severity' },
+          { key: 'photo', label: 'Photo' },
           { key: 'duplicate', label: 'Duplicate status' },
           { key: 'similarity', label: 'Similarity' },
           { key: 'state', label: 'State' },
@@ -157,6 +161,7 @@ export default function IssueDetail({ params }) {
           number: display(r, 'number'),
           description: display(r, 'description'),
           severity: display(r, 'severity'),
+          photo: <PhotoThumbs photos={photos.byRecord(value(r, 'sys_id'))} empty={<span className="muted">—</span>} />,
           duplicate: display(r, 'duplicate_status'),
           similarity: display(r, 'similarity_score'),
           state: <StatusBadge kind="report" value={value(r, 'state')} label={display(r, 'state')} />,
@@ -186,6 +191,7 @@ export default function IssueDetail({ params }) {
           { key: 'crew', label: 'Crew' },
           { key: 'planned', label: 'Planned' },
           { key: 'approval', label: 'Approval' },
+          { key: 'photo', label: 'Photo' },
           { key: 'state', label: 'State' },
           { key: 'actions', label: '' },
         ]}
@@ -196,6 +202,7 @@ export default function IssueDetail({ params }) {
           crew: display(w, 'assignment_group'),
           planned: display(w, 'planned_date'),
           approval: display(w, 'approval'),
+          photo: <PhotoThumbs photos={photos.byRecord(value(w, 'sys_id'))} empty={<span className="muted">—</span>} />,
           state: <StatusBadge kind="workOrder" value={value(w, 'state')} label={display(w, 'state')} />,
           actions: value(w, 'state') === WO_STATE.DRAFT && value(w, 'approval') === 'requested' && (
             <span className="row-actions">

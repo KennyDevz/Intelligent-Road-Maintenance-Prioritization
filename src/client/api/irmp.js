@@ -21,6 +21,21 @@ export const getReport = (id) => table.get(TABLES.report, id, { fields: REPORT_F
 // fields and the Attachment API would refuse the photo. data.photo: { name, type, data (base64) }.
 export const createReport = (data) => request('POST', `${API_BASE}/reports`, data);
 
+// ---- Photos (attachments on reports and work orders) ----
+
+// The image attachments of one or more records, oldest first. Read access follows the
+// record: a reporter sees their own report's photo, an engineer every photo, the crew
+// the photos on their group's work orders.
+export function listPhotos(recordIds) {
+  const ids = (recordIds || []).filter(Boolean);
+  if (!ids.length) return Promise.resolve([]);
+  const query = `table_sys_idIN${ids.join(',')}^content_typeSTARTSWITHimage/^ORDERBYsys_created_on`;
+  return request('GET', `/api/now/attachment?sysparm_query=${encodeURIComponent(query)}&sysparm_limit=200`);
+}
+
+// The image itself, loaded with the signed-in session (an <img> cannot send the REST token)
+export const photoUrl = (attachmentId) => `/sys_attachment.do?sys_id=${attachmentId}`;
+
 // ---- Road issues (engineer) ----
 
 const ISSUE_LIST_FIELDS = [

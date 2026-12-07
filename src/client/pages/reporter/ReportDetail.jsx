@@ -1,5 +1,6 @@
 import React from 'react';
 import MapPicker from '../../components/MapPicker.jsx';
+import PhotoThumbs, { usePhotos } from '../../components/Photos.jsx';
 import StatusBadge from '../../components/StatusBadge.jsx';
 import { getReport } from '../../api/irmp.js';
 import { display, value } from '../../api/snClient.js';
@@ -24,6 +25,7 @@ function explain(report) {
 // R3: the status of one report
 export default function ReportDetail({ params }) {
   const { data: report, loading, error } = useLoad(() => getReport(params.id), [params.id]);
+  const photos = usePhotos([params.id]);
 
   if (loading) return <p className="muted">Loading…</p>;
   if (error) return <p className="alert alert-error">{error.message}</p>;
@@ -56,6 +58,12 @@ export default function ReportDetail({ params }) {
         </dl>
         <MapPicker value={{ lat: value(report, 'latitude'), lng: value(report, 'longitude') }} readOnly height={260} />
       </div>
+      {photos.photos.length > 0 && (
+        <>
+          <h2>Your photo</h2>
+          <PhotoThumbs photos={photos.photos} size="large" />
+        </>
+      )}
     </>
   );
 }

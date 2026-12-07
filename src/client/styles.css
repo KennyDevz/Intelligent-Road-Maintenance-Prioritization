@@ -459,3 +459,36 @@ button:disabled {
   background: #1e3a5f;
   border-radius: 0 4px 4px 0;
 }
+
+/* Photos (report photo, after-repair photo) */
+.photos {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.photos a {
+  display: block;
+  line-height: 0;
+}
+
+.photos img {
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+  background: #f3f6fb;
+}
+
+.photos-small img {
+  width: 56px;
+  height: 56px;
+}
+
+.photos-large img {
+  width: 220px;
+  height: 165px;
+}
+
+.photos a:hover img {
+  border-color: #1e3a5f;
+}

@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import MapPicker from '../../components/MapPicker.jsx';
+import PhotoThumbs, { usePhotos } from '../../components/Photos.jsx';
 import StatusBadge from '../../components/StatusBadge.jsx';
 import { attachWorkOrderPhoto, completeWork, getIssue, getWorkOrder, startWork } from '../../api/irmp.js';
 import { display, value } from '../../api/snClient.js';
@@ -81,6 +82,7 @@ export default function WorkOrderDetail({ params }) {
   const wo = useLoad(() => getWorkOrder(params.id), [params.id]);
   const issueId = value(wo.data, 'road_issue');
   const issue = useLoad(() => (issueId ? getIssue(issueId) : Promise.resolve(null)), [issueId]);
+  const photos = usePhotos([params.id]);
   const [message, setMessage] = useState(null);
   const [starting, setStarting] = useState(false);
 
@@ -105,6 +107,7 @@ export default function WorkOrderDetail({ params }) {
   function completed(text) {
     setMessage({ kind: 'success', text });
     wo.reload();
+    photos.reload();
   }
 
   return (
@@ -153,6 +156,13 @@ export default function WorkOrderDetail({ params }) {
         </dl>
         <MapPicker value={{ lat: value(w, 'latitude'), lng: value(w, 'longitude') }} readOnly height={260} />
       </div>
+
+      {photos.photos.length > 0 && (
+        <>
+          <h2>{value(w, 'type') === 'repair' ? 'After-repair photo' : 'Inspection photo'}</h2>
+          <PhotoThumbs photos={photos.photos} size="large" />
+        </>
+      )}
 
       {state === WO_STATE.IN_PROGRESS && <CompleteForm wo={w} onDone={completed} />}
     </>
