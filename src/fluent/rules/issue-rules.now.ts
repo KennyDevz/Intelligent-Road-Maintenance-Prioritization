@@ -14,7 +14,7 @@ BusinessRule({
     active: true,
     condition: 'current.state.changesTo(11) || current.validated_priority.changes()',
     script: Now.include('../../server/rules/issueValidate.js'),
-    description: 'Needs an override reason when validated differs from recommended; on validate sets validated by and inspection due (+1, +7 or +30 days).',
+    description: 'Needs an override reason when validated differs from recommended; on validate sets validated by and inspection due (+1, +7 or +30 days); a re-check that changes the priority resets inspection due.',
 })
 
 // Reject (state -> 7): a reason and a note to reporters are required
@@ -56,5 +56,5 @@ BusinessRule({
     active: true,
     condition: '!current.validated_by.nil() && current.recommended_priority.changes()',
     script: Now.include('../../server/rules/issueRecheck.js'),
-    description: 'Adds a work note and a message when the recommended priority changes on a validated issue.',
+    description: 'Adds a work note and a message, and clears the old override reason, when the recommended priority changes on a validated issue.',
 })

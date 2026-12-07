@@ -36,7 +36,8 @@ function Footer({ busy, error, label, onClose, danger }) {
 }
 
 // E4: validate. Keeping the recommended priority needs no reason; changing it does.
-export function ValidateDialog({ issue, onClose, onDone }) {
+// recheck: the same dialog on a Validated or In progress issue, after its score moved.
+export function ValidateDialog({ issue, onClose, onDone, recheck = false }) {
   const recommended = value(issue, 'recommended_priority');
   const [priority, setPriority] = useState(recommended);
   const [reason, setReason] = useState('');
@@ -48,14 +49,15 @@ export function ValidateDialog({ issue, onClose, onDone }) {
     if (override && !reason.trim()) return setError('Give a reason for changing the recommended priority.');
     run(
       () => validateIssue(value(issue, 'sys_id'), { validated_priority: priority, override_reason: override ? reason.trim() : '' }),
-      `${display(issue, 'number')} validated.`
+      `${display(issue, 'number')} ${recheck ? 're-checked' : 'validated'}.`
     );
   }
 
   return (
-    <Modal title={`Validate ${display(issue, 'number')}`} onClose={onClose} busy={busy}>
+    <Modal title={`${recheck ? 'Re-check' : 'Validate'} ${display(issue, 'number')}`} onClose={onClose} busy={busy}>
       <form className="form" onSubmit={submit}>
         <p>Recommended priority: <strong>{display(issue, 'recommended_priority')}</strong> (score {display(issue, 'priority_score')})</p>
+        {recheck && <p>Validated before as: <strong>{display(issue, 'validated_priority') || '—'}</strong></p>}
         <label>
           Validated priority
           <select value={priority} onChange={(e) => setPriority(e.target.value)}>
@@ -68,7 +70,7 @@ export function ValidateDialog({ issue, onClose, onDone }) {
             <textarea rows={3} value={reason} onChange={(e) => setReason(e.target.value)} />
           </label>
         )}
-        <Footer busy={busy} error={error} label="Validate" onClose={onClose} />
+        <Footer busy={busy} error={error} label={recheck ? 'Save priority' : 'Validate'} onClose={onClose} />
       </form>
     </Modal>
   );

@@ -20,12 +20,13 @@ function byGroup(result) {
   return counts;
 }
 
-// Days from an issue being opened to its repair being completed, averaged
+// Days from an issue being opened to its repair being completed, averaged.
+// completed_on is a date with no time, so both are compared as whole days (same day = 0).
 function averageDaysToRepair(repairs) {
   const days = repairs
     .map((w) => {
-      const opened = Date.parse(value(w, 'road_issue.opened_at').replace(' ', 'T'));
-      const done = Date.parse(value(w, 'completed_on'));
+      const opened = Date.parse(value(w, 'road_issue.opened_at').slice(0, 10));
+      const done = Date.parse(value(w, 'completed_on').slice(0, 10));
       return (done - opened) / 86400000;
     })
     .filter((d) => Number.isFinite(d) && d >= 0);

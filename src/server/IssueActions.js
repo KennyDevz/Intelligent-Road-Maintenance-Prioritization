@@ -110,12 +110,19 @@ IssueActions.prototype = {
         return this._ok(rows);
     },
 
-    /** Validate an issue. data: { validated_priority?, override_reason? }. Blank priority = accept the recommendation. */
+    /**
+     * Validate an issue. data: { validated_priority?, override_reason? }. Blank priority = accept the recommendation.
+     * On a Validated or In progress issue this is the re-check: the engineer confirms or changes the validated
+     * priority after the score moved (the issue keeps its state).
+     */
     validate: function(issueId, data) {
         var issue = this._getForEngineer(this.ISSUE_TABLE, issueId);
         if (issue.error) return issue.error;
         var gr = issue.record;
-        if (gr.getValue('state') != '10')
+        var state = gr.getValue('state');
+        if (state == '11' || state == '2')
+            return this._recheck(gr, data);
+        if (state != '10')
             return this._fail(409, 'Only an issue in Awaiting validation can be validated.');
 
         if (data.validated_priority) gr.setValue('validated_priority', data.validated_priority);
@@ -256,6 +263,24 @@ IssueActions.prototype = {
    
 
     // ---- helpers ----
+
+    /** Re-check a Validated or In progress issue. Blank priority = take the new recommendation. */
+    _recheck: function(gr, data) {
+        var recommended = gr.getValue('recommended_priority');
+        var priority = String(data.validated_priority || recommended || '');
+        var reason = priority == recommended ? '' : String(data.override_reason || '').trim();
+        if (!priority)
+            return this._fail(400, 'Choose a validated priority.');
+        if (priority != recommended && !reason)
+            return this._fail(400, 'Enter an override reason: the validated priority differs from the recommended priority.');
+
+        gr.setValue('validated_priority', priority);   // a change also resets the inspection due date (issueValidate rule)
+        gr.setValue('override_reason', reason);
+        gr.setValue('validated_by', gs.getUserID());
+        gr.work_notes = 'Re-checked: validated priority ' + gr.getDisplayValue('validated_priority') +
+            (reason ? ' (reason: ' + reason + ')' : ', the recommended priority') + '.';
+        return this._save(gr);
+    },
 
     /** sys_ids of the active groups the signed-in user belongs to (the crew screen lists their work orders). */
     _myGroups: function() {

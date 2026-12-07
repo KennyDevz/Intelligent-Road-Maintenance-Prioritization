@@ -16,8 +16,8 @@ DemoData.prototype = {
             return 'Stopped: group Road Crew A not found (Lab 5).';
 
         // 1. Two past repairs on Osmena Boulevard (closed issues, completed repair work orders)
-        this._pastRepair('Pothole patched near the school gate', 10.30795, 123.89315, 8, 4500);
-        this._pastRepair('Asphalt patch after the rainy season', 10.30690, 123.89255, 3, 6200);
+        this._pastRepair('Pothole patched near the school gate', 10.30795, 123.89315, 8, 4500, 9);
+        this._pastRepair('Asphalt patch after the rainy season', 10.30690, 123.89255, 3, 6200, 5);
 
         // 2. Open issue 1: same road, within 200 m of both repairs, 3 reports (1 suggested duplicate)
         var i1 = this._issue('pothole', 'Deep pothole in front of the school gate', 'high',
@@ -65,21 +65,27 @@ DemoData.prototype = {
         return count;
     },
 
-    // A closed issue with one closed report and a completed repair, done some months ago
-    _pastRepair: function(text, lat, lon, monthsAgo, cost) {
+    // A closed issue with one closed report and a completed repair, done some months ago.
+    // The issue and report are dated daysToRepair before the repair, so the dashboard's
+    // average days to repair has real figures to work with.
+    _pastRepair: function(text, lat, lon, monthsAgo, cost, daysToRepair) {
         var done = new GlideDateTime();
         done.addMonthsUTC(-monthsAgo);
+        var opened = new GlideDateTime(done);
+        opened.addDaysUTC(-daysToRepair);
 
         var issue = this._new(this.ISSUE, {
             short_description: 'Pothole on Osmena Boulevard', description: text,
             category: 'pothole', severity: 'medium', road_name: 'Osmena Boulevard', road_type: 'main_road',
             latitude: lat, longitude: lon, report_count: 1, state: 3, active: false,
+            opened_at: opened.getValue(), closed_at: done.getValue(),
         }, true);
         this._new(this.REPORT, {
             short_description: text, description: text, category: 'pothole', severity: 'medium',
             road_name: 'Osmena Boulevard', road_type: 'main_road', latitude: lat, longitude: lon,
             reported_by: this.reporter, notify_me: false, road_issue: issue,
             duplicate_status: 'linked', state: 3, active: false,
+            opened_at: opened.getValue(), closed_at: done.getValue(),
         }, true);
         this._new(this.WO, {
             short_description: 'Repair: ' + text, road_issue: issue, type: 'repair',

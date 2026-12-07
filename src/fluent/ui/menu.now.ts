@@ -44,7 +44,7 @@ Record({
         application: menu,
         link_type: 'FILTER',
         name: 'x_2312002_irmp_road_issue',
-        filter: 'state=11^recommended_priorityNSAMEASvalidated_priority',
+        filter: 'stateIN11,2^recommended_priorityNSAMEASvalidated_priority^override_reasonISEMPTY',
         hint: 'Validated issues whose recommended priority no longer matches',
         roles: [ENGINEER],
         active: true,

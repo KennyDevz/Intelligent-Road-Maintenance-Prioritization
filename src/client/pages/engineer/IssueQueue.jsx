@@ -9,7 +9,7 @@ import { navigate } from '../../router.js';
 // The same views as the IRMP menu modules, plus the open and finished lists
 const VIEWS = [
   { key: 'awaiting', label: 'Awaiting validation', query: 'state=10' },
-  { key: 'recheck', label: 'Needs re-check', query: 'state=11^recommended_priorityNSAMEASvalidated_priority' },
+  { key: 'recheck', label: 'Needs re-check', query: 'stateIN11,2^recommended_priorityNSAMEASvalidated_priority^override_reasonISEMPTY' },
   { key: 'open', label: 'All open', query: 'stateIN10,11,2' },
   { key: 'overdue', label: 'Overdue', query: 'overdue=true^stateIN11,2' },
   { key: 'done', label: 'Closed or rejected', query: 'stateIN3,7' },

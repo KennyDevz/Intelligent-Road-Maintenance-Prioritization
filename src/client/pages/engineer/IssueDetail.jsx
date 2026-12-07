@@ -9,7 +9,12 @@ import { ISSUE_STATE, WO_STATE } from '../../constants/irmp.js';
 import useLoad from '../../hooks/useLoad.js';
 import { RejectDialog, ValidateDialog, WorkOrderDialog } from './IssueDialogs.jsx';
 
-const DIALOGS = { validate: ValidateDialog, reject: RejectDialog, workOrder: WorkOrderDialog };
+const DIALOGS = {
+  validate: ValidateDialog,
+  recheck: (props) => <ValidateDialog {...props} recheck />,
+  reject: RejectDialog,
+  workOrder: WorkOrderDialog,
+};
 
 function Field({ record, label, name, children }) {
   return (
@@ -59,6 +64,9 @@ export default function IssueDetail({ params }) {
   const canValidate = state === ISSUE_STATE.AWAITING;
   const canReject = state === ISSUE_STATE.AWAITING || state === ISSUE_STATE.VALIDATED;
   const canOrder = state === ISSUE_STATE.VALIDATED || state === ISSUE_STATE.IN_PROGRESS;
+  const canRecheck = canOrder;
+  // The score moved after validation and nobody has confirmed the priority since (same rule as the Needs re-check view)
+  const needsRecheck = canRecheck && value(i, 'validated_priority') !== value(i, 'recommended_priority') && !value(i, 'override_reason');
 
   return (
     <>
@@ -69,10 +77,21 @@ export default function IssueDetail({ params }) {
         {value(i, 'overdue') === 'true' && <> <span className="badge badge-red">Overdue</span></>}
       </h1>
 
+      {needsRecheck && (
+        <p className="alert alert-info">
+          The recommended priority is now <strong>{display(i, 'recommended_priority')}</strong>, but this issue was validated
+          as <strong>{display(i, 'validated_priority')}</strong>. Re-check the priority.
+        </p>
+      )}
       {(canValidate || canReject || canOrder) && (
         <p className="actions">
           {canValidate && <button type="button" onClick={() => setDialog('validate')}>Validate</button>}
           {canOrder && <button type="button" onClick={() => setDialog('workOrder')}>Create work order</button>}
+          {canRecheck && (
+            <button type="button" className={needsRecheck ? undefined : 'secondary'} onClick={() => setDialog('recheck')}>
+              Re-check priority
+            </button>
+          )}
           {canReject && <button type="button" className="secondary" onClick={() => setDialog('reject')}>Reject</button>}
         </p>
       )}

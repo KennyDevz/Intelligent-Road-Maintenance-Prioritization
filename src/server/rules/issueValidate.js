@@ -21,8 +21,18 @@
         return;
     }
 
-    if (!validating)
+    // Re-check: the validated priority changed on a Validated issue whose site inspection
+    // has not started yet. The inspection is due again, counted from now, by the new priority.
+    if (!validating) {
+        if (current.getValue('state') == '11' && validated && previous &&
+            previous.getValue('validated_priority') != validated) {
+            var newDue = new GlideDateTime();
+            newDue.addDaysUTC(DAYS[validated]);
+            current.setValue('inspection_due', newDue.getValue());
+            current.setValue('overdue', false);
+        }
         return;
+    }
 
     if (!validated) {
         gs.addErrorMessage('Set a validated priority before validating: this issue has no recommended priority yet.');
