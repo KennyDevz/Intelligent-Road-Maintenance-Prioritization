@@ -45,9 +45,21 @@ declare global {
                         table: 'sys_scope_privilege'
                         id: '6b8f3573c374d710222ab1f1b4013102'
                     }
+                    '6d2a5901c3c11350222ab1f1b40131c7': {
+                        table: 'sys_scope_privilege'
+                        id: '6d2a5901c3c11350222ab1f1b40131c7'
+                    }
+                    '6d2a5d01c3c11350222ab1f1b4013131': {
+                        table: 'sys_scope_privilege'
+                        id: '6d2a5d01c3c11350222ab1f1b4013131'
+                    }
                     '6f8ff173c374d710222ab1f1b40131ee': {
                         table: 'sys_scope_privilege'
                         id: '6f8ff173c374d710222ab1f1b40131ee'
+                    }
+                    '71325101c3811350222ab1f1b4013126': {
+                        table: 'sys_scope_privilege'
+                        id: '71325101c3811350222ab1f1b4013126'
                     }
                     '7b85217fc3fc9710222ab1f1b40131f3': {
                         table: 'sys_scope_privilege'
@@ -64,6 +76,10 @@ declare global {
                     '9b0fccb4c34d5f10222ab1f1b401310b': {
                         table: 'sys_scope_privilege'
                         id: '9b0fccb4c34d5f10222ab1f1b401310b'
+                    }
+                    a52a5d01c3c11350222ab1f1b4013127: {
+                        table: 'sys_scope_privilege'
+                        id: 'a52a5d01c3c11350222ab1f1b4013127'
                     }
                     ab8ff173c374d710222ab1f1b40131fd: {
                         table: 'sys_scope_privilege'
@@ -517,6 +533,10 @@ declare global {
                         table: 'sys_script_include'
                         id: '08e3918f88444917b31ed3ad70ffc334'
                     }
+                    e92a5d01c3c11350222ab1f1b401312c: {
+                        table: 'sys_scope_privilege'
+                        id: 'e92a5d01c3c11350222ab1f1b401312c'
+                    }
                     eb8ff173c374d710222ab1f1b40131f8: {
                         table: 'sys_scope_privilege'
                         id: 'eb8ff173c374d710222ab1f1b40131f8'
@@ -544,6 +564,10 @@ declare global {
                     'email-wo-approved': {
                         table: 'sysevent_email_action'
                         id: '59240c4fe53e4f33960d976f3dcf653d'
+                    }
+                    fd325501c3811350222ab1f1b401311b: {
+                        table: 'sys_scope_privilege'
+                        id: 'fd325501c3811350222ab1f1b401311b'
                     }
                     'geo-helper': {
                         table: 'sys_script_include'
