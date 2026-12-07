@@ -15,7 +15,10 @@ EmailNotification({
         onRecordUpdate: true,
         condition: 'stateCHANGESTO2^notify_me=true',
     },
-    recipientDetails: { recipientFields: ['reported_by'] },
+    recipientDetails: {
+        recipientFields: ['reported_by'],
+        sendToCreator: true,
+    },
     emailContent: {
         subject: 'Your road report ${number} is now part of issue ${road_issue.number}',
         messageHtml: `
