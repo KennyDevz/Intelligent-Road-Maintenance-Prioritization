@@ -7,6 +7,11 @@ IssueActions.prototype = {
         this.ENGINEER = 'x_2312002_irmp.engineer';
         this.CREW = 'x_2312002_irmp.crew';
         this.ADMIN = 'x_2312002_irmp.admin';
+        // Choice values of the Road Report table (src/fluent/tables/road-report.now.ts)
+        this.CATEGORIES = ['pothole', 'crack', 'flooding', 'damaged_sign', 'road_marking', 'other'];
+        this.SEVERITIES = ['low', 'medium', 'high', 'critical'];
+        this.PHOTO_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
+        this.PHOTO_MAX_BASE64 = 7000000;   // about 5 MB of image
     },
 
     /** Who is signed in, and which IRMP roles they have (for the React app's menus). */
@@ -20,7 +25,89 @@ IssueActions.prototype = {
             user_name: gs.getUserName(),
             name: gs.getUserDisplayName(),
             roles: roles,
+            groups: this._myGroups(),
         });
+    },
+
+    /**
+     * Submit a road report (any signed-in user).
+     * data: { category, severity, description, latitude, longitude, road_name?, notify_me?, photo? }
+     * photo: { name, type, data } where data is the file in base64.
+     * Saved with GlideRecord: reporters have no IRMP role, so the Table API would drop these fields.
+     * Only the fields below are copied, so a reporter cannot set anything else.
+     */
+    createReport: function(data) {
+        var category = String(data.category || '');
+        var severity = String(data.severity || '');
+        var description = String(data.description || '').trim();
+        var lat = parseFloat(data.latitude);
+        var lng = parseFloat(data.longitude);
+
+        if (this.CATEGORIES.indexOf(category) < 0)
+            return this._fail(400, 'Choose what kind of problem it is.');
+        if (this.SEVERITIES.indexOf(severity) < 0)
+            return this._fail(400, 'Choose how bad it is.');
+        if (!description)
+            return this._fail(400, 'Describe the problem.');
+        if (isNaN(lat) || isNaN(lng) || Math.abs(lat) > 90 || Math.abs(lng) > 180)
+            return this._fail(400, 'Put a pin on the map, or type a valid latitude and longitude.');
+
+        var gr = new GlideRecord(this.REPORT_TABLE);
+        gr.initialize();
+        gr.setValue('reported_by', gs.getUserID());
+        gr.setValue('category', category);
+        gr.setValue('severity', severity);
+        gr.setValue('short_description', description.length > 80 ? description.substring(0, 77) + '...' : description);
+        gr.setValue('description', description);
+        gr.setValue('latitude', lat);
+        gr.setValue('longitude', lng);
+        if (data.road_name) gr.setValue('road_name', String(data.road_name).trim().substring(0, 200));
+        gr.setValue('notify_me', data.notify_me === false ? false : true);
+        var id = gr.insert();
+        if (!id)
+            return this._fail(400, this._ruleMessage('The report was not saved.'));
+
+        var out = { sys_id: id, number: gr.getValue('number') };
+        if (data.photo && data.photo.data) {
+            var photoError = this._attachPhoto(gr, data.photo);
+            if (photoError) out.photo_error = photoError;
+        }
+        return this._ok(out, 201);
+    },
+
+    /**
+     * Count road issues for the dashboard (engineers). Answers in the Stats API's shape:
+     * { stats: { count } }, or with groupBy [{ groupby_fields: [{ field, value, display_value }], stats: { count } }].
+     * GlideAggregate runs on the server, so it does not need the report_view ACL the Stats API asks for.
+     */
+    issueStats: function(query, groupBy) {
+        if (!gs.hasRole(this.ENGINEER))
+            return this._fail(403, 'Only engineers can do this.');
+        var agg = new GlideAggregate(this.ISSUE_TABLE);
+        if (query) agg.addEncodedQuery(query);
+        agg.addAggregate('COUNT');
+        if (!groupBy) {
+            agg.setGroup(false);
+            agg.query();
+            var count = agg.next() ? agg.getAggregate('COUNT') : '0';
+            return this._ok({ stats: { count: String(count) } });
+        }
+        if (!agg.isValidField(groupBy))
+            return this._fail(400, 'Unknown field: ' + groupBy);
+        agg.groupBy(groupBy);
+        agg.query();
+        var rows = [];
+        while (agg.next()) {
+            rows.push({
+                groupby_fields: [{
+                    field: groupBy,
+                    value: agg.getValue(groupBy),
+                    display_value: agg.getDisplayValue(groupBy),
+                }],
+                stats: { count: String(agg.getAggregate('COUNT')) },
+            });
+        }
+        return this._ok(rows);
     },
 
     /** Validate an issue. data: { validated_priority?, override_reason? }. Blank priority = accept the recommendation. */
@@ -169,6 +256,35 @@ IssueActions.prototype = {
    
 
     // ---- helpers ----
+
+    /** sys_ids of the active groups the signed-in user belongs to (the crew screen lists their work orders). */
+    _myGroups: function() {
+        var ids = [];
+        var m = new GlideRecord('sys_user_grmember');
+        m.addQuery('user', gs.getUserID());
+        m.addQuery('group.active', true);
+        m.query();
+        while (m.next())
+            ids.push(m.getValue('group'));
+        return ids;
+    },
+
+    /** Attach a base64 photo to a record. Returns '' when saved, else the reason it was not. */
+    _attachPhoto: function(gr, photo) {
+        var type = String(photo.type || '').toLowerCase();
+        var data = String(photo.data || '');
+        if (this.PHOTO_TYPES.indexOf(type) < 0)
+            return 'Only JPEG, PNG, WebP or GIF photos can be attached.';
+        if (data.length > this.PHOTO_MAX_BASE64)
+            return 'The photo is too large (over 5 MB).';
+        var name = String(photo.name || 'photo').replace(/[^\w.\- ]/g, '_').substring(0, 100);
+        try {
+            var attachmentId = new GlideSysAttachment().writeBase64(gr, name, type, data);
+            return attachmentId ? '' : 'The photo could not be saved.';
+        } catch (e) {
+            return 'The photo could not be saved.';
+        }
+    },
 
     _getForEngineer: function(table, id) {
         if (!gs.hasRole(this.ENGINEER))

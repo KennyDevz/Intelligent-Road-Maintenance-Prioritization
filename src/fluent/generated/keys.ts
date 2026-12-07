@@ -165,6 +165,14 @@ declare global {
                         table: 'sys_ws_operation'
                         id: 'a186ee5549c14506abfc99b6cb1138e1'
                     }
+                    'api-irmp-create-report': {
+                        table: 'sys_ws_operation'
+                        id: '4d402744d13e4890bb69aaa387044aba'
+                    }
+                    'api-irmp-issue-stats': {
+                        table: 'sys_ws_operation'
+                        id: '87e00bb9a15b4955bc8e7c6490544c9d'
+                    }
                     'api-irmp-me': {
                         table: 'sys_ws_operation'
                         id: '774fff8bc04245fa956d3061138894cf'

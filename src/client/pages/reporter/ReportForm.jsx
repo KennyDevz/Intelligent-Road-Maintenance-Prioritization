@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import MapPicker from '../../components/MapPicker.jsx';
-import { attachPhoto, createReport } from '../../api/irmp.js';
-import { value } from '../../api/snClient.js';
+import { createReport } from '../../api/irmp.js';
+import { photoPayload } from '../../api/photo.js';
 import { CATEGORIES, SEVERITIES } from '../../constants/irmp.js';
 
 const EMPTY = { category: '', severity: '', description: '', road_name: '', notify_me: true, location: { lat: '', lng: '' } };
@@ -39,27 +39,27 @@ export default function ReportForm() {
     setSaving(true);
     setError('');
     try {
-      const description = form.description.trim();
-      const record = await createReport({
+      // The report and its photo go in one call; the server saves the photo after the report
+      let photoData = null;
+      let photoError = '';
+      if (photo) {
+        try {
+          photoData = await photoPayload(photo);
+        } catch {
+          photoError = 'The photo could not be read.';
+        }
+      }
+      const result = await createReport({
         category: form.category,
         severity: form.severity,
-        short_description: description.length > 80 ? `${description.slice(0, 77)}...` : description,
-        description,
+        description: form.description.trim(),
         road_name: form.road_name.trim(),
         notify_me: form.notify_me,
         latitude: form.location.lat,
         longitude: form.location.lng,
+        photo: photoData,
       });
-      const id = value(record, 'sys_id');
-      let photoError = '';
-      if (photo) {
-        try {
-          await attachPhoto(id, photo);
-        } catch (err) {
-          photoError = err.message;
-        }
-      }
-      setDone({ id, number: value(record, 'number'), photoError });
+      setDone({ id: result.sys_id, number: result.number, photoError: result.photo_error || photoError });
       setForm(EMPTY);
       setPhoto(null);
     } catch (err) {

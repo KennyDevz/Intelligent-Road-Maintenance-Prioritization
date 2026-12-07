@@ -1,7 +1,7 @@
 // Named calls the screens use. Reads go through the Table API (ACLs decide what comes back);
 // every state change goes through an IRMP route so IssueActions and the business rules decide.
 import { API_BASE, TABLES } from '../constants/irmp.js';
-import { request, stats, table, upload } from './snClient.js';
+import { request, table, upload } from './snClient.js';
 
 export const getMe = () => request('GET', `${API_BASE}/me`);
 
@@ -17,9 +17,9 @@ export const listMyReports = (userId) =>
 
 export const getReport = (id) => table.get(TABLES.report, id, { fields: REPORT_FIELDS });
 
-export const createReport = (data) => table.create(TABLES.report, data);
-
-export const attachPhoto = (reportId, file) => upload(TABLES.report, reportId, file);
+// Saved through the IRMP route: reporters have no IRMP role, so the Table API would drop the
+// fields and the Attachment API would refuse the photo. data.photo: { name, type, data (base64) }.
+export const createReport = (data) => request('POST', `${API_BASE}/reports`, data);
 
 // ---- Road issues (engineer) ----
 
@@ -70,7 +70,9 @@ export const listCrewGroups = () =>
 
 // ---- Crew ----
 
-export const listMyWorkOrders = (query) => listWorkOrders(`assignment_group=javascript:getMyGroups()^${query}`);
+// groups: the user's group sys_ids from /me. (javascript:getMyGroups() returns nothing through the Table API.)
+export const listMyWorkOrders = (groups, query) =>
+  groups?.length ? listWorkOrders(`assignment_groupIN${groups.join(',')}^${query}`) : Promise.resolve([]);
 export const getWorkOrder = (id) => table.get(TABLES.workOrder, id, { fields: WO_FIELDS });
 export const startWork = (id) => request('POST', `${API_BASE}/work_orders/${id}/start`, {});
 export const completeWork = (id, body) => request('POST', `${API_BASE}/work_orders/${id}/complete`, body);
@@ -85,7 +87,13 @@ export const updateCriterion = (id, data) => table.update(TABLES.criteria, id, d
 
 export const OPEN_ISSUES = 'stateIN10,11,2';
 
-export const countIssues = (query, groupBy) => stats(TABLES.issue, { query, groupBy });
+// Counted by the IRMP route (GlideAggregate); the Stats API needs a report_view ACL IRMP users don't have
+export const countIssues = (query, groupBy) => {
+  const qs = new URLSearchParams();
+  if (query) qs.set('query', query);
+  if (groupBy) qs.set('group_by', groupBy);
+  return request('GET', `${API_BASE}/stats/issues?${qs}`);
+};
 
 // Completed repairs with when their issue was opened, for average days to repair
 export const listCompletedRepairs = () =>

@@ -25,6 +25,31 @@ RestApi({
 })(request, response);`,
         },
         {
+            $id: Now.ID['api-irmp-create-report'],
+            name: 'create report',
+            method: 'POST',
+            path: '/reports',
+            shortDescription: 'Submit a road report: { category, severity, description, latitude, longitude, road_name?, notify_me?, photo? }',
+            requestExample: '{ "category": "pothole", "severity": "high", "description": "Deep pothole in the right lane", "latitude": 10.3157, "longitude": 123.8854, "photo": { "name": "pothole.jpg", "type": "image/jpeg", "data": "<base64>" } }',
+            script: `(function process(request, response) {
+    var actions = new IssueActions();
+    actions.send(response, actions.createReport(actions.readBody(request)));
+})(request, response);`,
+        },
+        {
+            $id: Now.ID['api-irmp-issue-stats'],
+            name: 'issue stats',
+            method: 'GET',
+            path: '/stats/issues',
+            shortDescription: 'Count road issues for the dashboard: ?query=<encoded query>&group_by=<field>',
+            script: `(function process(request, response) {
+    var actions = new IssueActions();
+    var params = request.queryParams;
+    var first = function(name) { return params[name] && params[name].length ? String(params[name][0]) : ''; };
+    actions.send(response, actions.issueStats(first('query'), first('group_by')));
+})(request, response);`,
+        },
+        {
             $id: Now.ID['api-irmp-validate'],
             name: 'validate issue',
             method: 'POST',
