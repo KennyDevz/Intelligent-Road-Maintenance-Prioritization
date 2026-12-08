@@ -49,30 +49,38 @@ function CompleteForm({ wo, onDone }) {
   }
 
   return (
-    <form className="form panel" onSubmit={submit}>
-      <h2>Complete this work order</h2>
-      <label>
-        {isRepair ? 'Work done' : 'Findings'}
-        <textarea rows={4} value={form.work_done} onChange={set('work_done')} />
-      </label>
-      <div className="form-row">
-        <label>
-          Completed on
-          <input type="date" value={form.completed_on} onChange={set('completed_on')} />
-        </label>
-        <label>
-          Cost (PHP) <span className="muted">(optional)</span>
-          <input inputMode="decimal" value={form.cost} onChange={set('cost')} />
+    <form className="form panel-box" onSubmit={submit}>
+      <div className="panel-title">Complete this work order</div>
+      <div className="field-group">
+        <label className="field-label">
+          {isRepair ? 'Work done' : 'Findings'}
+          <textarea rows={4} value={form.work_done} onChange={set('work_done')} />
         </label>
       </div>
-      <label>
-        Photo <span className="muted">(optional)</span>
-        <input type="file" accept="image/*" onChange={(e) => setPhoto(e.target.files[0] || null)} />
-      </label>
+      <div className="form-row">
+        <div className="field-group">
+          <label className="field-label">
+            Completed on
+            <input type="date" value={form.completed_on} onChange={set('completed_on')} />
+          </label>
+        </div>
+        <div className="field-group">
+          <label className="field-label">
+            Cost (PHP) <span className="muted">(optional)</span>
+            <input inputMode="decimal" value={form.cost} onChange={set('cost')} />
+          </label>
+        </div>
+      </div>
+      <div className="field-group">
+        <label className="field-label">
+          Photo <span className="muted">(optional)</span>
+          <input type="file" accept="image/*" onChange={(e) => setPhoto(e.target.files[0] || null)} />
+        </label>
+      </div>
       {error && <p className="alert alert-error">{error}</p>}
-      <p className="actions">
-        <button type="submit" disabled={busy}>{busy ? 'Saving…' : 'Complete'}</button>
-      </p>
+      <div className="actions">
+        <button type="submit" className="btn btn-primary" disabled={busy}>{busy ? 'Saving…' : 'Complete'}</button>
+      </div>
     </form>
   );
 }
@@ -112,7 +120,7 @@ export default function WorkOrderDetail({ params }) {
 
   return (
     <>
-      <p><a href="#/crew">← My work orders</a></p>
+      <p><a href="#/crew" className="btn btn-secondary btn-sm">← My work orders</a></p>
       <h1>
         {display(w, 'number')} · {display(w, 'type')}{' '}
         <StatusBadge kind="workOrder" value={state} label={display(w, 'state')} />
@@ -120,41 +128,47 @@ export default function WorkOrderDetail({ params }) {
       {message && <p className={`alert alert-${message.kind}`}>{message.text}</p>}
       {state === WO_STATE.DRAFT && <p className="alert alert-info">Waiting for an engineer to approve it. You can start once it is approved.</p>}
       {state === WO_STATE.APPROVED && (
-        <p className="actions"><button type="button" onClick={start} disabled={starting}>{starting ? 'Starting…' : 'Start work'}</button></p>
+        <div className="actions"><button type="button" className="btn btn-primary" onClick={start} disabled={starting}>{starting ? 'Starting…' : 'Start work'}</button></div>
       )}
 
       <div className="two-columns">
-        <dl className="fields">
-          <dt>Issue</dt>
-          <dd>{display(w, 'road_issue') || '—'}</dd>
-          {issue.data && (
-            <>
-              <dt>Problem</dt>
-              <dd>{display(issue.data, 'category')}, {display(issue.data, 'severity')}</dd>
-              <dt>Description</dt>
-              <dd>{display(issue.data, 'description') || '—'}</dd>
-            </>
-          )}
-          <dt>Road</dt>
-          <dd>{display(w, 'road_name') || '—'}</dd>
-          <dt>Crew</dt>
-          <dd>{display(w, 'assignment_group')}</dd>
-          <dt>Planned</dt>
-          <dd>{display(w, 'planned_date')}</dd>
-          <dt>Instructions</dt>
-          <dd>{display(w, 'instructions') || '—'}</dd>
-          {state === WO_STATE.COMPLETED && (
-            <>
-              <dt>{value(w, 'type') === 'repair' ? 'Work done' : 'Findings'}</dt>
-              <dd>{display(w, 'work_done')}</dd>
-              <dt>Completed on</dt>
-              <dd>{display(w, 'completed_on')}</dd>
-              <dt>Cost (PHP)</dt>
-              <dd>{display(w, 'cost') || '—'}</dd>
-            </>
-          )}
-        </dl>
-        <MapPicker value={{ lat: value(w, 'latitude'), lng: value(w, 'longitude') }} readOnly height={260} />
+        <div className="panel-box">
+          <div className="panel-title">Details</div>
+          <dl className="fields">
+            <dt>Issue</dt>
+            <dd>{display(w, 'road_issue') || '—'}</dd>
+            {issue.data && (
+              <>
+                <dt>Problem</dt>
+                <dd>{display(issue.data, 'category')}, {display(issue.data, 'severity')}</dd>
+                <dt>Description</dt>
+                <dd>{display(issue.data, 'description') || '—'}</dd>
+              </>
+            )}
+            <dt>Road</dt>
+            <dd>{display(w, 'road_name') || '—'}</dd>
+            <dt>Crew</dt>
+            <dd>{display(w, 'assignment_group')}</dd>
+            <dt>Planned</dt>
+            <dd>{display(w, 'planned_date')}</dd>
+            <dt>Instructions</dt>
+            <dd>{display(w, 'instructions') || '—'}</dd>
+            {state === WO_STATE.COMPLETED && (
+              <>
+                <dt>{value(w, 'type') === 'repair' ? 'Work done' : 'Findings'}</dt>
+                <dd>{display(w, 'work_done')}</dd>
+                <dt>Completed on</dt>
+                <dd>{display(w, 'completed_on')}</dd>
+                <dt>Cost (PHP)</dt>
+                <dd>{display(w, 'cost') || '—'}</dd>
+              </>
+            )}
+          </dl>
+        </div>
+        <div className="panel-box">
+          <div className="panel-title">Location</div>
+          <MapPicker value={{ lat: value(w, 'latitude'), lng: value(w, 'longitude') }} readOnly height={260} />
+        </div>
       </div>
 
       {photos.photos.length > 0 && (

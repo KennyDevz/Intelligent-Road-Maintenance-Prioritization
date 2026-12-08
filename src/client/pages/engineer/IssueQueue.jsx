@@ -41,12 +41,14 @@ export default function IssueQueue() {
   return (
     <>
       <h1>Issue queue</h1>
-      <div className="segmented">
-        {VIEWS.map((v) => (
-          <button key={v.key} type="button" className={v.key === view.key ? 'active' : 'secondary'} onClick={() => setView(v)}>
-            {v.label}
-          </button>
-        ))}
+      <div className="filter-bar">
+        <div className="segmented-group">
+          {VIEWS.map((v) => (
+            <button key={v.key} type="button" className={v.key === view.key ? 'seg-btn active' : 'seg-btn'} onClick={() => setView(v)}>
+              {v.label}
+            </button>
+          ))}
+        </div>
       </div>
       <DataTable
         columns={[

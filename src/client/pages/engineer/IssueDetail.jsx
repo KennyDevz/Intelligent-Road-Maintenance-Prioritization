@@ -73,73 +73,83 @@ export default function IssueDetail({ params }) {
 
   return (
     <>
-      <p><a href="#/issues">← Issue queue</a></p>
-      <h1>
-        {display(i, 'number')} · {display(i, 'short_description')}{' '}
-        <StatusBadge kind="issue" value={state} label={display(i, 'state')} />
-        {value(i, 'overdue') === 'true' && <> <span className="badge badge-red">Overdue</span></>}
-      </h1>
+      <p><a href="#/issues" className="btn btn-secondary btn-sm">← Issue queue</a></p>
+      <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
+        <h1>
+          {display(i, 'number')} · {display(i, 'short_description')}{' '}
+          <StatusBadge kind="issue" value={state} label={display(i, 'state')} />
+          {value(i, 'overdue') === 'true' && <> <span className="badge badge-red">Overdue</span></>}
+        </h1>
+      </div>
 
       {needsRecheck && (
-        <p className="alert alert-info">
+        <div className="callout">
           The recommended priority is now <strong>{display(i, 'recommended_priority')}</strong>, but this issue was validated
           as <strong>{display(i, 'validated_priority')}</strong>. Re-check the priority.
-        </p>
+        </div>
       )}
       {(canValidate || canReject || canOrder) && (
-        <p className="actions">
-          {canValidate && <button type="button" onClick={() => setDialog('validate')}>Validate</button>}
-          {canOrder && <button type="button" onClick={() => setDialog('workOrder')}>Create work order</button>}
+        <div className="actions">
+          {canValidate && <button type="button" className="btn btn-primary" onClick={() => setDialog('validate')}>Validate</button>}
+          {canOrder && <button type="button" className="btn btn-primary" onClick={() => setDialog('workOrder')}>Create work order</button>}
           {canRecheck && (
-            <button type="button" className={needsRecheck ? undefined : 'secondary'} onClick={() => setDialog('recheck')}>
+            <button type="button" className={needsRecheck ? 'btn btn-primary' : 'btn btn-secondary'} onClick={() => setDialog('recheck')}>
               Re-check priority
             </button>
           )}
-          {canReject && <button type="button" className="secondary" onClick={() => setDialog('reject')}>Reject</button>}
-        </p>
+          {canReject && <button type="button" className="btn btn-secondary" onClick={() => setDialog('reject')}>Reject</button>}
+        </div>
       )}
       {message && <p className={`alert alert-${message.kind}`}>{message.text}</p>}
       {Dialog && <Dialog issue={i} onClose={() => setDialog(null)} onDone={refresh} />}
 
       <div className="two-columns">
         <section>
-          <h2>Details</h2>
-          <dl className="fields">
-            <Field record={i} label="Category" name="category" />
-            <Field record={i} label="Severity" name="severity" />
-            <Field record={i} label="Description" name="description" />
-            <Field record={i} label="Road" name="road_name" />
-            <Field record={i} label="Road type" name="road_type" />
-            <Field record={i} label="Near school or hospital">{value(i, 'near_school_hospital') === 'true' ? 'Yes' : 'No'}</Field>
-            <Field record={i} label="Reports" name="report_count" />
-            <Field record={i} label="Opened" name="opened_at" />
-          </dl>
+          <div className="panel-box">
+            <div className="panel-title">Details</div>
+            <dl className="fields">
+              <Field record={i} label="Category" name="category" />
+              <Field record={i} label="Severity" name="severity" />
+              <Field record={i} label="Description" name="description" />
+              <Field record={i} label="Road" name="road_name" />
+              <Field record={i} label="Road type" name="road_type" />
+              <Field record={i} label="Near school or hospital">{value(i, 'near_school_hospital') === 'true' ? 'Yes' : 'No'}</Field>
+              <Field record={i} label="Reports" name="report_count" />
+              <Field record={i} label="Opened" name="opened_at" />
+            </dl>
+          </div>
         </section>
         <section>
-          <h2>Location</h2>
-          <MapPicker value={{ lat: value(i, 'latitude'), lng: value(i, 'longitude') }} readOnly height={260} />
+          <div className="panel-box">
+            <div className="panel-title">Location</div>
+            <MapPicker value={{ lat: value(i, 'latitude'), lng: value(i, 'longitude') }} readOnly height={260} />
+          </div>
         </section>
       </div>
 
-      <h2>
-        Score {display(i, 'priority_score')}{' '}
-        <StatusBadge kind="priority" value={value(i, 'recommended_priority')} label={`Recommended: ${display(i, 'recommended_priority')}`} />
-      </h2>
-      <ScoreBreakdown text={value(i, 'score_breakdown')} />
+      <div className="panel-box">
+        <div className="panel-title">
+          Score {display(i, 'priority_score')}{' '}
+          <StatusBadge kind="priority" value={value(i, 'recommended_priority')} label={`Recommended: ${display(i, 'recommended_priority')}`} />
+        </div>
+        <ScoreBreakdown text={value(i, 'score_breakdown')} />
+      </div>
 
-      <h2>Validation</h2>
-      <dl className="fields">
-        <Field record={i} label="Validated priority" name="validated_priority" />
-        <Field record={i} label="Validated by" name="validated_by" />
-        <Field record={i} label="Override reason" name="override_reason" />
-        <Field record={i} label="Inspection due" name="inspection_due" />
-        {state === ISSUE_STATE.REJECTED && (
-          <>
-            <Field record={i} label="Rejection reason" name="rejection_reason" />
-            <Field record={i} label="Note to reporters" name="rejection_note" />
-          </>
-        )}
-      </dl>
+      <div className="panel-box">
+        <div className="panel-title">Validation</div>
+        <dl className="fields">
+          <Field record={i} label="Validated priority" name="validated_priority" />
+          <Field record={i} label="Validated by" name="validated_by" />
+          <Field record={i} label="Override reason" name="override_reason" />
+          <Field record={i} label="Inspection due" name="inspection_due" />
+          {state === ISSUE_STATE.REJECTED && (
+            <>
+              <Field record={i} label="Rejection reason" name="rejection_reason" />
+              <Field record={i} label="Note to reporters" name="rejection_note" />
+            </>
+          )}
+        </dl>
+      </div>
 
       <h2>Repair history</h2>
       <p className="pre">{value(i, 'ai_repair_summary') || <span className="muted">No summary yet.</span>}</p>
@@ -167,11 +177,11 @@ export default function IssueDetail({ params }) {
           state: <StatusBadge kind="report" value={value(r, 'state')} label={display(r, 'state')} />,
           actions: value(r, 'duplicate_status') === 'suggested' && (
             <span className="row-actions">
-              <button type="button" disabled={!!rowBusy}
+              <button type="button" className="btn btn-primary btn-sm" disabled={!!rowBusy}
                 onClick={() => rowAction(`c${value(r, 'sys_id')}`, () => confirmDuplicate(value(r, 'sys_id')), `${display(r, 'number')} confirmed as a duplicate.`)}>
                 Confirm duplicate
               </button>
-              <button type="button" className="secondary" disabled={!!rowBusy}
+              <button type="button" className="btn btn-secondary btn-sm" disabled={!!rowBusy}
                 onClick={() => rowAction(`n${value(r, 'sys_id')}`, () => notDuplicate(value(r, 'sys_id')), `${display(r, 'number')} now has its own issue.`)}>
                 Not a duplicate
               </button>
@@ -206,11 +216,11 @@ export default function IssueDetail({ params }) {
           state: <StatusBadge kind="workOrder" value={value(w, 'state')} label={display(w, 'state')} />,
           actions: value(w, 'state') === WO_STATE.DRAFT && value(w, 'approval') === 'requested' && (
             <span className="row-actions">
-              <button type="button" disabled={!!rowBusy}
+              <button type="button" className="btn btn-primary btn-sm" disabled={!!rowBusy}
                 onClick={() => rowAction(`a${value(w, 'sys_id')}`, () => decideWorkOrder(value(w, 'sys_id'), 'approved'), `${display(w, 'number')} approved.`)}>
                 Approve
               </button>
-              <button type="button" className="secondary" disabled={!!rowBusy}
+              <button type="button" className="btn btn-secondary btn-sm" disabled={!!rowBusy}
                 onClick={() => rowAction(`r${value(w, 'sys_id')}`, () => decideWorkOrder(value(w, 'sys_id'), 'rejected'), `${display(w, 'number')} rejected and cancelled.`)}>
                 Reject
               </button>

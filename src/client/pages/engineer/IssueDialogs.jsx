@@ -28,8 +28,8 @@ function Footer({ busy, error, label, onClose, danger }) {
     <>
       {error && <p className="alert alert-error">{error}</p>}
       <p className="actions">
-        <button type="submit" className={danger ? 'danger' : undefined} disabled={busy}>{busy ? 'Saving…' : label}</button>
-        <button type="button" className="secondary" onClick={onClose} disabled={busy}>Cancel</button>
+        <button type="submit" className={danger ? 'btn danger' : 'btn btn-primary'} disabled={busy}>{busy ? 'Saving…' : label}</button>
+        <button type="button" className="btn btn-secondary" onClick={onClose} disabled={busy}>Cancel</button>
       </p>
     </>
   );
@@ -58,17 +58,21 @@ export function ValidateDialog({ issue, onClose, onDone, recheck = false }) {
       <form className="form" onSubmit={submit}>
         <p>Recommended priority: <strong>{display(issue, 'recommended_priority')}</strong> (score {display(issue, 'priority_score')})</p>
         {recheck && <p>Validated before as: <strong>{display(issue, 'validated_priority') || '—'}</strong></p>}
-        <label>
-          Validated priority
-          <select value={priority} onChange={(e) => setPriority(e.target.value)}>
-            {PRIORITIES.map((p) => <option key={p.value} value={p.value}>{p.label}</option>)}
-          </select>
-        </label>
-        {override && (
-          <label>
-            Why are you changing it?
-            <textarea rows={3} value={reason} onChange={(e) => setReason(e.target.value)} />
+        <div className="field-group">
+          <label className="field-label">
+            Validated priority
+            <select value={priority} onChange={(e) => setPriority(e.target.value)}>
+              {PRIORITIES.map((p) => <option key={p.value} value={p.value}>{p.label}</option>)}
+            </select>
           </label>
+        </div>
+        {override && (
+          <div className="field-group">
+            <label className="field-label">
+              Why are you changing it?
+              <textarea rows={3} value={reason} onChange={(e) => setReason(e.target.value)} />
+            </label>
+          </div>
         )}
         <Footer busy={busy} error={error} label={recheck ? 'Save priority' : 'Validate'} onClose={onClose} />
       </form>
@@ -92,17 +96,21 @@ export function RejectDialog({ issue, onClose, onDone }) {
   return (
     <Modal title={`Reject ${display(issue, 'number')}`} onClose={onClose} busy={busy}>
       <form className="form" onSubmit={submit}>
-        <label>
-          Reason
-          <select value={reason} onChange={(e) => setReason(e.target.value)}>
-            <option value="">Choose…</option>
-            {REJECTION_REASONS.map((r) => <option key={r.value} value={r.value}>{r.label}</option>)}
-          </select>
-        </label>
-        <label>
-          Note to reporters <span className="muted">(sent by e-mail to those who asked for updates)</span>
-          <textarea rows={3} value={note} onChange={(e) => setNote(e.target.value)} />
-        </label>
+        <div className="field-group">
+          <label className="field-label">
+            Reason
+            <select value={reason} onChange={(e) => setReason(e.target.value)}>
+              <option value="">Choose…</option>
+              {REJECTION_REASONS.map((r) => <option key={r.value} value={r.value}>{r.label}</option>)}
+            </select>
+          </label>
+        </div>
+        <div className="field-group">
+          <label className="field-label">
+            Note to reporters <span className="muted">(sent by e-mail to those who asked for updates)</span>
+            <textarea rows={3} value={note} onChange={(e) => setNote(e.target.value)} />
+          </label>
+        </div>
         <p className="muted">All open reports on this issue will be rejected too.</p>
         <Footer busy={busy} error={error} label="Reject issue" onClose={onClose} danger />
       </form>
@@ -139,29 +147,37 @@ export function WorkOrderDialog({ issue, onClose, onDone }) {
   return (
     <Modal title={`Work order for ${display(issue, 'number')}`} onClose={onClose} busy={busy}>
       <form className="form" onSubmit={submit}>
-        <label>
-          Type
-          <select value={form.type} onChange={set('type')}>
-            <option value="">Automatic (inspection first, then repair)</option>
-            {WO_TYPES.map((t) => <option key={t.value} value={t.value}>{t.label}</option>)}
-          </select>
-        </label>
-        <label>
-          Crew
-          <select value={form.assignment_group} onChange={set('assignment_group')} disabled={crews.loading}>
-            <option value="">{crews.loading ? 'Loading crews…' : 'Choose…'}</option>
-            {(crews.data || []).map((g) => <option key={value(g, 'sys_id')} value={value(g, 'sys_id')}>{display(g, 'name')}</option>)}
-          </select>
-        </label>
+        <div className="field-group">
+          <label className="field-label">
+            Type
+            <select value={form.type} onChange={set('type')}>
+              <option value="">Automatic (inspection first, then repair)</option>
+              {WO_TYPES.map((t) => <option key={t.value} value={t.value}>{t.label}</option>)}
+            </select>
+          </label>
+        </div>
+        <div className="field-group">
+          <label className="field-label">
+            Crew
+            <select value={form.assignment_group} onChange={set('assignment_group')} disabled={crews.loading}>
+              <option value="">{crews.loading ? 'Loading crews…' : 'Choose…'}</option>
+              {(crews.data || []).map((g) => <option key={value(g, 'sys_id')} value={value(g, 'sys_id')}>{display(g, 'name')}</option>)}
+            </select>
+          </label>
+        </div>
         {crews.error && <p className="alert alert-error">Crews could not be loaded: {crews.error.message}</p>}
-        <label>
-          Planned date
-          <input type="date" value={form.planned_date} onChange={set('planned_date')} />
-        </label>
-        <label>
-          Instructions
-          <textarea rows={3} value={form.instructions} onChange={set('instructions')} />
-        </label>
+        <div className="field-group">
+          <label className="field-label">
+            Planned date
+            <input type="date" value={form.planned_date} onChange={set('planned_date')} />
+          </label>
+        </div>
+        <div className="field-group">
+          <label className="field-label">
+            Instructions
+            <textarea rows={3} value={form.instructions} onChange={set('instructions')} />
+          </label>
+        </div>
         <Footer busy={busy} error={error} label="Create work order" onClose={onClose} />
       </form>
     </Modal>

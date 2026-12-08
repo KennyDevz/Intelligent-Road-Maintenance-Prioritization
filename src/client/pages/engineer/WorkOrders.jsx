@@ -45,8 +45,8 @@ export default function WorkOrders() {
     state: <StatusBadge kind="workOrder" value={value(w, 'state')} label={display(w, 'state')} />,
     actions: value(w, 'state') === '1' && value(w, 'approval') === 'requested' && (
       <span className="row-actions" onClick={(e) => e.stopPropagation()}>
-        <button type="button" disabled={!!busy} onClick={() => decide(w, 'approved')}>Approve</button>
-        <button type="button" className="secondary" disabled={!!busy} onClick={() => decide(w, 'rejected')}>Reject</button>
+        <button type="button" className="btn btn-primary btn-sm" disabled={!!busy} onClick={() => decide(w, 'approved')}>Approve</button>
+        <button type="button" className="btn btn-secondary btn-sm" disabled={!!busy} onClick={() => decide(w, 'rejected')}>Reject</button>
       </span>
     ),
   }));
@@ -54,13 +54,15 @@ export default function WorkOrders() {
   return (
     <>
       <h1>Work orders</h1>
-      <div className="segmented">
-        {VIEWS.map((v) => (
-          <button key={v.key} type="button" className={v.key === view.key ? 'active' : 'secondary'}
-            onClick={() => { setView(v); setMessage(null); }}>
-            {v.label}
-          </button>
-        ))}
+      <div className="filter-bar">
+        <div className="segmented-group">
+          {VIEWS.map((v) => (
+            <button key={v.key} type="button" className={v.key === view.key ? 'seg-btn active' : 'seg-btn'}
+              onClick={() => { setView(v); setMessage(null); }}>
+              {v.label}
+            </button>
+          ))}
+        </div>
       </div>
       {message && <p className={`alert alert-${message.kind}`}>{message.text}</p>}
       <DataTable
