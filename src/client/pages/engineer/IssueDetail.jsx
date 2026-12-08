@@ -4,7 +4,7 @@ import MapPicker from '../../components/MapPicker.jsx';
 import PhotoThumbs, { usePhotos } from '../../components/Photos.jsx';
 import ScoreBreakdown from '../../components/ScoreBreakdown.jsx';
 import StatusBadge from '../../components/StatusBadge.jsx';
-import { confirmDuplicate, decideWorkOrder, getIssue, listIssueReports, listWorkOrders, notDuplicate } from '../../api/irmp.js';
+import { confirmDuplicate, decideWorkOrder, getIssue, listIssueReports, listWorkOrders, notDuplicate, setNearSchool } from '../../api/irmp.js';
 import { display, value } from '../../api/snClient.js';
 import { ISSUE_STATE, WO_STATE } from '../../constants/irmp.js';
 import useLoad from '../../hooks/useLoad.js';
@@ -37,6 +37,7 @@ export default function IssueDetail({ params }) {
   const [dialog, setDialog] = useState(null);
   const [message, setMessage] = useState(null);
   const [rowBusy, setRowBusy] = useState('');
+  const [nearBusy, setNearBusy] = useState(false);
 
   function refresh(text, kind = 'success') {
     setDialog(null);
@@ -59,6 +60,19 @@ export default function IssueDetail({ params }) {
     }
   }
 
+  // Engineer ticks or unticks Near school or hospital; the issue is re-scored
+  async function toggleNear(near) {
+    setNearBusy(true);
+    try {
+      await setNearSchool(id, near);
+      refresh(near ? 'Marked as near a school or hospital. The score was updated.' : 'No longer marked as near a school or hospital. The score was updated.');
+    } catch (err) {
+      setMessage({ text: err.message, kind: 'error' });
+    } finally {
+      setNearBusy(false);
+    }
+  }
+
   if (issue.loading && !issue.data) return <p className="muted">Loading…</p>;
   if (issue.error) return <p className="alert alert-error">{issue.error.message}</p>;
   const i = issue.data;
@@ -68,6 +82,8 @@ export default function IssueDetail({ params }) {
   const canReject = state === ISSUE_STATE.AWAITING || state === ISSUE_STATE.VALIDATED;
   const canOrder = state === ISSUE_STATE.VALIDATED || state === ISSUE_STATE.IN_PROGRESS;
   const canRecheck = canOrder;
+  const canEditNear = canValidate || canOrder;
+  const near = value(i, 'near_school_hospital') === 'true';
   // The score moved after validation and nobody has confirmed the priority since (same rule as the Needs re-check view)
   const needsRecheck = canRecheck && value(i, 'validated_priority') !== value(i, 'recommended_priority') && !value(i, 'override_reason');
 
@@ -113,7 +129,15 @@ export default function IssueDetail({ params }) {
               <Field record={i} label="Description" name="description" />
               <Field record={i} label="Road" name="road_name" />
               <Field record={i} label="Road type" name="road_type" />
-              <Field record={i} label="Near school or hospital">{value(i, 'near_school_hospital') === 'true' ? 'Yes' : 'No'}</Field>
+              <Field record={i} label="Near school or hospital">
+              {canEditNear ? (
+                <label className="checkbox">
+                  <input type="checkbox" checked={near} disabled={nearBusy} onChange={(e) => toggleNear(e.target.checked)} />{' '}
+                  {near ? 'Yes' : 'No'}
+                </label>
+              ) : (near ? 'Yes' : 'No')}
+              {value(i, 'nearby_place') && <div className="muted">{display(i, 'nearby_place')}</div>}
+            </Field>
               <Field record={i} label="Reports" name="report_count" />
               <Field record={i} label="Opened" name="opened_at" />
             </dl>
