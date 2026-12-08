@@ -14,7 +14,7 @@ export default function Navbar({ path }) {
           <div className="brand-title">
             <span className="brand-badge">IRMP</span>
             <span className="brand-name">Infrastructure &amp; Road Maintenance Portal</span>
-            <span className="brand-sub">Field Scratchpad</span>
+
           </div>
           <span className="user-pill">
             <span className="user-dot" />
