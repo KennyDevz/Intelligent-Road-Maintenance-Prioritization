@@ -14,7 +14,7 @@ function byGroup(result) {
   (Array.isArray(result) ? result : []).forEach((row) => {
     const group = row.groupby_fields?.[0] ?? {};
     const count = Number(row.stats?.count ?? 0);
-    counts[group.value ?? ''] = count;                       // the choice value, or its label
+    counts[group.value ?? ''] = count;
     if (group.display_value) counts[group.display_value] = count;
   });
   return counts;
@@ -53,34 +53,46 @@ async function loadDashboard() {
   };
 }
 
-function Tile({ label, value: shown, note }) {
+// Sticky-card KPI tile matching scratchpad prototype
+function StickyCard({ label, value: shown, note, color }) {
   return (
-    <div className="tile">
-      <div className="tile-label">{label}</div>
-      <div className="tile-value">{shown}</div>
-      {note && <div className="tile-note">{note}</div>}
+    <div className={`sticky-card${color ? ` ${color}` : ''}`}>
+      <div className="sticky-label">{label}</div>
+      <div className="sticky-value">{shown}</div>
+      {note && <div className="sticky-note">{note}</div>}
     </div>
   );
 }
 
-// Horizontal bars, one hue; every bar is labelled with its name and count
-function Bars({ title, items }) {
+// Horizontal bar chart in a panel box — scratchpad graph-paper style
+function BarPanel({ title, hint, items, colorClass }) {
   const max = Math.max(1, ...items.map((i) => i.count));
   return (
-    <figure className="bars">
-      <figcaption>{title}</figcaption>
-      {items.map((i) => (
-        <div className="bar-row" key={i.label} title={`${i.label}: ${i.count}`}>
-          <span className="bar-label">{i.label}</span>
-          <span className="bar-track">
-            <span className="bar-fill" style={{ width: `${(i.count / max) * 100}%` }} />
-          </span>
-          <span className="bar-count">{i.count}</span>
-        </div>
-      ))}
-    </figure>
+    <div className="panel-box">
+      <div className="panel-title">
+        <span>{title}</span>
+        {hint && <span className="field-hint">{hint}</span>}
+      </div>
+      <div className="bar-list">
+        {items.map((i) => (
+          <div className="bar-item" key={i.label} title={`${i.label}: ${i.count}`}>
+            <span className="bar-name">{i.label}</span>
+            <div className="bar-track">
+              <span
+                className={`bar-fill${colorClass ? ` ${colorClass}` : (i.cls ? ` ${i.cls}` : '')}`}
+                style={{ width: `${(i.count / max) * 100}%` }}
+              />
+            </div>
+            <span className="bar-num">{i.count}</span>
+          </div>
+        ))}
+      </div>
+    </div>
   );
 }
+
+// Priority bar color mapping
+const PRIO_COLORS = { high: 'high', medium: 'med', low: 'low' };
 
 // A1: the admin's view of the backlog
 export default function Dashboard() {
@@ -91,24 +103,45 @@ export default function Dashboard() {
   return (
     <>
       <h1>Dashboard</h1>
-      <div className="tiles">
-        <Tile label="Open issues" value={data.open} />
-        <Tile label="Overdue inspections" value={data.overdue} />
-        <Tile
+
+      <div className="kpi-grid">
+        <StickyCard label="Open issues" value={data.open} color="yellow"
+          note="Active across all monitored roads" />
+        <StickyCard label="Overdue inspections" value={data.overdue} color="red"
+          note="Requires immediate field verification" />
+        <StickyCard
           label="Average days to repair"
           value={data.avgDays === null ? '—' : data.avgDays.toFixed(1)}
+          color="green"
           note={`from ${data.repairs} completed repair${data.repairs === 1 ? '' : 's'}`}
         />
       </div>
 
       <div className="two-columns">
-        <Bars title="Open issues by recommended priority"
-          items={PRIORITIES.map((p) => ({ label: p.label, count: data.priority[p.label] ?? data.priority[p.value] ?? 0 }))} />
-        <Bars title="Open issues by category"
-          items={CATEGORIES.map((c) => ({ label: c.label, count: data.category[c.label] ?? data.category[c.value] ?? 0 }))} />
+        <BarPanel
+          title="Open issues by recommended priority"
+          hint={`Total: ${data.open}`}
+          items={PRIORITIES.map((p) => ({
+            label: p.label,
+            count: data.priority[p.label] ?? data.priority[p.value] ?? 0,
+            cls: PRIO_COLORS[p.label.toLowerCase()] || '',
+          }))}
+        />
+        <BarPanel
+          title="Open issues by category"
+          hint="Breakdown"
+          colorClass="blue"
+          items={CATEGORIES.map((c) => ({
+            label: c.label,
+            count: data.category[c.label] ?? data.category[c.value] ?? 0,
+          }))}
+        />
       </div>
 
-      <h2>Open issues with 2 or more reports</h2>
+      <div className="panel-title" style={{ borderBottom: 'none', marginBottom: '0.6rem' }}>
+        <span>Open issues with 2 or more reports</span>
+        <span className="field-hint">Click any row to inspect</span>
+      </div>
       <DataTable
         columns={[
           { key: 'number', label: 'Number' },

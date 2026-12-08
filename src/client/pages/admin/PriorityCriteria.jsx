@@ -25,6 +25,7 @@ export default function PriorityCriteria() {
   if (error) return <p className="alert alert-error">{error.message}</p>;
 
   const savedTotal = data.filter((c) => value(c, 'active') === 'true').reduce((sum, c) => sum + Number(value(c, 'weight')), 0);
+  const isBalanced = savedTotal === 100;
 
   async function save(c) {
     const id = value(c, 'sys_id');
@@ -58,48 +59,63 @@ export default function PriorityCriteria() {
   return (
     <>
       <h1>Priority criteria</h1>
-      <p>
-        Active weights total <strong>{savedTotal}%</strong>
-        {savedTotal !== 100 && <> <span className="badge badge-amber">must be 100%</span></>}. To move weight between rules,
-        lower one rule first, then raise the other. Issues use the new weights the next time they are scored.
-      </p>
+
+      {/* Scratchpad status banner */}
+      <div className={`callout${isBalanced ? ' success' : ' error'}`}>
+        <div>
+          Active weights total <strong>{savedTotal}%</strong>.{' '}
+          {isBalanced
+            ? 'Weights are balanced at 100%. Issues use these weights the next time they are scored.'
+            : 'Adjust rule weights so active rules sum to exactly 100%.'}
+        </div>
+        <span className={`badge ${isBalanced ? 'badge-green' : 'badge-red'}`}>
+          {isBalanced ? '100% VALID' : `${savedTotal}% / 100%`}
+        </span>
+      </div>
+
       {message && <p className={`alert alert-${message.kind}`}>{message.text}</p>}
-      <table className="data-table">
-        <thead>
-          <tr>
-            <th>Rule</th>
-            <th>How it is scored</th>
-            <th>Weight (%)</th>
-            <th>Active</th>
-            <th />
-          </tr>
-        </thead>
-        <tbody>
-          {data.map((c) => {
-            const id = value(c, 'sys_id');
-            const edit = edits[id] || { weight: '', active: false };
-            return (
-              <tr key={id}>
-                <td>{display(c, 'name')}</td>
-                <td>{display(c, 'scoring')}</td>
-                <td>
-                  <input className="weight-input" inputMode="numeric" value={edit.weight} aria-label={`${display(c, 'name')} weight`}
-                    onChange={(e) => setEdits({ ...edits, [id]: { ...edit, weight: e.target.value } })} />
-                </td>
-                <td>
-                  <input type="checkbox" checked={edit.active} aria-label={`${display(c, 'name')} active`}
-                    onChange={(e) => setEdits({ ...edits, [id]: { ...edit, active: e.target.checked } })} />
-                </td>
-                <td>
-                  <button type="button" disabled={!changed(c) || !!busy} onClick={() => save(c)}>
-                    {busy === id ? 'Saving…' : 'Save'}
-                  </button>
-                </td>
-              </tr>
-            );
-          })}
-        </tbody>
-      </table>
+
+      <div className="table-wrap">
+        <table className="data-table">
+          <thead>
+            <tr>
+              <th>Rule</th>
+              <th>How it is scored</th>
+              <th style={{ width: '120px' }}>Weight (%)</th>
+              <th style={{ width: '90px' }}>Active</th>
+              <th style={{ width: '100px' }}>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            {data.map((c) => {
+              const id = value(c, 'sys_id');
+              const edit = edits[id] || { weight: '', active: false };
+              return (
+                <tr key={id}>
+                  <td><strong>{display(c, 'name')}</strong></td>
+                  <td style={{ color: 'var(--ink-secondary, #57534e)' }}>{display(c, 'scoring')}</td>
+                  <td>
+                    <input className="weight-input" inputMode="numeric" value={edit.weight}
+                      aria-label={`${display(c, 'name')} weight`}
+                      style={{ fontFamily: 'var(--font-mono, monospace)', fontWeight: 700 }}
+                      onChange={(e) => setEdits({ ...edits, [id]: { ...edit, weight: e.target.value } })} />
+                  </td>
+                  <td>
+                    <input type="checkbox" checked={edit.active} aria-label={`${display(c, 'name')} active`}
+                      style={{ width: '18px', height: '18px', cursor: 'pointer' }}
+                      onChange={(e) => setEdits({ ...edits, [id]: { ...edit, active: e.target.checked } })} />
+                  </td>
+                  <td>
+                    <button type="button" className="btn-sm" disabled={!changed(c) || !!busy} onClick={() => save(c)}>
+                      {busy === id ? 'Saving…' : 'Save'}
+                    </button>
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
     </>
   );
 }
