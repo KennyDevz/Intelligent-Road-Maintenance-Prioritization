@@ -44,7 +44,7 @@ const ISSUE_LIST_FIELDS = [
 ].join(',');
 
 const ISSUE_FIELDS = [
-  ISSUE_LIST_FIELDS, 'description', 'severity', 'road_type', 'near_school_hospital', 'repeat_repairs', 'score_breakdown',
+  ISSUE_LIST_FIELDS, 'description', 'severity', 'road_type', 'near_school_hospital', 'nearby_place', 'repeat_repairs', 'score_breakdown',
   'ai_repair_summary', 'validated_by', 'override_reason', 'rejection_reason', 'rejection_note', 'opened_at',
 ].join(',');
 
@@ -73,6 +73,7 @@ export const listWorkOrders = (query) =>
 // ---- Engineer actions (IRMP routes; IssueActions and the rules decide) ----
 
 export const validateIssue = (id, body) => request('POST', `${API_BASE}/issues/${id}/validate`, body);
+export const setNearSchool = (id, near) => request('POST', `${API_BASE}/issues/${id}/near_school`, { near });
 export const rejectIssue = (id, body) => request('POST', `${API_BASE}/issues/${id}/reject`, body);
 export const createWorkOrder = (issueId, body) => request('POST', `${API_BASE}/issues/${issueId}/work_orders`, body);
 export const confirmDuplicate = (reportId) => request('POST', `${API_BASE}/reports/${reportId}/confirm_duplicate`, {});

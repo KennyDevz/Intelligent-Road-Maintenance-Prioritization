@@ -50,7 +50,14 @@ export const x_2312002_irmp_road_issue = Table({
         }),
         near_school_hospital: BooleanColumn({
             label: 'Near school or hospital',
+            hint: 'Set from OpenStreetMap (within 200 m) when the issue is created; the engineer can change it',
             default: false,
+        }),
+        nearby_place: StringColumn({
+            label: 'Nearby school or hospital',
+            maxLength: 200,
+            readOnly: true,
+            hint: 'The school or hospital OpenStreetMap found within 200 m, and how far',
         }),
         latitude: DecimalColumn({ label: 'Latitude', mandatory: true, scale: 6 }),
         longitude: DecimalColumn({ label: 'Longitude', mandatory: true, scale: 6 }),

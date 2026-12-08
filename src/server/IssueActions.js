@@ -131,6 +131,26 @@ IssueActions.prototype = {
         return this._save(gr);
     },
 
+    /**
+     * The engineer ticks or unticks "Near school or hospital". data: { near: true|false }.
+     * Open issues only (Awaiting validation, Validated, In progress). The score rule re-scores the issue;
+     * on a validated issue a changed recommendation shows as Needs re-check.
+     */
+    setNearSchool: function(issueId, data) {
+        var issue = this._getForEngineer(this.ISSUE_TABLE, issueId);
+        if (issue.error) return issue.error;
+        var gr = issue.record;
+        var state = gr.getValue('state');
+        if (state != '10' && state != '11' && state != '2')
+            return this._fail(409, 'Only an open issue can be changed.');
+        var near = data.near === true || data.near === 'true';
+        if ((gr.getValue('near_school_hospital') == '1' || gr.getValue('near_school_hospital') == 'true') == near)
+            return this._ok(this._summary(gr));
+        gr.setValue('near_school_hospital', near);
+        gr.work_notes = 'Near school or hospital set to ' + (near ? 'Yes' : 'No') + ' by ' + gs.getUserDisplayName() + '.';
+        return this._save(gr);
+    },
+
     /** Reject an issue. data: { rejection_reason, rejection_note }. */
     reject: function(issueId, data) {
         var issue = this._getForEngineer(this.ISSUE_TABLE, issueId);

@@ -62,6 +62,18 @@ RestApi({
 })(request, response);`,
         },
         {
+            $id: Now.ID['api-irmp-near-school'],
+            name: 'set near school or hospital',
+            method: 'POST',
+            path: '/issues/{id}/near_school',
+            shortDescription: 'Tick or untick Near school or hospital: { near: true|false }',
+            requestExample: '{ "near": true }',
+            script: `(function process(request, response) {
+    var actions = new IssueActions();
+    actions.send(response, actions.setNearSchool(request.pathParams.id, actions.readBody(request)));
+})(request, response);`,
+        },
+        {
             $id: Now.ID['api-irmp-reject'],
             name: 'reject issue',
             method: 'POST',

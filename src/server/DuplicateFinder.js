@@ -109,7 +109,22 @@ DuplicateFinder.prototype = {
         issue.setValue('latitude', report.getValue('latitude'));
         issue.setValue('longitude', report.getValue('longitude'));
         issue.setValue('state', 1);   // New
+        this._setNearSchoolOrHospital(issue);
         return issue.insert();
+    },
+
+    /**
+     * Ticks "Near school or hospital" when OpenStreetMap shows one within 200 m of the issue,
+     * and names it. A failed lookup leaves it unticked for the engineer to check.
+     */
+    _setNearSchoolOrHospital: function(issue) {
+        var place = this.geo.findSchoolOrHospital(issue.getValue('latitude'), issue.getValue('longitude'));
+        if (!place) {
+            issue.setValue('nearby_place', 'Map check failed: engineer to check');
+            return;
+        }
+        issue.setValue('near_school_hospital', place.found);
+        issue.setValue('nearby_place', place.found ? place.name + (place.distance > 0 ? ', ' + place.distance + ' m away' : ', at the pin') : '');
     },
 
     type: 'DuplicateFinder'

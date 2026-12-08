@@ -26,7 +26,7 @@ PriorityCalculator.prototype = {
               points: this._roadTypePoints(issue.getValue('road_type')) },
             { name: 'Number of reports', value: reports,
               points: Math.min(reports * 20, 100) },
-            { name: 'Near school or hospital', value: this._isTrue(issue.getValue('near_school_hospital')) ? 'Yes' : 'No',
+            { name: 'Near school or hospital', value: this._nearValue(issue),
               points: this._isTrue(issue.getValue('near_school_hospital')) ? 100 : 0 },
             { name: 'Repeat repairs (12 months)', value: repeats,
               points: repeats >= 2 ? 100 : (repeats == 1 ? 50 : 0) }
@@ -128,6 +128,14 @@ PriorityCalculator.prototype = {
             Math.cos(lat1 * toRad) * Math.cos(lat2 * toRad) *
             Math.sin(dLon / 2) * Math.sin(dLon / 2);
         return 2 * R * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    },
+
+    /** 'Yes (Name, 120 m)' when the issue is near a school or hospital, else 'No'. */
+    _nearValue: function(issue) {
+        if (!this._isTrue(issue.getValue('near_school_hospital')))
+            return 'No';
+        var place = String(issue.getValue('nearby_place') || '');
+        return place && place.indexOf('Map check') != 0 ? 'Yes (' + place + ')' : 'Yes';
     },
 
     type: 'PriorityCalculator'

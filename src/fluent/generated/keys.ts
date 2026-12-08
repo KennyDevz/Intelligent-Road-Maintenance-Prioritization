@@ -193,6 +193,10 @@ declare global {
                         table: 'sys_ws_operation'
                         id: '774fff8bc04245fa956d3061138894cf'
                     }
+                    'api-irmp-near-school': {
+                        table: 'sys_ws_operation'
+                        id: '20b66c9a75ef49d18390f9c1118b78ff'
+                    }
                     'api-irmp-not-duplicate': {
                         table: 'sys_ws_operation'
                         id: '41d0d07a0f794fe3a6218e03dbde0b22'
@@ -2073,6 +2077,14 @@ declare global {
                             name: 'x_2312002_irmp_road_issue'
                             element: 'near_school_hospital'
                             language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
+                        id: '347292632d4d46e39c8dd087683cf0a2'
+                        key: {
+                            name: 'x_2312002_irmp_road_issue'
+                            element: 'nearby_place'
                         }
                     },
                     {
@@ -5400,6 +5412,15 @@ declare global {
                             value: '3'
                             language: 'en'
                             dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: 'b3e6a331e66246aeb50bde9ea42a07d5'
+                        key: {
+                            name: 'x_2312002_irmp_road_issue'
+                            element: 'nearby_place'
+                            language: 'en'
                         }
                     },
                     {
