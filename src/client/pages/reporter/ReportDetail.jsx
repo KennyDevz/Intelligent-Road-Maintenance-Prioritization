@@ -39,24 +39,30 @@ export default function ReportDetail({ params }) {
 
   return (
     <>
-      <p><a href="#/my-reports">← My reports</a></p>
+      <p><a href="#/my-reports" className="btn btn-secondary btn-sm">← My reports</a></p>
       <h1>
         {display(report, 'number')}{' '}
         <StatusBadge kind="report" value={value(report, 'state')} label={display(report, 'state')} />
       </h1>
       <p className="lead">{explain(report)}</p>
       <div className="two-columns">
-        <dl className="fields">
-          {field('Problem', 'category')}
-          {field('How bad', 'severity')}
-          {field('Description', 'description')}
-          {field('Road', 'road_name')}
-          {field('Address', 'address')}
-          {field('Submitted', 'sys_created_on')}
-          <dt>E-mail updates</dt>
-          <dd>{value(report, 'notify_me') === 'true' ? 'Yes' : 'No'}</dd>
-        </dl>
-        <MapPicker value={{ lat: value(report, 'latitude'), lng: value(report, 'longitude') }} readOnly height={260} />
+        <div className="panel-box">
+          <div className="panel-title">Details</div>
+          <dl className="fields">
+            {field('Problem', 'category')}
+            {field('How bad', 'severity')}
+            {field('Description', 'description')}
+            {field('Road', 'road_name')}
+            {field('Address', 'address')}
+            {field('Submitted', 'sys_created_on')}
+            <dt>E-mail updates</dt>
+            <dd>{value(report, 'notify_me') === 'true' ? 'Yes' : 'No'}</dd>
+          </dl>
+        </div>
+        <div className="panel-box">
+          <div className="panel-title">Location</div>
+          <MapPicker value={{ lat: value(report, 'latitude'), lng: value(report, 'longitude') }} readOnly height={260} />
+        </div>
       </div>
       {photos.photos.length > 0 && (
         <>

@@ -53,16 +53,21 @@ export default function IssueMap() {
   return (
     <>
       <h1>Issue map</h1>
-      <p className="legend">
-        <span className="dot" style={{ background: COLORS.high }} /> High
-        <span className="dot" style={{ background: COLORS.medium }} /> Medium
-        <span className="dot" style={{ background: COLORS.low }} /> Low
-        <span className="muted"> · open issues{data ? `: ${data.length}` : ''}</span>
-      </p>
       {loading && <p className="muted">Loading…</p>}
       {error && <p className="alert alert-error">{error.message}</p>}
       {tilesFailed && <p className="alert alert-error">The map tiles could not load. Use the issue queue instead.</p>}
-      <div ref={element} className="map" style={{ height: 560 }} />
+      <div className="panel-box" style={{ padding: 0, overflow: 'hidden' }}>
+        <div className="panel-title" style={{ padding: '0.75rem 1rem', margin: 0 }}>Issue map</div>
+        <div ref={element} className="map" style={{ height: 560, borderRadius: 0, border: 'none' }} />
+        <div className="map-legend">
+          <div className="legend-items">
+            <span className="legend-item"><span className="legend-dot" style={{ background: COLORS.high }} /> High</span>
+            <span className="legend-item"><span className="legend-dot" style={{ background: COLORS.medium }} /> Medium</span>
+            <span className="legend-item"><span className="legend-dot" style={{ background: COLORS.low }} /> Low</span>
+          </div>
+          <span className="muted">open issues{data ? `: ${data.length}` : ''}</span>
+        </div>
+      </div>
     </>
   );
 }

@@ -79,8 +79,8 @@ export default function ReportForm() {
         </p>
         {done.photoError && <p className="alert alert-error">The report was saved, but the photo was not: {done.photoError}</p>}
         <p className="actions">
-          <a className="button" href={`#/my-reports/${done.id}`}>See its status</a>
-          <button type="button" className="secondary" onClick={() => setDone(null)}>Report another problem</button>
+          <a className="btn btn-primary" href={`#/my-reports/${done.id}`}>See its status</a>
+          <button type="button" className="btn btn-secondary" onClick={() => setDone(null)}>Report another problem</button>
         </p>
       </>
     );
@@ -90,43 +90,45 @@ export default function ReportForm() {
     <form className="form" onSubmit={submit} noValidate>
       <h1>Report a road problem</h1>
 
-      <div className="form-row">
-        <label>
-          What is the problem?
+      <div className="form-grid">
+        <div className="field-group">
+          <span className="field-label">What is the problem?</span>
           <select value={form.category} onChange={set('category')}>
             <option value="">Choose…</option>
             {CATEGORIES.map((c) => <option key={c.value} value={c.value}>{c.label}</option>)}
           </select>
-        </label>
-        <label>
-          How bad is it?
+        </div>
+        <div className="field-group">
+          <span className="field-label">How bad is it?</span>
           <select value={form.severity} onChange={set('severity')}>
             <option value="">Choose…</option>
             {SEVERITIES.map((s) => <option key={s.value} value={s.value}>{s.label}</option>)}
           </select>
-        </label>
+        </div>
       </div>
 
-      <label>
-        Describe it
+      <div className="field-group">
+        <span className="field-label">Describe it</span>
         <textarea rows={3} value={form.description} onChange={set('description')}
           placeholder="For example: Big pothole near the bus stop, in the right lane" />
-      </label>
+      </div>
 
-      <fieldset>
-        <legend>Where is it? Click the map to drop a pin.</legend>
-        <MapPicker value={form.location} onChange={(location) => setForm((f) => ({ ...f, location }))} />
-      </fieldset>
+      <div className="field-group">
+        <fieldset>
+          <legend className="field-label">Where is it? Click the map to drop a pin.</legend>
+          <MapPicker value={form.location} onChange={(location) => setForm((f) => ({ ...f, location }))} />
+        </fieldset>
+      </div>
 
-      <label>
-        Road name <span className="muted">(optional: only if the map cannot find it)</span>
+      <div className="field-group">
+        <span className="field-label">Road name <span className="muted">(optional: only if the map cannot find it)</span></span>
         <input value={form.road_name} onChange={set('road_name')} />
-      </label>
+      </div>
 
-      <label>
-        Photo <span className="muted">(optional)</span>
+      <div className="field-group">
+        <span className="field-label">Photo <span className="muted">(optional)</span></span>
         <input type="file" accept="image/*" onChange={(e) => setPhoto(e.target.files[0] || null)} />
-      </label>
+      </div>
 
       <label className="checkbox">
         <input type="checkbox" checked={form.notify_me} onChange={set('notify_me')} />
@@ -135,7 +137,7 @@ export default function ReportForm() {
 
       {error && <p className="alert alert-error">{error}</p>}
       <p className="actions">
-        <button type="submit" disabled={saving}>{saving ? 'Sending…' : 'Send report'}</button>
+        <button type="submit" className="btn btn-primary" disabled={saving}>{saving ? 'Sending…' : 'Send report'}</button>
       </p>
     </form>
   );

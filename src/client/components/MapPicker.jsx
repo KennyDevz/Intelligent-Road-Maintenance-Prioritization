@@ -60,25 +60,25 @@ export default function MapPicker({ value, onChange, readOnly = false, height = 
   }
 
   return (
-    <div className="map-picker">
-      <div ref={element} className="map" style={{ height }} />
+    <div className="map-picker panel-box" style={{padding: 0, overflow: 'hidden'}}>
+      <div ref={element} className="map" style={{ height, borderRadius: 0, border: 'none' }} />
       {tilesFailed && (
         <p className="alert alert-error">
           The map could not load{readOnly ? '.' : '. Type the latitude and longitude instead.'}
         </p>
       )}
       {!readOnly && (
-        <div className="map-inputs">
-          <label>
-            Latitude
+        <div className="map-inputs" style={{ padding: '0.75rem 1rem' }}>
+          <div className="field-group" style={{ marginBottom: 0 }}>
+            <span className="field-label">Latitude</span>
             <input value={value.lat} inputMode="decimal" onChange={(e) => onChange({ ...value, lat: e.target.value })} />
-          </label>
-          <label>
-            Longitude
+          </div>
+          <div className="field-group" style={{ marginBottom: 0 }}>
+            <span className="field-label">Longitude</span>
             <input value={value.lng} inputMode="decimal" onChange={(e) => onChange({ ...value, lng: e.target.value })} />
-          </label>
+          </div>
           {navigator.geolocation && (
-            <button type="button" className="secondary" onClick={useMyLocation} disabled={locating}>
+            <button type="button" className="btn btn-secondary btn-sm" onClick={useMyLocation} disabled={locating}>
               {locating ? 'Finding you…' : 'Use my location'}
             </button>
           )}
