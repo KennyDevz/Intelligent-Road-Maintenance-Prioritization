@@ -23,37 +23,39 @@ export default function ScoreBreakdown({ text }) {
   if (!rules.length) return text ? <pre className="pre">{text}</pre> : <p className="muted">Not scored yet.</p>;
 
   return (
-    <table className="data-table score-table">
-      <thead>
-        <tr>
-          <th>Rule</th>
-          <th>Value</th>
-          <th>Points</th>
-          <th>Weight</th>
-          <th>Adds</th>
-        </tr>
-      </thead>
-      <tbody>
-        {rules.map((r) => (
-          <tr key={r.name}>
-            <td>{r.name}</td>
-            <td>{r.value}</td>
-            <td>
-              <span className="bar"><span style={{ width: `${r.points}%` }} /></span> {r.points}
-            </td>
-            <td>{r.weight}%</td>
-            <td>{r.earned.toFixed(1)}</td>
-          </tr>
-        ))}
-      </tbody>
-      {total && (
-        <tfoot>
+    <div className="table-wrap">
+      <table className="data-table score-table">
+        <thead>
           <tr>
-            <td colSpan={4}>Total</td>
-            <td>{total}</td>
+            <th>Rule</th>
+            <th>Value</th>
+            <th>Points</th>
+            <th>Weight</th>
+            <th>Adds</th>
           </tr>
-        </tfoot>
-      )}
-    </table>
+        </thead>
+        <tbody>
+          {rules.map((r) => (
+            <tr key={r.name}>
+              <td>{r.name}</td>
+              <td>{r.value}</td>
+              <td>
+                <span className="bar"><span style={{ width: `${r.points}%` }} /></span> {r.points}
+              </td>
+              <td>{r.weight}%</td>
+              <td>{r.earned.toFixed(1)}</td>
+            </tr>
+          ))}
+        </tbody>
+        {total && (
+          <tfoot>
+            <tr>
+              <td colSpan={4}>Total</td>
+              <td>{total}</td>
+            </tr>
+          </tfoot>
+        )}
+      </table>
+    </div>
   );
 }

@@ -755,6 +755,10 @@ declare global {
                         table: 'sys_module'
                         id: 'ce635ec8f63e483990d05bba49e978cd'
                     }
+                    'styles.css': {
+                        table: 'sys_ux_theme_asset'
+                        id: '78279908c46146be8a22fef26426b2cf'
+                    }
                     'ua-issue-create-wo': {
                         table: 'sys_ui_action'
                         id: '6cdecdef3ac942f0b5e5575d64b02aa1'

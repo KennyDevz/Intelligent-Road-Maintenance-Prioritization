@@ -11,7 +11,10 @@ export default function Modal({ title, onClose, busy = false, children }) {
   return (
     <div className="modal-backdrop" onClick={() => !busy && onClose()}>
       <div className="modal" role="dialog" aria-modal="true" aria-label={title} onClick={(e) => e.stopPropagation()}>
-        <h2>{title}</h2>
+        <div className="modal-header">
+          <h2>{title}</h2>
+          <button type="button" className="btn btn-secondary btn-sm" onClick={onClose} disabled={busy} aria-label="Close">✕</button>
+        </div>
         {children}
       </div>
     </div>
